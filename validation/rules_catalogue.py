@@ -99,6 +99,13 @@ class EX01WordsEqualFigures(Rule):
             return self.not_checked(ctx, f"no usable value for {missing}", deps)
         if w.value == f.value:
             return self.ok(ctx, f"words and figures agree ({f.value} paise)", deps, amount_paise=f.value)
+        if ctx.cfg.get("ex01_mismatch_always_review", True):
+            # Deliberate safety trade-off: a words/figures mismatch is never auto-rejected. Figures only become
+            # confident by corroborating the words, so an automatic "verified mismatch" would rest on one read;
+            # a human confirms both amounts and decides (a REJECTED proposal always needs a checker).
+            return self._r(ctx, "fail_unverified", f"words {w.value} paise != figures {f.value} paise — mismatches always go to review",
+                           deps, words_paise=w.value, figures_paise=f.value, return_reason="amount in words and figures differ",
+                           policy="ex01_mismatch_always_review")
         return self.fail(ctx, f"words {w.value} paise != figures {f.value} paise", deps,
                          words_paise=w.value, figures_paise=f.value, return_reason="amount in words and figures differ")
 

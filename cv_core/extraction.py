@@ -19,6 +19,7 @@ from .geometry import prepare_image
 from .readers.amount_figures import read_amount_figures
 from .readers.amount_words import read_amount_words
 from .readers.base import ReadResult, Thresholds, load_readers_config, not_detected
+from .readers.corroboration import corroborate_amount_figures
 from .readers.date import combine_box_digits, digit_options, find_date_boxes, read_date, remove_box_lines
 from .readers.fallback import SecondRecognizer, maybe_cascade
 from .readers.htr import TrOCREngine, combine_lines, split_lines
@@ -220,6 +221,10 @@ class ChequeExtractor:
                 if r.state == "confident":
                     r.state = "uncertain"
             out[f] = maybe_cascade(r, dets[f].crop if f in dets else None, self.cfg, self.second)
+        # cross-field corroboration AFTER the template-fallback cap, so a capped words read can never corroborate
+        out["amount_figures"] = corroborate_amount_figures(
+            out["amount_words"], out["amount_figures"],
+            figures_from_template=("amount_figures" in dets and dets["amount_figures"].source == "template_fallback"))
         t_end = time.perf_counter()
         return ExtractionResult(
             input_sha256=input_sha, image_size=(image_bgr.shape[1], image_bgr.shape[0]), preprocessing=prepared.steps,

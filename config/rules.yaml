@@ -1,5 +1,11 @@
 # Rules engine configuration (Phase 4). RULES_VERSION is derived from this version string.
-version: "rules-1.1.0"   # 1.1: unknown account never yields a verified AC-01/02 failure; amount failures need both amount reads confident
+version: "rules-1.2.0"   # 1.1: unknown account never yields a verified AC-01/02 failure; amount failures need both amount reads confident
+                         # 1.2: EX-01 words != figures always goes to review (ex01_mismatch_always_review)
+
+# Deliberate safety trade-off (fix sprint): amount-in-figures is only confident when it CORROBORATES a confident
+# amount-in-words, so an automatic "verified mismatch" is not trustworthy. Mismatches always go to a human;
+# a human-proposed REJECTED always needs a checker.
+ex01_mismatch_always_review: true
 
 # Rules whose verified failure REJECTS the cheque (decision step 2). The spec marks EX-01 and RL-01 HARD;
 # the account rules below are added because a verified inactive account / unissued leaf / stop payment /

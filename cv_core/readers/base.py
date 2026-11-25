@@ -14,7 +14,8 @@ import yaml
 from pydantic import BaseModel, Field, field_validator
 
 FieldState = Literal["confident", "uncertain", "not_detected", "unsupported"]
-Calibration = Literal["none", "synthetic_only", "calibrated", "human_review"]  # human_review = value entered by a reviewer
+# human_review = value entered by a reviewer; cross_field_corroboration = confirmed by an independent confident field
+Calibration = Literal["none", "synthetic_only", "calibrated", "human_review", "cross_field_corroboration"]
 NormalisedValue = str | int | dict[str, str | None] | None
 
 DEFAULT_THRESHOLDS = Path(__file__).resolve().parents[2] / "config" / "thresholds.yaml"

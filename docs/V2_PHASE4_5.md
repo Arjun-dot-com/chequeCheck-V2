@@ -59,6 +59,14 @@ Assumptions (documented, configurable):
   `not_checked(component_unavailable)`, **optional** so they do not block every cheque; never `pass`.
 * EX-04 master lookup and EX-06 bank-code mapping are optional; unknown → `not_checked`.
 
+**EX-01 policy (fix sprint, rules-1.2.0).** Amount in figures becomes confident only by cross-field
+corroboration with a confident amount in words (`cv_core/readers/corroboration.py`: a top-5 figures candidate
+parsing to the same paise → `calibration: cross_field_corroboration`, `confidence: null`, the matching candidate
+and rank recorded as evidence). A verified words≠figures mismatch therefore cannot occur automatically, and
+`ex01_mismatch_always_review: true` makes EX-01 return `fail_unverified` for **every** mismatch → NEEDS_REVIEW,
+never an automatic REJECTED. This is a deliberate safety trade-off: an automatic rejection would rest on a single
+read. Humans confirm both amounts in review; a proposed REJECTED always requires a checker.
+
 Decision precedence: see `validation/engine.py` docstring. Risk band (low/medium/high, uncalibrated)
 from SG-01, AC-05, TM-02 only; `not_checked` there is never "low".
 

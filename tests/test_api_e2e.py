@@ -161,16 +161,16 @@ def test_paying_mode_needs_review_until_signature_verifier_exists(env) -> None: 
     assert res["decision"]["versions"]["rules"] and res["decision"]["versions"]["pipeline"]
 
 
-@pytest.mark.parametrize("words_state,figures_state,expected", [
-    ("confident", "confident", "REJECTED"), ("uncertain", "confident", "NEEDS_REVIEW"), ("confident", "uncertain", "NEEDS_REVIEW")])
+@pytest.mark.parametrize("words_state,figures_state,expected", [  # rules-1.2: mismatches always go to review
+    ("confident", "confident", "NEEDS_REVIEW"), ("uncertain", "confident", "NEEDS_REVIEW"), ("confident", "uncertain", "NEEDS_REVIEW")])
 def test_words_figures_mismatch(env, words_state: str, figures_state: str, expected: str) -> None:  # noqa: ANN001
     client, orc, comps = env
     comps.extractor.fields = good_fields(words=1_00_000 * 100, figures=75_000 * 100, words_state=words_state, figures_state=figures_state)
     for mode in ("presenting", "paying"):
         res = _wait(client, _submit(client, mode).json()["id"])
         assert res["decision"]["outcome"] == expected, (mode, res["decision"])
-        if expected == "REJECTED":
-            assert res["decision"]["deciding_rule"] == "EX-01" and res["decision"]["return_reasons"]
+        ex01 = next(c for c in res["checks"] if c["rule_id"] == "EX-01")
+        assert ex01["outcome"] == "fail_unverified" and res["decision"]["deciding_rule"] == "EX-01"
 
 
 def test_sse_events_health_replay_and_idempotent_retry(env) -> None:  # noqa: ANN001

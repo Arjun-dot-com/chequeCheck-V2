@@ -96,13 +96,16 @@ def test_table_size() -> None:
     assert len(CASES) >= 25
 
 
-def test_mismatch_rejected_only_when_both_confident() -> None:
-    """Acceptance: words != figures -> REJECTED only if both fields confident, else NEEDS_REVIEW."""
+@pytest.mark.parametrize("always_review", [True, False])
+def test_mismatch_policy(always_review: bool) -> None:
+    """words != figures. Fix-sprint policy (ex01_mismatch_always_review=True, the default): ALWAYS NEEDS_REVIEW.
+    With the flag off (P4 behaviour): REJECTED only if both fields confident, else NEEDS_REVIEW."""
     from validation.rules_base import RuleContext
     from validation.rules_catalogue import EX01WordsEqualFigures
 
-    cfg = {"hard_rules": ["EX-01"], "optional_rules": []}
-    for w_state, f_state, expected in [("confident", "confident", "REJECTED"), ("uncertain", "confident", "NEEDS_REVIEW"),
+    cfg = {"hard_rules": ["EX-01"], "optional_rules": [], "ex01_mismatch_always_review": always_review}
+    both = "NEEDS_REVIEW" if always_review else "REJECTED"
+    for w_state, f_state, expected in [("confident", "confident", both), ("uncertain", "confident", "NEEDS_REVIEW"),
                                         ("confident", "uncertain", "NEEDS_REVIEW"), ("uncertain", "uncertain", "NEEDS_REVIEW")]:
         flds = fields(amount_words=w_state, amount_figures=f_state)
         flds["amount_words"] = FieldView(state=w_state, value=100_000)  # type: ignore[arg-type]

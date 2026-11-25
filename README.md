@@ -43,6 +43,13 @@ required, a second-person checker. Student project; not production banking softw
          → risk band (uncalibrated) → review queue → maker-checker → PDF report (core/report.py)
 ```
 
+**Amount policy (deliberate safety trade-off).** The amount in figures is only marked confident by
+*cross-field corroboration*: when the amount in words is confident and one of the top-5 figures candidates parses
+to exactly the same paise (`calibration: cross_field_corroboration`, confidence left empty — no invented number).
+Consequently a *verified* words≠figures mismatch can no longer arise automatically, and EX-01 is configured
+(`ex01_mismatch_always_review: true`) so that **every words/figures mismatch goes to human review**, never to an
+automatic REJECTED. A reviewer confirms both amounts; a proposed REJECTED always needs a second-person checker.
+
 Money is always integer paise. Every check outcome is `pass | fail_verified | fail_unverified | not_checked(reason) |
 not_applicable`; a failure that depends on any non-confident field is `fail_unverified`; `not_checked` is never
 treated as pass or low risk.
