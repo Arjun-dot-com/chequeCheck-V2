@@ -1,5 +1,5 @@
 # Field readers configuration (Phase 3).
-version: "readers-1.1.0"
+version: "readers-1.2.0"   # 1.2: date digit CNN + date window; amount figures cross-field corroboration
 
 device: auto            # auto | cuda | cpu
 fp16: true              # only applied on CUDA
@@ -33,6 +33,11 @@ amount_words:
 date:
   year_min: 2000
   year_max: 2099
+  # A date read must be valid AND within [reference - before, reference + after] months, where the
+  # reference is the presentation date (orchestrator clock). Per-box reads use the digit CNN when it is
+  # registered (sequence confidence = product of digit probabilities); whole-line TrOCR is the fallback.
+  window_months_before: 6
+  window_months_after: 6
 
 account_number:
   # Reads with a longer run of identical digits are capped at "uncertain": the printed recogniser was observed

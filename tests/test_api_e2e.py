@@ -54,7 +54,7 @@ class FakeExtractor:
         self.fields = good_fields()
         self.calls = 0
 
-    def extract(self, img: np.ndarray, data: bytes | None = None) -> ExtractionResult:
+    def extract(self, img: np.ndarray, data: bytes | None = None, reference_date: dt.date | None = None) -> ExtractionResult:
         self.calls += 1
         return ExtractionResult(input_sha256="x" * 64, image_size=(img.shape[1], img.shape[0]), preprocessing=[],
                                 fields={k: v.model_copy(deep=True) for k, v in self.fields.items()},

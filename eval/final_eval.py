@@ -107,11 +107,11 @@ def run(gt_path: Path, out: Path, limit: int | None, seed_json: Path) -> dict:
                 torch.cuda.reset_peak_memory_stats()
             ts = time.perf_counter()
             q = quality.measure(img)
-            res = comps.extractor.extract(img, data)
+            today = dt.date.fromisoformat(gt.fields["date"].normalised["date_iso"]) + dt.timedelta(days=10)  # type: ignore[arg-type]
+            res = comps.extractor.extract(img, data, reference_date=today)  # same evaluation clock as the rules
             dets = comps.extractor.last_detections
             fields = {k: FieldView(state=r.state, value=r.value_normalised, raw_text=r.raw_text, confidence=r.confidence,
                                    evidence=r.evidence, source=(dets.get(k).source if dets.get(k) else None)) for k, r in res.fields.items()}
-            today = dt.date.fromisoformat(gt.fields["date"].normalised["date_iso"]) + dt.timedelta(days=10)  # type: ignore[arg-type]
             row: dict = {"image_id": gt.image_id}
             for mode in ("presenting", "paying"):
                 sig = None

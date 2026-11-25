@@ -9,6 +9,7 @@ calibrate_thresholds.py) and <out>/perf.json (latency per cheque, VRAM peak).
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import logging
 import statistics
@@ -112,7 +113,11 @@ def run(gt_path: Path, out: Path, limit: int | None = None, extractor=None) -> d
         for i, gt in enumerate(gts):
             try:
                 ts = time.perf_counter()
-                res = ex.extract_file(gt_path.parent / gt.image_path)
+                # evaluation clock: the cheque is presented 10 days after its date (same convention as eval.final_eval)
+                ref = None
+                if gt.fields.get("date") and gt.fields["date"].normalised.get("date_iso"):
+                    ref = dt.date.fromisoformat(str(gt.fields["date"].normalised["date_iso"])) + dt.timedelta(days=10)
+                res = ex.extract_file(gt_path.parent / gt.image_path, reference_date=ref)
                 lat.append((time.perf_counter() - ts) * 1000)
                 for k, v in res.timings_ms.items():
                     stage.setdefault(k, []).append(v)

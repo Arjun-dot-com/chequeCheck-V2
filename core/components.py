@@ -83,7 +83,14 @@ class Components:
         if micr is not None:
             st["micr"].detail = f"{micr.model_id} (optical read only)"
         signature = load_signature_component(registry, st)
-        extractor = ChequeExtractor(detector=detector, htr=htr, printed=printed, micr=micr, build_missing=False)
+        from cv_core.readers.digits import DigitRecognizer
+
+        digits = attempt("digits", lambda: DigitRecognizer.from_registry(registry))  # optional: TrOCR per-box fallback
+        if digits is not None:
+            st["digits"].detail = f"{digits.model_ref.get('model_id')} sha256 verified"
+        else:
+            st["digits"].detail += " (date boxes fall back to TrOCR)"
+        extractor = ChequeExtractor(detector=detector, htr=htr, printed=printed, micr=micr, build_missing=False, digits=digits)
         url = bank_url or os.environ.get("MOCK_BANK_URL")
         bank = BankClient(url, bank_timeout_s) if url else None
         return cls(extractor, bank, st, signature)

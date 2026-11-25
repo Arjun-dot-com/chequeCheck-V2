@@ -68,8 +68,9 @@ def remove_box_lines(crop: np.ndarray) -> np.ndarray:
     return out
 
 
-def parse_date_text(text: str, year_min: int = 2000, year_max: int = 2099) -> tuple[str | None, str | None, list[str]]:
-    """-> (iso_date, error, normalisation_steps)."""
+def parse_date_text(text: str, year_min: int = 2000, year_max: int = 2099,
+                    window: tuple[dt.date, dt.date] | None = None) -> tuple[str | None, str | None, list[str]]:
+    """-> (iso_date, error, normalisation_steps). ``window`` = plausible [start, end] dates (inclusive)."""
     steps: list[str] = []
     t = (text or "").strip()
     if not t:
@@ -89,9 +90,19 @@ def parse_date_text(text: str, year_min: int = 2000, year_max: int = 2099) -> tu
     if not year_min <= y <= year_max:
         return None, f"year {y} outside {year_min}-{year_max}", steps
     try:
-        return dt.date(y, mo, d).isoformat(), None, steps
+        date = dt.date(y, mo, d)
     except ValueError:
         return None, f"invalid calendar date {d:02d}-{mo:02d}-{y}", steps
+    if window is not None and not window[0] <= date <= window[1]:
+        return None, f"{date.isoformat()} outside plausible window {window[0].isoformat()}..{window[1].isoformat()}", steps
+    return date.isoformat(), None, steps
+
+
+def date_window(reference: dt.date, months_before: int = 6, months_after: int = 6) -> tuple[dt.date, dt.date]:
+    """[reference - months_before, reference + months_after] (calendar months)."""
+    from validation.rules_catalogue import add_months
+
+    return add_months(reference, -months_before), add_months(reference, months_after)
 
 
 def digit_options(cands: list[Candidate], top: int = 3) -> list[tuple[str, float]]:
@@ -106,37 +117,52 @@ def digit_options(cands: list[Candidate], top: int = 3) -> list[tuple[str, float
 
 
 def combine_box_digits(options: list[list[tuple[str, float]]], year_min: int, year_max: int,
-                       top_n: int = 5) -> list[Candidate]:
-    """Search per-box digit options for valid dates; score = geometric mean of digit scores."""
+                       top_n: int = 5, scoring: str = "geomean", window: tuple[dt.date, dt.date] | None = None,
+                       source: str = "per_box") -> list[Candidate]:
+    """Search per-box digit options for VALID dates (calendar + optional window).
+
+    scoring="product": sequence confidence = product of the 8 digit probabilities (CNN softmax);
+    scoring="geomean": geometric mean (TrOCR per-box scores, legacy path).
+    """
     if len(options) != 8 or any(not o for o in options):
         return []
     out: list[Candidate] = []
     for combo in itertools.product(*options):
         digits = "".join(d for d, _ in combo)
-        iso, err, _ = parse_date_text(digits, year_min, year_max)
+        iso, err, _ = parse_date_text(digits, year_min, year_max, window)
         if iso is None:
             continue
-        score = math.exp(sum(math.log(max(s, 1e-12)) for _, s in combo) / 8)
-        out.append(Candidate(text=digits, score=score, parsed=iso, meta={"source": "per_box"}))
+        logsum = sum(math.log(max(s, 1e-12)) for _, s in combo)
+        score = math.exp(logsum) if scoring == "product" else math.exp(logsum / 8)
+        out.append(Candidate(text=digits, score=score, parsed=iso, meta={"source": source, "scoring": scoring}))
     out.sort(key=lambda c: -(c.score or 0))
     return out[:top_n]
 
 
 def read_date(box_candidates: list[Candidate] | None, line_candidates: list[Candidate], thresholds: Thresholds,
               model_ids: list[str] | None = None, provenance: list[dict] | None = None,
-              year_min: int = 2000, year_max: int = 2099) -> ReadResult:
-    """``box_candidates``: already-combined per-box date candidates (or None if boxes not found)."""
+              year_min: int = 2000, year_max: int = 2099, window: tuple[dt.date, dt.date] | None = None,
+              prefer_boxes: bool = False) -> ReadResult:
+    """``box_candidates``: already-combined per-box date candidates (or None if boxes not found).
+
+    prefer_boxes=True (digit-CNN path): the best valid per-box candidate is used whenever one exists;
+    whole-line TrOCR is only the fallback. Otherwise the best-scoring valid candidate of either path wins.
+    """
     steps = list(provenance or [])
     for c in line_candidates:
-        iso, err, norm = parse_date_text(c.text, year_min, year_max)
+        iso, err, norm = parse_date_text(c.text, year_min, year_max, window)
         c.parsed, c.parse_error = iso, err
         c.meta.update({"source": "whole_line", "normalisation": norm})
     result = ReadResult(field="date", state="uncertain", model_ids=model_ids or [], provenance=steps)
     steps.append({"step": "date.per_box", "n_valid_dates": len(box_candidates)} if box_candidates
                  else {"step": "date.per_box", "skipped": "8 boxes not found or no valid date from boxes"})
+    if window is not None:
+        steps.append({"step": "date.window", "from": window[0].isoformat(), "to": window[1].isoformat()})
     valid_line = [c for c in line_candidates if c.parsed]
-    pool = (box_candidates or []) + valid_line
-    # both paths score per character (geometric mean), so the best valid calendar date wins
+    if prefer_boxes and box_candidates:
+        pool = list(box_candidates)
+    else:
+        pool = (box_candidates or []) + valid_line
     chosen: Candidate | None = max(pool, key=lambda c: c.score or 0) if pool else None
     if chosen is not None:
         steps.append({"step": "date.select", "source": chosen.meta.get("source"), "text": chosen.text})
@@ -150,7 +176,8 @@ def read_date(box_candidates: list[Candidate] | None, line_candidates: list[Cand
         result.reasons.append("no candidate is a valid calendar date")
         return finalize(result, thresholds)
     result.raw_text, result.value_normalised, result.confidence = chosen.text, chosen.parsed, chosen.score
-    other = {c.parsed for c in pool if c.parsed != chosen.parsed and c.meta.get("source") != chosen.meta.get("source")}
+    other = {c.parsed for c in (box_candidates or []) + valid_line
+             if c.parsed != chosen.parsed and c.meta.get("source") != chosen.meta.get("source")}
     if other:
         result.reasons.append(f"other read path disagrees: {sorted(other)[:3]}")
     return finalize(result, thresholds)

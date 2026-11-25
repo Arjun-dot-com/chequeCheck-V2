@@ -83,6 +83,29 @@
     "train_config_version": "signature-train-1.0.0"
    },
    "notes": null
+  },
+  {
+   "id": "date_digit_cnn:digits_20261125_231155",
+   "task": "date_digit_cnn",
+   "version": "digits_20261125_231155",
+   "file_path": "models/digits/digits_20261125_231155/best.pt",
+   "sha256": "d79dec52179d0e716ef527a8fa095be9ce2721c295f79ccf21c135eff19e57ba",
+   "training_data_version": "mnist+rendered(Caveat,Dancing Script,Homemade Apple,Indie Flower,Kalam,Nothing You Could Do,Shadows Into Light)+synth-train-cells",
+   "eval_report_path": "reports/digits/digits_20261125_231155/report.md",
+   "status": "active",
+   "created_at": "2026-11-25T17:42:42+00:00",
+   "metrics": {
+    "val_digit_acc": 0.9984,
+    "test_digit_acc": 0.9882
+   },
+   "params": {
+    "input": [
+     28,
+     28
+    ],
+    "train_config_version": "digits-train-1.0.0"
+   },
+   "notes": null
   }
  ]
 }

@@ -1,0 +1,22 @@
+{
+ "n": 500,
+ "latency_ms": {
+  "mean": 2724.3,
+  "p50": 2400.1,
+  "p95": 5120.7,
+  "max": 7245.2
+ },
+ "stage_ms_mean": {
+  "preprocess": 199.9,
+  "detect": 61.7,
+  "handwriting": 1026.5,
+  "printed": 1241.8,
+  "micr": 178.8,
+  "total": 2708.8
+ },
+ "vram_peak_mb": {
+  "max": 1802.7,
+  "mean": 1608.3,
+  "note": "torch.cuda.max_memory_allocated per cheque (readers + detector, excludes CUDA context)"
+ }
+}

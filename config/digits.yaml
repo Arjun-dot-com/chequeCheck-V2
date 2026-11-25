@@ -1,0 +1,16 @@
+# Date-box digit CNN training (fix sprint item 2).
+version: "digits-train-1.0.0"
+seed: 20261125
+# Handwriting fonts used for rendered digits = config/synth.yaml handwriting MINUS heldout_test (never test fonts).
+rendered_per_font_digit: 400       # 7 train fonts x 10 digits x 400
+train_split_cheques: 2000          # date-box cells cut from TRAIN-split synthetic cheques (train fonts)
+val_split_cheques: 500             # checkpoint selection (train fonts)
+test_split_cheques: 500            # reported only (held-out fonts)
+epochs: 8
+batch_size: 256
+lr: 0.002
+time_budget_min: 20
+runs_dir: models/digits
+reports_dir: reports/digits
+registry: models/registry.json
+activate_min_val_acc: 0.97

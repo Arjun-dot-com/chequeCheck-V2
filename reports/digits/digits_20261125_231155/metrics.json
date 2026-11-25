@@ -1,0 +1,60 @@
+{
+ "run_id": "digits_20261125_231155",
+ "train_fonts": [
+  "Caveat",
+  "Dancing Script",
+  "Homemade Apple",
+  "Indie Flower",
+  "Kalam",
+  "Nothing You Could Do",
+  "Shadows Into Light"
+ ],
+ "heldout_test_fonts": [
+  "Cedarville Cursive",
+  "La Belle Aurore",
+  "Reenie Beanie"
+ ],
+ "n_train": 102896,
+ "n_val_cells": 3672,
+ "n_test_cells": 3656,
+ "n_test_cheques": 457,
+ "val_digit_acc": 0.9984,
+ "test_digit_acc_heldout_fonts": 0.9882,
+ "test_full_date_acc_argmax": 0.9387,
+ "mnist_test_acc": 0.989,
+ "history": [
+  {
+   "epoch": 1,
+   "val_acc": 0.9877
+  },
+  {
+   "epoch": 2,
+   "val_acc": 0.9948
+  },
+  {
+   "epoch": 3,
+   "val_acc": 0.9959
+  },
+  {
+   "epoch": 4,
+   "val_acc": 0.997
+  },
+  {
+   "epoch": 5,
+   "val_acc": 0.997
+  },
+  {
+   "epoch": 6,
+   "val_acc": 0.9984
+  },
+  {
+   "epoch": 7,
+   "val_acc": 0.9981
+  },
+  {
+   "epoch": 8,
+   "val_acc": 0.9984
+  }
+ ],
+ "minutes": 2.3
+}

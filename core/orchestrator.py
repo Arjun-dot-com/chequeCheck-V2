@@ -181,7 +181,7 @@ class Orchestrator:
             if stage in ("QUALITY_OK", "PREPROCESSED", "DETECTED") or not rows:
                 s.exec(delete(FieldResult).where(FieldResult.cheque_id == c.id, FieldResult.run == run))  # type: ignore[call-overload]
                 img_bytes = Path(c.image_path).read_bytes()
-                res = self.components.extractor.extract(img, img_bytes)
+                res = self.components.extractor.extract(img, img_bytes, reference_date=self.clock())
                 self._advance(s, c, "PREPROCESSED", run)
                 c.detections = json.dumps(res.detections)
                 self._advance(s, c, "DETECTED", run)

@@ -6,6 +6,7 @@ GPU work is batched per cheque: one handwriting (TrOCR-handwritten) batch and on
 
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import time
 from pathlib import Path
@@ -20,7 +21,8 @@ from .readers.amount_figures import read_amount_figures
 from .readers.amount_words import read_amount_words
 from .readers.base import ReadResult, Thresholds, load_readers_config, not_detected
 from .readers.corroboration import corroborate_amount_figures
-from .readers.date import combine_box_digits, digit_options, find_date_boxes, read_date, remove_box_lines
+from .readers.digits import DigitRecognizer
+from .readers.date import combine_box_digits, date_window, digit_options, find_date_boxes, read_date, remove_box_lines
 from .readers.fallback import SecondRecognizer, maybe_cascade
 from .readers.htr import TrOCREngine, combine_lines, split_lines
 from .readers.micr import MicrReader
@@ -51,9 +53,11 @@ class ChequeExtractor:
                  registry: str | Path = "models/registry.json", store_dir: str | Path | None = "data/store",
                  detector: FieldDetector | None = None, htr: TrOCREngine | None = None,
                  printed: TrOCREngine | None = None, micr: MicrReader | None = None,
-                 second_recognizer: SecondRecognizer | None = None, build_missing: bool = True) -> None:
+                 second_recognizer: SecondRecognizer | None = None, build_missing: bool = True,
+                 digits: DigitRecognizer | None = None) -> None:
         """``build_missing=False``: components passed as None stay None and their fields are reported
-        ``unsupported`` (component_unavailable) — a missing component degrades only its own fields."""
+        ``unsupported`` (component_unavailable) — a missing component degrades only its own fields.
+        ``digits``: optional date-box digit CNN; without it the TrOCR per-box path is used."""
         self.cfg = load_readers_config(readers_cfg) if readers_cfg else load_readers_config()
         self.thresholds = Thresholds.load(thresholds) if thresholds else Thresholds.load()
         dev = self.cfg.get("device", "auto")
@@ -65,8 +69,14 @@ class ChequeExtractor:
             printed = printed or TrOCREngine(p["model_id"], dev, self.cfg.get("fp16", True), p["num_beams"],
                                              p["num_return_sequences"], p["max_new_tokens"], p.get("length_penalty", 1.0))
             micr = micr or MicrReader(m["font_path"], m["transit_char"], m["on_us_char"], m["amount_char"], m["dash_char"])
+            if digits is None:
+                try:
+                    digits = DigitRecognizer.from_registry(registry)
+                except (FileNotFoundError, ValueError):
+                    digits = None  # optional: TrOCR per-box fallback
         self.detector = detector or FieldDetector(None)  # no detector -> template fallback only (never confident)
         self.htr, self.printed, self.micr = htr, printed, micr
+        self.digits = digits
         self.store_dir = Path(store_dir) if store_dir else None
         self.second = second_recognizer
         self.last_detections: dict[str, FieldDetection] = {}  # crops of the most recent extract() (not thread-safe by design: GPU stage runs single-worker)
@@ -90,14 +100,17 @@ class ChequeExtractor:
                 "detector_confidence": det.confidence, **{k: v for k, v in det.provenance.items() if k != "preprocessing"}}
 
     # ------------------------------------------------------------------ main
-    def extract_file(self, path: str | Path) -> ExtractionResult:
+    def extract_file(self, path: str | Path, reference_date: dt.date | None = None) -> ExtractionResult:
         data = Path(path).read_bytes()
         img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
         if img is None:
             raise ValueError(f"cannot decode image {path}")
-        return self.extract(img, data)
+        return self.extract(img, data, reference_date=reference_date)
 
-    def extract(self, image_bgr: np.ndarray, image_bytes: bytes | None = None) -> ExtractionResult:
+    def extract(self, image_bgr: np.ndarray, image_bytes: bytes | None = None,
+                reference_date: dt.date | None = None) -> ExtractionResult:
+        """``reference_date``: the presentation date (default today); date reads must fall within the
+        configured window around it (config readers.yaml date.window_months_before/after)."""
         import torch
 
         cuda = torch.cuda.is_available()
@@ -150,8 +163,13 @@ class ChequeExtractor:
         if self.htr is None:
             hw_crops, index, box_crops = [], {}, []
         hw = self.htr.recognize_batch(hw_crops) if hw_crops else []
-        # single digits: separate short batch (a batch decodes until its longest sequence ends)
-        boxes_read = self.htr.recognize_batch(box_crops, max_new_tokens=4) if len(box_crops) == 8 and self.htr else []
+        cnn_opts: list[list[tuple[str, float]]] = []
+        boxes_read: list = []
+        if len(box_crops) == 8 and self.digits is not None:  # digit CNN per box (preferred)
+            cnn_opts = self.digits.options(box_crops, top=3)
+        elif len(box_crops) == 8 and self.htr:
+            # single digits: separate short batch (a batch decodes until its longest sequence ends)
+            boxes_read = self.htr.recognize_batch(box_crops, max_new_tokens=4)
         t_hw = time.perf_counter()
 
         # ---- printed batch
@@ -186,12 +204,19 @@ class ChequeExtractor:
                                                     steps["amount_words"])
         if "date" in index:
             dcfg = self.cfg.get("date", {})
+            ref = reference_date or dt.date.today()
+            window = date_window(ref, int(dcfg.get("window_months_before", 6)), int(dcfg.get("window_months_after", 6)))
+            y0, y1 = dcfg.get("year_min", 2000), dcfg.get("year_max", 2099)
             box_cands = None
-            if len(boxes_read) == 8:
-                box_cands = combine_box_digits([digit_options(c) for c in boxes_read],
-                                               dcfg.get("year_min", 2000), dcfg.get("year_max", 2099)) or None
-            out["date"] = read_date(box_cands, hw[index["date"][0]], th, hmid, steps["date"],
-                                    dcfg.get("year_min", 2000), dcfg.get("year_max", 2099))
+            if cnn_opts:
+                box_cands = combine_box_digits(cnn_opts, y0, y1, scoring="product", window=window, source="digit_cnn") or None
+                steps["date"].append({"step": "digit_cnn", "model": self.digits.model_ref if self.digits else None,  # type: ignore[union-attr]
+                                      "per_box_top3": cnn_opts, "sequence_score": "product of digit probabilities"})
+            elif len(boxes_read) == 8:
+                box_cands = combine_box_digits([digit_options(c) for c in boxes_read], y0, y1, window=window) or None
+            out["date"] = read_date(box_cands, hw[index["date"][0]], th,
+                                    hmid + ([str(self.digits.model_ref.get("model_id"))] if cnn_opts and self.digits else []),
+                                    steps["date"], y0, y1, window=window, prefer_boxes=bool(cnn_opts))
         if "ifsc" in pindex:
             out["ifsc"] = read_ifsc(pr[pindex["ifsc"][0]], th, self.cfg.get("ifsc", {}).get("master_csv"), pmid, steps["ifsc"])
         if "account_number" in pindex:
