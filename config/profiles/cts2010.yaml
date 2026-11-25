@@ -1,0 +1,22 @@
+# CTS-2010-style leaf profile used for TEMPLATE FALLBACK crops.
+# Regions are normalised [x1, y1, x2, y2] on a 202 x 92 mm leaf (0..1 of width/height).
+# Approximate zones (real banks' layouts vary). A crop taken from here is marked
+# source="template_fallback" and must be treated as LOWER trust than a detector crop.
+version: "profile-cts2010-1.0.0"
+leaf_mm: [202.0, 92.0]
+regions:
+  bank_block:     [0.089, 0.043, 0.554, 0.152]
+  ifsc:           [0.089, 0.147, 0.307, 0.190]
+  account_number: [0.089, 0.511, 0.361, 0.598]
+  payee:          [0.069, 0.190, 0.851, 0.293]
+  amount_words:   [0.025, 0.293, 0.723, 0.489]
+  amount_figures: [0.743, 0.321, 0.973, 0.440]
+  date:           [0.728, 0.065, 0.975, 0.163]
+  signature:      [0.634, 0.522, 0.980, 0.761]
+  micr_line:      [0.188, 0.870, 0.743, 0.962]
+# How the leaf is located in the image before applying regions (first that works):
+#   detections_fit -> scale+offset least-squares fit from >= min_anchor_detections detector boxes
+#   page_contour   -> largest bright quadrilateral-ish contour (cheque on a darker background)
+#   full_image     -> assume the image IS the leaf (flat scan)
+min_anchor_detections: 2
+page_contour_min_area_frac: 0.25

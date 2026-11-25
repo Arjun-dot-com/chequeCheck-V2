@@ -1,0 +1,30 @@
+opencv-python>=4.8.0
+numpy>=1.24.0
+scipy>=1.10.0
+ultralytics>=8.0.0
+# TrOCR's RoBERTa tokenizer checkpoint is not compatible with the tokenizer
+# loading changes in Transformers 5.x. Keep this on the stable 4.x API.
+transformers>=4.40.0,<5.0.0
+Pillow>=10.0.0
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-multipart>=0.0.6
+PyMuPDF>=1.23.0
+pytest>=8.0.0
+# V2 Phase 1 (synthetic generator + eval harness)
+pydantic>=2.5,<3
+PyYAML>=6.0
+requests>=2.31
+# V2 Phase 3 (readers)
+rapidfuzz>=3.5
+# V2 Phase 4 (persistence, mock bank client)
+sqlmodel>=0.0.16
+httpx>=0.27
+# V2 Phase 6 (auth, PDF report)
+PyJWT>=2.8
+reportlab>=4.0
+# NOTE: torch is not listed here directly - it is pulled in automatically as
+# a dependency of ultralytics. If you ever see NumPy 2.x / torch ABI errors
+# ("compiled using NumPy 1.x cannot be run in NumPy 2.x"), it means some
+# other environment/interpreter has an old torch build; reinstalling inside
+# a clean virtualenv (see README) resolves it.

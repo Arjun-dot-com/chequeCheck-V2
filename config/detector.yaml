@@ -1,0 +1,39 @@
+# Field detector (YOLOv8) training configuration.
+version: "detector-train-1.0.0"
+
+data: data/synth/v1/dataset.yaml      # from synth.generate (9 classes)
+model: yolov8s.pt                     # primary
+fallback_model: yolov8n.pt            # used automatically on CUDA OOM
+pretrained_dir: models/pretrained     # COCO-pretrained weights are downloaded here (gitignored)
+runs_dir: models/detector             # each run -> models/detector/<run_id>/
+reports_dir: reports/detector         # test-split evaluation -> reports/detector/<run_id>/
+registry: models/registry.json
+
+imgsz: 1024
+epochs: 60
+patience: 12                          # early stopping (epochs without val improvement)
+batch: -1                             # -1 = Ultralytics AutoBatch (~60% of VRAM)
+fallback_batch: 4                     # batch used for the OOM fallback attempt
+time_hours: null                      # optional wall-clock cap (overrides epochs when set)
+seed: 20261125
+deterministic: true
+amp: true                             # mixed precision -> fits 6 GB VRAM
+workers: 6
+cache: false                          # 4000 x ~2000px images: RAM cache would not fit comfortably
+
+# Augmentations (synthetic data is already rotated/warped/noised by synth.generate)
+augment:
+  fliplr: 0.0                         # NEVER mirror cheques (text + layout are not symmetric)
+  flipud: 0.0
+  degrees: 0.0
+  mosaic: 0.5
+  close_mosaic: 10
+  scale: 0.3
+  translate: 0.1
+  hsv_h: 0.015
+  hsv_s: 0.5
+  hsv_v: 0.4
+
+# Promotion gate: register always; set status=active only if the held-out-font test
+# mAP50 reaches this value (otherwise the model stays a candidate).
+activate_min_map50: 0.5

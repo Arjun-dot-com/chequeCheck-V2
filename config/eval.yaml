@@ -1,0 +1,37 @@
+# Evaluation harness configuration.
+version: "eval-1.1.0"
+
+# Text fields scored with exact match + CER (GT key -> scored as text).
+text_fields:
+  - bank_block
+  - ifsc
+  - account_number
+  - payee
+  - amount_words
+  - amount_figures
+  - date
+  - micr_line
+
+# Normalised values scored with exact match only (taken from field.normalised).
+# "key@field" = read ONLY from that field (no fallback); plain "key" = carrier first, then any field.
+normalised_fields:
+  amount_paise@amount_words: amount_words
+  amount_paise@amount_figures: amount_figures
+  date_iso: date
+  cheque_number: micr_line
+
+# A confident-but-wrong prediction on any of these counts as a SILENT ERROR.
+# Amounts and dates are judged on their NORMALISED value (paise / ISO date): raw-text differences
+# such as "Rupees Six Thousand Only" vs "six thousand" are formatting, not value errors.
+critical_fields:
+  - payee
+  - account_number
+  - amount_paise@amount_words
+  - amount_paise@amount_figures
+  - date_iso
+  - cheque_number
+
+ece_bins: 10
+
+# Evaluation groups are reported separately and NEVER averaged together.
+groups: [synthetic, public, printout]

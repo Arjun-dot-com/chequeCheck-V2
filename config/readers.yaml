@@ -1,0 +1,54 @@
+# Field readers configuration (Phase 3).
+version: "readers-1.1.0"
+
+device: auto            # auto | cuda | cpu
+fp16: true              # only applied on CUDA
+
+htr:                    # handwriting (payee, amount words/figures, date)
+  model_id: microsoft/trocr-base-handwritten   # swap for a fine-tuned checkpoint dir later
+  num_beams: 5
+  num_return_sequences: 5
+  max_new_tokens: 48
+  length_penalty: 1.0   # sequences_scores = sum(logprob) / len  -> length-normalised
+
+printed:                # IFSC, account number, bank block
+  model_id: microsoft/trocr-base-printed
+  num_beams: 5
+  num_return_sequences: 5
+  max_new_tokens: 40
+  length_penalty: 1.0
+
+preprocess:             # applied before detection; detection and crops share this geometry
+  deskew: true
+  max_side: null
+
+line_split:             # horizontal projection profile for multi-line crops
+  ink_row_frac: 0.02    # a row is "ink" if > this fraction of its pixels are dark
+  min_gap_rows: 4
+  min_line_height_frac: 0.12   # of crop height
+
+amount_words:
+  max_edit_distance: {short: 0, medium: 1, long: 2}   # token length <=3 / 4-7 / >=8 (OSA distance)
+
+date:
+  year_min: 2000
+  year_max: 2099
+
+account_number:
+  # Reads with a longer run of identical digits are capped at "uncertain": the printed recogniser was observed
+  # to miscount repeats (900000000003 -> 9000000003 at 0.94) and synthetic calibration data rarely has them.
+  max_repeat_run_for_confident: 3
+
+ifsc:
+  master_csv: data/ifsc/IFSC.csv   # optional (Razorpay open IFSC dataset); absent -> lookup not_checked
+
+micr:
+  font_path: data/fonts/micr/GnuMICR.otf
+  transit_char: "A"
+  on_us_char: "C"
+  amount_char: "B"
+  dash_char: "D"
+
+fallback:               # second recogniser cascade (vision LLM) — disabled
+  enabled: false
+  critical_fields: [payee, amount_words, amount_figures, date, account_number, micr_line]

@@ -1,0 +1,68 @@
+{
+ "Cheque083654.jpg": {
+  "detector": 7,
+  "template_fallback": 2,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.254,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "Cheque120614.jpg": {
+  "detector": 8,
+  "template_fallback": 1,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.212,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "Cheque309074.jpg": {
+  "detector": 9,
+  "template_fallback": 0,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 1.959,
+   "applied": true,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "Cheque309096.jpg": {
+  "detector": 7,
+  "template_fallback": 2,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 1.254,
+   "applied": true,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "Cheque309114.jpg": {
+  "detector": 6,
+  "template_fallback": 3,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": -7.954,
+   "applied": true,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "Cheque309134.jpg": {
+  "detector": 7,
+  "template_fallback": 2,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.0,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ }
+}

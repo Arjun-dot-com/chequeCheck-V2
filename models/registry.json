@@ -1,0 +1,88 @@
+{
+ "schema_version": "registry-1.0.0",
+ "models": [
+  {
+   "id": "field_detector:det_20261125_145801_yolov8s",
+   "task": "field_detector",
+   "version": "det_20261125_145801_yolov8s",
+   "file_path": "models/detector/det_20261125_145801_yolov8s/weights/best.pt",
+   "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791",
+   "training_data_version": "synth-1.0.0/seed20261125/n4000-500-500",
+   "eval_report_path": "reports/detector/det_20261125_145801_yolov8s/report.md",
+   "status": "active",
+   "created_at": "2026-11-25T09:52:16+00:00",
+   "metrics": {
+    "test_mAP50": 0.995,
+    "test_mAP50_95": 0.9382
+   },
+   "params": {
+    "imgsz": 1024,
+    "base_model": "yolov8s.pt",
+    "classes": [
+     "bank_block",
+     "ifsc",
+     "account_number",
+     "payee",
+     "amount_words",
+     "amount_figures",
+     "date",
+     "signature",
+     "micr_line"
+    ],
+    "train_config_version": "detector-train-1.0.0",
+    "seed": 20261125
+   },
+   "notes": "trained on synthetic data only; test = held-out handwriting fonts; finalized from a stopped run (see results.csv for epochs completed)"
+  },
+  {
+   "id": "signature_verifier:sig_20261125_191926_cedar",
+   "task": "signature_verifier",
+   "version": "sig_20261125_191926_cedar",
+   "file_path": "models/signature/sig_20261125_191926_cedar/best.pt",
+   "sha256": "29228d8b44c25a44c3839af3173dbf216303f5a3859308fb15fc732e8eac4561",
+   "training_data_version": "cedar:writers=55:seed=20261125",
+   "eval_report_path": "reports/signature/sig_20261125_191926_cedar/report.md",
+   "status": "candidate",
+   "created_at": "2026-11-25T13:50:17+00:00",
+   "metrics": {
+    "test_eer": 0.2534,
+    "t_low": 0.02293,
+    "t_high": 0.61632
+   },
+   "params": {
+    "input": [
+     105,
+     105
+    ],
+    "margin": 1.0,
+    "train_config_version": "signature-train-1.0.0"
+   },
+   "notes": null
+  },
+  {
+   "id": "signature_verifier:sig_20261125_192107_cedar",
+   "task": "signature_verifier",
+   "version": "sig_20261125_192107_cedar",
+   "file_path": "models/signature/sig_20261125_192107_cedar/best.pt",
+   "sha256": "aed57bdd067725cfc1fa3ddeff59503d5b73b5b8f9cb369405b77c1785e95c6b",
+   "training_data_version": "cedar:writers=55:seed=20261125",
+   "eval_report_path": "reports/signature/sig_20261125_192107_cedar/report.md",
+   "status": "active",
+   "created_at": "2026-11-25T13:53:43+00:00",
+   "metrics": {
+    "test_eer": 0.2182,
+    "t_low": 0.04171,
+    "t_high": 1.38692
+   },
+   "params": {
+    "input": [
+     105,
+     105
+    ],
+    "margin": 1.0,
+    "train_config_version": "signature-train-1.0.0"
+   },
+   "notes": null
+  }
+ ]
+}

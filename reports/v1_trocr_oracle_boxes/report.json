@@ -1,0 +1,244 @@
+{
+ "name": "v1_trocr_oracle_boxes",
+ "eval_config_version": "eval-1.1.0",
+ "gt_files": [
+  "data\\synth\\v1\\test\\gt.jsonl"
+ ],
+ "n_predictions": 500,
+ "pipelines": [
+  "v1-trocr-oracle-boxes"
+ ],
+ "groups": {
+  "synthetic": {
+   "n_cheques": 500,
+   "missing_predictions": 0,
+   "fields": {
+    "bank_block": {
+     "n": 500,
+     "states": {
+      "confident": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.0,
+     "cer_mean": 0.7004168994241771,
+     "coverage": 1.0,
+     "accuracy_when_confident": 0.0,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "ifsc": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "account_number": {
+     "n": 500,
+     "states": {
+      "confident": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.798,
+     "cer_mean": 0.017520571095571088,
+     "coverage": 1.0,
+     "accuracy_when_confident": 0.798,
+     "silent_error_rate": 0.202,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "payee": {
+     "n": 500,
+     "states": {
+      "confident": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.688,
+     "cer_mean": 0.040220581456951066,
+     "coverage": 1.0,
+     "accuracy_when_confident": 0.688,
+     "silent_error_rate": 0.312,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.7150837988826816,
+      "La Belle Aurore": 0.7449664429530202,
+      "Reenie Beanie": 0.6104651162790697
+     }
+    },
+    "amount_words": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "amount_figures": {
+     "n": 500,
+     "states": {
+      "confident": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.046,
+     "cer_mean": 0.4033971139971139,
+     "coverage": 1.0,
+     "accuracy_when_confident": 0.046,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.022727272727272728,
+      "La Belle Aurore": 0.0728476821192053,
+      "Reenie Beanie": 0.046242774566473986
+     }
+    },
+    "date": {
+     "n": 500,
+     "states": {
+      "confident": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.096,
+     "cer_mean": 0.48425,
+     "coverage": 1.0,
+     "accuracy_when_confident": 0.096,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.1111111111111111,
+      "La Belle Aurore": 0.16778523489932887,
+      "Reenie Beanie": 0.017543859649122806
+     }
+    },
+    "micr_line": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    }
+   },
+   "normalised": {
+    "amount_paise@amount_words": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "amount_paise@amount_figures": {
+     "n": 500,
+     "states": {
+      "confident": 194,
+      "not_detected": 306
+     },
+     "detected_rate": 0.388,
+     "exact_match": 0.094,
+     "cer_mean": null,
+     "coverage": 0.388,
+     "accuracy_when_confident": 0.2422680412371134,
+     "silent_error_rate": 0.294,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "date_iso": {
+     "n": 500,
+     "states": {
+      "not_detected": 433,
+      "confident": 67
+     },
+     "detected_rate": 0.134,
+     "exact_match": 0.096,
+     "cer_mean": null,
+     "coverage": 0.134,
+     "accuracy_when_confident": 0.7164179104477612,
+     "silent_error_rate": 0.038,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "cheque_number": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    }
+   },
+   "cheque_level": {
+    "silent_error_cheque_rate": 0.636,
+    "definition": "share of cheques with >=1 critical field marked confident but wrong"
+   }
+  },
+  "public": null,
+  "printout": null
+ },
+ "notes": [
+  "DIAGNOSTIC: GT boxes replaced V1 YOLO (oracle). This is NOT an achievable pipeline result; it isolates V1 TrOCR quality.",
+  "V1 run on 500 images from data\\synth\\v1\\test\\gt.jsonl",
+  "state policy: as_reported (V1 shows every OCR output with confidence 100.0; that constant is NOT used as a confidence)",
+  "V1 has no ifsc / amount_words / micr_line outputs -> not_detected. V1 ChqNo crop scored as normalised cheque_number.",
+  "device: cuda; YOLO weights sha256 d60c294ed3ded6ea5642eaccfebb203be06decf47438c8eea967e37d7830eca6"
+ ]
+}

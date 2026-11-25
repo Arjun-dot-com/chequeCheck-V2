@@ -1,0 +1,157 @@
+{
+ "generated_for_date": "2026-11-25",
+ "cases": [
+  {
+   "case": "approved",
+   "file": "demo/cases/approved.png",
+   "mode": "presenting",
+   "expected": "APPROVED",
+   "expected_rule": "all-checks",
+   "note": "clean cheque, words == figures, valid date",
+   "account_last4": "6639",
+   "cheque_number": "812357",
+   "truth": {
+    "payee": "Anita Traders",
+    "date": "2026-11-20",
+    "words": "Rupees Twenty Five Thousand Only",
+    "figures": "25,000/-",
+    "words_paise": 2500000,
+    "figures_paise": 2500000,
+    "account_number": "67341436639"
+   }
+  },
+  {
+   "case": "rejected_words_ne_figures",
+   "file": "demo/cases/rejected_words_ne_figures.png",
+   "mode": "presenting",
+   "expected": "REJECTED",
+   "expected_rule": "EX-01",
+   "note": "words Rs 1,00,000 vs figures Rs 75,000 - REJECTED only if both fields are read confidently",
+   "account_last4": "6639",
+   "cheque_number": "812357",
+   "truth": {
+    "payee": "Anita Traders",
+    "date": "2026-11-20",
+    "words": "Rupees One Lakh Only",
+    "figures": "75,000/-",
+    "words_paise": 10000000,
+    "figures_paise": 7500000,
+    "account_number": "67341436639"
+   }
+  },
+  {
+   "case": "review_words_ne_figures",
+   "file": "demo/cases/review_words_ne_figures.png",
+   "mode": "presenting",
+   "expected": "NEEDS_REVIEW",
+   "expected_rule": "EX-01",
+   "note": "words Rs 52,000 vs figures Rs 25,000 with at least one field uncertain",
+   "account_last4": "6639",
+   "cheque_number": "812357",
+   "truth": {
+    "payee": "Anita Traders",
+    "date": "2026-11-20",
+    "words": "Rupees Fifty Two Thousand Only",
+    "figures": "25,000/-",
+    "words_paise": 5200000,
+    "figures_paise": 2500000,
+    "account_number": "67341436639"
+   }
+  },
+  {
+   "case": "rejected_stale",
+   "file": "demo/cases/rejected_stale.png",
+   "mode": "presenting",
+   "expected": "REJECTED",
+   "expected_rule": "RL-01",
+   "note": "dated about 4 months ago",
+   "account_last4": "6639",
+   "cheque_number": "812357",
+   "truth": {
+    "payee": "Anita Traders",
+    "date": "2026-07-23",
+    "words": "Rupees Twenty Five Thousand Only",
+    "figures": "25,000/-",
+    "words_paise": 2500000,
+    "figures_paise": 2500000,
+    "account_number": "67341436639"
+   }
+  },
+  {
+   "case": "on_hold_postdated",
+   "file": "demo/cases/on_hold_postdated.png",
+   "mode": "presenting",
+   "expected": "ON_HOLD",
+   "expected_rule": "RL-02",
+   "note": "dated 20 days ahead",
+   "account_last4": "6639",
+   "cheque_number": "812357",
+   "truth": {
+    "payee": "Anita Traders",
+    "date": "2026-12-15",
+    "words": "Rupees Twenty Five Thousand Only",
+    "figures": "25,000/-",
+    "words_paise": 2500000,
+    "figures_paise": 2500000,
+    "account_number": "67341436639"
+   }
+  },
+  {
+   "case": "rejected_stop_payment",
+   "file": "demo/cases/rejected_stop_payment.png",
+   "mode": "paying",
+   "expected": "REJECTED",
+   "expected_rule": "AC-03",
+   "note": "demo account 900000000003 has a stop payment on cheque 000123",
+   "account_last4": "0003",
+   "cheque_number": "000123",
+   "truth": {
+    "payee": "Ravi Kumar",
+    "date": "2026-11-20",
+    "words": "Rupees Twenty Five Thousand Only",
+    "figures": "25,000/-",
+    "words_paise": 2500000,
+    "figures_paise": 2500000,
+    "account_number": "900000000003"
+   }
+  },
+  {
+   "case": "review_signature_missing_reference",
+   "file": "demo/cases/review_signature_missing_reference.png",
+   "mode": "paying",
+   "expected": "NEEDS_REVIEW",
+   "expected_rule": "SG-01",
+   "note": "demo account 900000000001 has no reference signatures -> SG-01 not_checked(missing_reference)",
+   "account_last4": "0001",
+   "cheque_number": "000101",
+   "truth": {
+    "payee": "Ravi Kumar",
+    "date": "2026-11-20",
+    "words": "Rupees Twenty Five Thousand Only",
+    "figures": "25,000/-",
+    "words_paise": 2500000,
+    "figures_paise": 2500000,
+    "account_number": "900000000001"
+   }
+  },
+  {
+   "case": "review_positive_pay_mismatch",
+   "file": "demo/cases/review_positive_pay_mismatch.png",
+   "mode": "paying",
+   "expected": "NEEDS_REVIEW",
+   "expected_rule": "AC-05",
+   "note": "Positive Pay registered Rs 2,922; cheque written for Rs 5,000 more",
+   "account_last4": "6639",
+   "cheque_number": "812356",
+   "truth": {
+    "payee": "Suresh Sharma",
+    "date": "2026-11-20",
+    "words": "Rupees Seven Thousand Nine Hundred Twenty Two Only",
+    "figures": "7,922/-",
+    "words_paise": 792200,
+    "figures_paise": 792200,
+    "account_number": "67341436639"
+   }
+  }
+ ]
+}

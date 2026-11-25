@@ -1,0 +1,73 @@
+{
+ "run_id": "det_20261125_145801_yolov8s",
+ "split": "test",
+ "note": "synthetic test split; handwriting fonts held out from train/val",
+ "weights": "models\\detector\\det_20261125_145801_yolov8s\\weights\\best.pt",
+ "imgsz": 1024,
+ "mAP50": 0.995,
+ "mAP50_95": 0.9382,
+ "precision": 0.999,
+ "recall": 0.9993,
+ "per_class": {
+  "bank_block": {
+   "precision": 0.9991,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9905
+  },
+  "ifsc": {
+   "precision": 0.9992,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9352
+  },
+  "account_number": {
+   "precision": 0.9992,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9393
+  },
+  "payee": {
+   "precision": 0.9989,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.909
+  },
+  "amount_words": {
+   "precision": 1.0,
+   "recall": 0.994,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9087
+  },
+  "amount_figures": {
+   "precision": 0.9991,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9245
+  },
+  "date": {
+   "precision": 0.9985,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9948
+  },
+  "signature": {
+   "precision": 0.9976,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9277
+  },
+  "micr_line": {
+   "precision": 0.9996,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9139
+  }
+ },
+ "speed_ms_per_image": {
+  "preprocess": 4.15,
+  "inference": 10.84,
+  "loss": 0.0,
+  "postprocess": 2.08
+ }
+}

@@ -1,0 +1,642 @@
+{
+ "summary": {
+  "n": 500,
+  "eval_clock": "each cheque presented on its GT date + 10 days",
+  "latency_ms": {
+   "mean": 3300.2,
+   "p50": 2869.8,
+   "p95": 6316.2
+  },
+  "vram_peak_mb": 1729.1,
+  "modes": {
+   "presenting": {
+    "decisions": {
+     "NEEDS_REVIEW": 500
+    },
+    "oracle_decisions": {
+     "APPROVED": 500
+    },
+    "automation_rate": 0.0,
+    "n_automated": 0,
+    "silent_decision_errors": 0,
+    "silent_decision_error_rate_of_automated": null,
+    "silent_decision_error_examples": [],
+    "deciding_rules": {
+     "EX-01": 391,
+     "RL-01": 74,
+     "field:payee": 32,
+     "field:amount_figures": 3
+    }
+   },
+   "paying": {
+    "decisions": {
+     "NEEDS_REVIEW": 500
+    },
+    "oracle_decisions": {
+     "NEEDS_REVIEW": 300,
+     "APPROVED": 45,
+     "REJECTED": 155
+    },
+    "automation_rate": 0.0,
+    "n_automated": 0,
+    "silent_decision_errors": 0,
+    "silent_decision_error_rate_of_automated": null,
+    "silent_decision_error_examples": [],
+    "deciding_rules": {
+     "EX-01": 317,
+     "AC-04": 80,
+     "RL-01": 72,
+     "field:payee": 17,
+     "AC-02": 11,
+     "field:amount_figures": 2,
+     "AC-01": 1
+    }
+   }
+  },
+  "sg01_outcomes_paying": {
+   "fail_unverified": 393,
+   "pass": 75,
+   "fail_verified": 29,
+   "not_checked": 3
+  },
+  "rules_version": "rules-1.1.0",
+  "redecided": "decisions recomputed from persisted extraction after a rules change (no re-extraction)"
+ },
+ "fields_v2": {
+  "synthetic": {
+   "n_cheques": 500,
+   "missing_predictions": 0,
+   "fields": {
+    "bank_block": {
+     "n": 500,
+     "states": {
+      "uncertain": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.424,
+     "cer_mean": 0.02265634956108103,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": 0.5028146221683514,
+     "n_with_confidence": 500,
+     "calibration_flags": {
+      "False": 500
+     },
+     "exact_by_font": {}
+    },
+    "ifsc": {
+     "n": 500,
+     "states": {
+      "confident": 444,
+      "uncertain": 56
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.95,
+     "cer_mean": 0.004909090909090907,
+     "coverage": 0.888,
+     "accuracy_when_confident": 0.9752252252252253,
+     "silent_error_rate": null,
+     "ece": 0.0215734280225531,
+     "n_with_confidence": 500,
+     "calibration_flags": {
+      "synthetic_only": 500
+     },
+     "exact_by_font": {}
+    },
+    "account_number": {
+     "n": 500,
+     "states": {
+      "confident": 488,
+      "uncertain": 12
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.994,
+     "cer_mean": 0.0004,
+     "coverage": 0.976,
+     "accuracy_when_confident": 0.9938524590163934,
+     "silent_error_rate": 0.006,
+     "ece": 0.026464563238964473,
+     "n_with_confidence": 500,
+     "calibration_flags": {
+      "synthetic_only": 500
+     },
+     "exact_by_font": {}
+    },
+    "payee": {
+     "n": 500,
+     "states": {
+      "uncertain": 446,
+      "confident": 54
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.654,
+     "cer_mean": 0.051907684500480306,
+     "coverage": 0.108,
+     "accuracy_when_confident": 1.0,
+     "silent_error_rate": 0.0,
+     "ece": 0.21670909896844204,
+     "n_with_confidence": 500,
+     "calibration_flags": {
+      "synthetic_only": 500
+     },
+     "exact_by_font": {
+      "Cedarville Cursive": 0.7206703910614525,
+      "La Belle Aurore": 0.6375838926174496,
+      "Reenie Beanie": 0.5988372093023255
+     }
+    },
+    "amount_words": {
+     "n": 500,
+     "states": {
+      "confident": 309,
+      "uncertain": 191
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.238,
+     "cer_mean": 0.21983802932546362,
+     "coverage": 0.618,
+     "accuracy_when_confident": 0.3851132686084142,
+     "silent_error_rate": null,
+     "ece": 0.38877460835658023,
+     "n_with_confidence": 309,
+     "calibration_flags": {
+      "synthetic_only": 309
+     },
+     "exact_by_font": {
+      "Cedarville Cursive": 0.19642857142857142,
+      "La Belle Aurore": 0.2012987012987013,
+      "Reenie Beanie": 0.3089887640449438
+     }
+    },
+    "amount_figures": {
+     "n": 500,
+     "states": {
+      "uncertain": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.068,
+     "cer_mean": 0.3149896825396826,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": 0.6562957413473881,
+     "n_with_confidence": 405,
+     "calibration_flags": {
+      "False": 405
+     },
+     "exact_by_font": {
+      "Cedarville Cursive": 0.028409090909090908,
+      "La Belle Aurore": 0.08609271523178808,
+      "Reenie Beanie": 0.09248554913294797
+     }
+    },
+    "date": {
+     "n": 500,
+     "states": {
+      "uncertain": 500
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.372,
+     "cer_mean": 0.19575,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": 0.31501218981409695,
+     "n_with_confidence": 450,
+     "calibration_flags": {
+      "False": 450
+     },
+     "exact_by_font": {
+      "Cedarville Cursive": 0.46111111111111114,
+      "La Belle Aurore": 0.4563758389261745,
+      "Reenie Beanie": 0.2046783625730994
+     }
+    },
+    "micr_line": {
+     "n": 500,
+     "states": {
+      "confident": 354,
+      "uncertain": 146
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.698,
+     "cer_mean": 0.06320000000000008,
+     "coverage": 0.708,
+     "accuracy_when_confident": 0.9745762711864406,
+     "silent_error_rate": null,
+     "ece": 0.2196069597108557,
+     "n_with_confidence": 383,
+     "calibration_flags": {
+      "synthetic_only": 383
+     },
+     "exact_by_font": {}
+    }
+   },
+   "normalised": {
+    "amount_paise@amount_words": {
+     "n": 500,
+     "states": {
+      "confident": 309,
+      "not_detected": 191
+     },
+     "detected_rate": 0.618,
+     "exact_match": 0.606,
+     "cer_mean": null,
+     "coverage": 0.618,
+     "accuracy_when_confident": 0.9805825242718447,
+     "silent_error_rate": 0.012,
+     "ece": 0.21009168969844297,
+     "n_with_confidence": 309,
+     "calibration_flags": {
+      "synthetic_only": 309
+     },
+     "exact_by_font": {}
+    },
+    "amount_paise@amount_figures": {
+     "n": 500,
+     "states": {
+      "uncertain": 405,
+      "not_detected": 95
+     },
+     "detected_rate": 0.81,
+     "exact_match": 0.224,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": 0.467203115262097,
+     "n_with_confidence": 405,
+     "calibration_flags": {
+      "False": 405
+     },
+     "exact_by_font": {}
+    },
+    "date_iso": {
+     "n": 500,
+     "states": {
+      "uncertain": 450,
+      "not_detected": 50
+     },
+     "detected_rate": 0.9,
+     "exact_match": 0.374,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": 0.3127899675918747,
+     "n_with_confidence": 450,
+     "calibration_flags": {
+      "False": 450
+     },
+     "exact_by_font": {}
+    },
+    "cheque_number": {
+     "n": 500,
+     "states": {
+      "confident": 354,
+      "not_detected": 117,
+      "uncertain": 29
+     },
+     "detected_rate": 0.766,
+     "exact_match": 0.762,
+     "cer_mean": null,
+     "coverage": 0.708,
+     "accuracy_when_confident": 1.0,
+     "silent_error_rate": 0.0,
+     "ece": 0.27814556872253315,
+     "n_with_confidence": 383,
+     "calibration_flags": {
+      "synthetic_only": 383
+     },
+     "exact_by_font": {}
+    }
+   },
+   "cheque_level": {
+    "silent_error_cheque_rate": 0.018,
+    "definition": "share of cheques with >=1 critical field marked confident but wrong"
+   }
+  },
+  "public": null,
+  "printout": null
+ },
+ "fields_v1": {
+  "synthetic": {
+   "n_cheques": 500,
+   "missing_predictions": 0,
+   "fields": {
+    "bank_block": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "ifsc": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "account_number": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "payee": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "amount_words": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "amount_figures": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "date": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "micr_line": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    }
+   },
+   "normalised": {
+    "amount_paise@amount_words": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "amount_paise@amount_figures": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "date_iso": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "cheque_number": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    }
+   },
+   "cheque_level": {
+    "silent_error_cheque_rate": 0.0,
+    "definition": "share of cheques with >=1 critical field marked confident but wrong"
+   }
+  },
+  "public": null,
+  "printout": null
+ },
+ "detector": {
+  "mAP50": 0.995,
+  "mAP50_95": 0.9382,
+  "per_class": {
+   "bank_block": {
+    "precision": 0.9991,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9905
+   },
+   "ifsc": {
+    "precision": 0.9992,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9352
+   },
+   "account_number": {
+    "precision": 0.9992,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9393
+   },
+   "payee": {
+    "precision": 0.9989,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.909
+   },
+   "amount_words": {
+    "precision": 1.0,
+    "recall": 0.994,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9087
+   },
+   "amount_figures": {
+    "precision": 0.9991,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9245
+   },
+   "date": {
+    "precision": 0.9985,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9948
+   },
+   "signature": {
+    "precision": 0.9976,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9277
+   },
+   "micr_line": {
+    "precision": 0.9996,
+    "recall": 1.0,
+    "mAP50": 0.995,
+    "mAP50_95": 0.9139
+   }
+  }
+ },
+ "signature": {
+  "eer": 0.2182,
+  "eer_threshold": 0.625,
+  "roc_auc": 0.8502,
+  "eer_by_impostor_type": {
+   "skilled_forgery": 0.2136,
+   "other_writer": 0.2205
+  },
+  "at_t_low": {
+   "far": 0.0011,
+   "frr": 0.9864
+  },
+  "at_t_high": {
+   "far": 0.6568,
+   "frr": 0.0261
+  },
+  "bands_genuine": {
+   "match": 0.0136,
+   "uncertain": 0.9602,
+   "mismatch": 0.0261,
+   "n": 880
+  },
+  "bands_skilled_forgery": {
+   "match": 0.0,
+   "uncertain": 0.6591,
+   "mismatch": 0.3409,
+   "n": 440
+  },
+  "bands_other_writer": {
+   "match": 0.0023,
+   "uncertain": 0.6523,
+   "mismatch": 0.3455,
+   "n": 440
+  }
+ }
+}

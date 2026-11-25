@@ -1,0 +1,68 @@
+{
+ "tpl_00.png": {
+  "detector": 5,
+  "template_fallback": 4,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.0,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "tpl_05.png": {
+  "detector": 5,
+  "template_fallback": 4,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.0,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "tpl_10.png": {
+  "detector": 5,
+  "template_fallback": 4,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.0,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "tpl_15.png": {
+  "detector": 5,
+  "template_fallback": 4,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.0,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "tpl_20.png": {
+  "detector": 5,
+  "template_fallback": 4,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.0,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ },
+ "tpl_25.png": {
+  "detector": 5,
+  "template_fallback": 4,
+  "missing": [],
+  "deskew": {
+   "estimated_deg": 0.0,
+   "applied": false,
+   "method": "hough_weighted_median",
+   "min_skew_deg": 0.3
+  }
+ }
+}

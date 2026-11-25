@@ -1,0 +1,114 @@
+# Synthetic CTS-2010-style cheque generator configuration.
+# Every config file carries a version string; it is copied into every GT record.
+version: "synth-1.0.0"
+
+seed: 20261125
+output_dir: data/synth/v1
+workers: 0            # 0 = auto (cpu_count - 1); 1 = single process (debuggable)
+
+splits:
+  train: 4000
+  val: 500
+  test: 500
+
+render:
+  width_mm: 202.0
+  height_mm: 92.0
+  px_per_mm: 7.92     # ~201 DPI -> 1600 x 729 px cheque
+  specimen_mark: true # tiny "SYNTHETIC SPECIMEN" print; keeps images clearly non-negotiable
+  jpeg_quality_default: 95
+
+fonts:
+  dir: data/fonts
+  # Handwriting-style fonts (OFL / Apache). Names must match synth/download_fonts.py.
+  handwriting:
+    - Caveat
+    - Homemade Apple
+    - Dancing Script
+    - Indie Flower
+    - Reenie Beanie
+    - Shadows Into Light
+    - Kalam
+    - Nothing You Could Do
+    - La Belle Aurore
+    - Cedarville Cursive
+  # Fonts reserved for the TEST split only (never seen in train/val).
+  heldout_test:
+    - La Belle Aurore
+    - Cedarville Cursive
+    - Reenie Beanie
+  # Printed-text font pairs [regular, bold]; each bank picks one. Pairs that fail to load are
+  # skipped; if none load, Pillow's built-in font is used (flagged in GT).
+  printed_pairs:
+    - [C:/Windows/Fonts/arial.ttf, C:/Windows/Fonts/arialbd.ttf]
+    - [C:/Windows/Fonts/verdana.ttf, C:/Windows/Fonts/verdanab.ttf]
+    - [C:/Windows/Fonts/tahoma.ttf, C:/Windows/Fonts/tahomabd.ttf]
+    - [C:/Windows/Fonts/georgia.ttf, C:/Windows/Fonts/georgiab.ttf]
+    - [C:/Windows/Fonts/times.ttf, C:/Windows/Fonts/timesbd.ttf]
+    - [DejaVuSans.ttf, DejaVuSans-Bold.ttf]
+  # Fonts checked (in order) for the Rupee sign glyph U+20B9; if none has it, "Rs." is printed.
+  rupee_candidates: [C:/Windows/Fonts/arial.ttf, C:/Windows/Fonts/Nirmala.ttc, DejaVuSans.ttf]
+
+micr:
+  micr_font_path: data/fonts/micr/GnuMICR.otf
+  # Character in the MICR font that renders each E-13B symbol (GnuMICR: A=transit, C=on-us).
+  transit_char: "A"
+  on_us_char: "C"
+  # Used only when micr_font_path is missing. GT records micr_font=fallback.
+  fallback_font_candidates: [C:/Windows/Fonts/consola.ttf, C:/Windows/Fonts/cour.ttf, DejaVuSansMono.ttf]
+  fallback_symbol_font_candidates: [C:/Windows/Fonts/seguisym.ttf, DejaVuSans.ttf]
+  txn_codes: ["10", "11", "12", "29", "31"]
+
+dates:                         # cheque dates sampled uniformly in this range (ISO)
+  start: "2025-06-01"
+  end: "2027-03-31"
+
+amount:
+  min_rupees: 1
+  max_rupees: 9999999          # Rs 99,99,999
+  p_paise: 0.08                # probability of non-zero paise (always written in words too)
+
+handwriting:
+  ink_colors_bgr:              # blue-ish and black-ish inks (B, G, R)
+    blue: [[140, 40, 20], [160, 60, 30], [120, 30, 10], [170, 80, 40]]
+    black: [[25, 25, 25], [40, 35, 30], [15, 15, 20]]
+  p_blue: 0.6
+  size_jitter: 0.08            # per-char relative size jitter
+  baseline_wobble_px: 3.0      # amplitude of per-char baseline wobble at 1600 px width
+  slant_deg: [-12, 18]         # per-field slant range
+  slant_char_jitter_deg: 3
+  stroke_width: [0, 1]         # extra stroke px (0 = font native)
+
+events:
+  p_strike_bearer: 0.35
+  p_crossing: 0.4
+  p_crossing_text: 0.5         # "A/C PAYEE" between crossing lines
+  p_words_two_lines: 0.45      # force a line break even if words fit on one line
+
+bank:
+  accounts_per_split_ratio: 0.25   # n_accounts = max(1, ceil(n_cheques * ratio))
+  p_two_signatories: 0.25
+  p_positive_pay: 0.3
+  ref_signatures_per_signatory: 3
+  cheque_book_leaves: [25, 50, 100]
+
+augment:
+  enabled: true
+  p_photo_background: 0.35   # textured "phone photo" surround; else plain scanner bed
+  canvas_scale_photo: [1.08, 1.35]
+  canvas_scale_scan: [1.01, 1.05]
+  rotation_deg: 4.0
+  p_rotation: 0.8
+  perspective: 0.025         # max corner displacement as fraction of cheque width
+  p_perspective: 0.5
+  p_blur: 0.3
+  blur_sigma: [0.4, 1.4]
+  p_jpeg: 0.7
+  jpeg_quality: [40, 95]
+  p_brightness_contrast: 0.6
+  brightness: [-30, 25]
+  contrast: [0.8, 1.15]
+  p_shadow: 0.35
+  shadow_strength: [0.15, 0.45]
+  p_noise: 0.4
+  noise_sigma: [2.0, 8.0]

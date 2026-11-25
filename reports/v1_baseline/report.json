@@ -1,0 +1,239 @@
+{
+ "name": "v1_baseline",
+ "eval_config_version": "eval-1.1.0",
+ "gt_files": [
+  "data\\synth\\v1\\test\\gt.jsonl"
+ ],
+ "n_predictions": 500,
+ "pipelines": [
+  "v1-baseline"
+ ],
+ "groups": {
+  "synthetic": {
+   "n_cheques": 500,
+   "missing_predictions": 0,
+   "fields": {
+    "bank_block": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "ifsc": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "account_number": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "payee": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "amount_words": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "amount_figures": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "date": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {
+      "Cedarville Cursive": 0.0,
+      "La Belle Aurore": 0.0,
+      "Reenie Beanie": 0.0
+     }
+    },
+    "micr_line": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": 1.0,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    }
+   },
+   "normalised": {
+    "amount_paise@amount_words": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "amount_paise@amount_figures": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "date_iso": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    },
+    "cheque_number": {
+     "n": 500,
+     "states": {
+      "not_detected": 500
+     },
+     "detected_rate": 0.0,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": null,
+     "n_with_confidence": 0,
+     "calibration_flags": {},
+     "exact_by_font": {}
+    }
+   },
+   "cheque_level": {
+    "silent_error_cheque_rate": 0.0,
+    "definition": "share of cheques with >=1 critical field marked confident but wrong"
+   }
+  },
+  "public": null,
+  "printout": null
+ },
+ "notes": [
+  "Faithful V1: V1 YOLO detector + V1 TrOCR. V1 YOLO (stopped at epoch 11/50, mAP50 0.03) detected no field on any test image.",
+  "state policy: as_reported (V1 shows every OCR output with confidence 100.0; that constant is NOT used as a confidence)"
+ ]
+}

@@ -1,0 +1,14 @@
+# API hardening settings (Phase 7). Environment variables override where noted.
+version: "app-1.0.0"
+
+cors_origins:                 # env CHEQUECHECK_CORS (comma-separated) overrides
+  - http://localhost:5173
+  - http://127.0.0.1:5173
+
+upload:
+  max_bytes: 10485760         # 10 MB (also enforced client-side)
+  max_pdf_pages: 4            # longer PDFs are refused; only page 1 is ever processed
+
+rate_limit:                   # in-memory, per user, POST /cheques only
+  uploads_per_window: 20
+  window_s: 60

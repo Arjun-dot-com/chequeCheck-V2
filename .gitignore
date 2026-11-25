@@ -1,0 +1,96 @@
+# Python bytecode and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Test, type-check, lint, and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Runtime uploads, generated crops, logs, and local audit data
+temp_uploads/
+cropped_fields/
+*.log
+bank_data/audit_log.json
+
+# V2: ALL data (synthetic datasets, fonts, SQLite DBs, stored images/crops,
+# printout photos) stays out of git. Rule 9.
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# V2: generated eval reports contain images/derived data; keep only markdown/json summaries
+reports/**/*.png
+reports/**/*.jpg
+reports/**/preds.jsonl
+reports/**/scored.jsonl
+
+# Real cheque images, wherever they end up
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.tif
+*.tiff
+!frontend/**/*.png
+# synthetic-only contact sheet (fictional banks, no real images) is fine to commit
+!reports/synth_samples.png
+
+# Local secrets and deployment overrides
+.env
+.env.*
+!.env.example
+
+# PyTorch/Ultralytics/Hugging Face model binaries
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+pytorch_model*.bin
+*.ttf
+*.otf
+*.ttc
+
+# Training runs and generated Ultralytics artifacts
+runs/
+# V2 model store: weights + run dirs never committed; models/registry.json (metadata) is.
+models/detector/
+models/pretrained/
+models/signature/
+reports/detector/**/*.png
+reports/detector/**/*.jpg
+cv_core/models/
+cv_core/data/
+
+# Regenerable dataset/model caches
+*.cache
+.cache/huggingface/
+.huggingface/
+huggingface_cache/
+
+# Front end build output and dependencies
+frontend/node_modules/
+frontend/dist/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

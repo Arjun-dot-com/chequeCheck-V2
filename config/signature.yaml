@@ -1,0 +1,20 @@
+# Signature verifier training (Phase 5).
+version: "signature-train-1.0.0"
+data_roots: [data/signatures/cedar, data/signatures/bhsig260]   # whichever exist are used
+seed: 20261125
+split: {frac_val: 0.2, frac_test: 0.2}     # writer-independent (CEDAR: 33/11/11 writers)
+epochs: 80
+patience: 25                               # early stop on validation EER (noisy with few val writers)
+batch_size: 128
+lr: 0.0001
+weight_decay: 0.0005
+margin: 1.0
+max_genuine_pairs_per_writer: 80
+time_budget_min: 45
+target_far_accept: 0.01    # t_low: largest distance with validation FAR <= 1% (accept below)
+target_frr_reject: 0.01    # t_high: smallest distance with validation FRR <= 1% (reject above)
+activate_max_test_eer: 0.25
+runs_dir: models/signature
+reports_dir: reports/signature
+registry: models/registry.json
+thresholds_file: config/thresholds.yaml

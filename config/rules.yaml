@@ -1,0 +1,54 @@
+# Rules engine configuration (Phase 4). RULES_VERSION is derived from this version string.
+version: "rules-1.1.0"   # 1.1: unknown account never yields a verified AC-01/02 failure; amount failures need both amount reads confident
+
+# Rules whose verified failure REJECTS the cheque (decision step 2). The spec marks EX-01 and RL-01 HARD;
+# the account rules below are added because a verified inactive account / unissued leaf / stop payment /
+# insufficient funds / duplicate presentment is a return reason, and the stated precedence would
+# otherwise let a verified failure of a non-hard rule fall through to APPROVED.
+hard_rules: [EX-01, RL-01, AC-01, AC-02, AC-03, AC-04, AC-06]
+
+# Critical fields: APPROVED requires every one of these to be `confident`.
+critical_fields:
+  presenting: [payee, amount_words, amount_figures, date, micr_line]
+  paying: [payee, amount_words, amount_figures, date, micr_line, account_number]
+
+# Requirement overrides (default: required). RL-03 / RL-04 are stubs without a detector yet:
+# they report not_checked(component_unavailable) as OPTIONAL so they do not block every cheque —
+# they are never reported as pass.
+optional_rules: [EX-04, EX-06, RL-03, RL-04, TM-02]
+
+image_quality:          # IQ-01 (measured on the image resized to 1600 px wide)
+  min_width_px: 1000
+  min_laplacian_var: 20.0
+  max_glare_frac: 0.08   # share of near-saturated pixels
+  max_skew_deg: 8.0
+
+stale_months: 3          # RL-01
+positive_pay:            # AC-05
+  threshold_paise: 5000000   # Rs 50,000: at/above this a Positive Pay entry is REQUIRED
+  payee_min_similarity: 0.85
+behaviour:               # TM-02
+  amount_vs_typical_factor: 5.0   # flag if amount > factor x account's 90th-percentile historic amount
+  min_history: 3
+  large_amount_paise: 10000000    # new payee + amount >= Rs 1,00,000 -> flag
+
+# EX-06: IFSC bank prefix -> 3-digit MICR bank code. Fictional synthetic banks below; add real
+# mappings only from an authoritative source. Unknown prefix -> EX-06 not_checked.
+bank_codes:
+  XKLB: "701"
+  XDKB: "702"
+  XNMB: "703"
+  XGLC: "704"
+  XTSB: "705"
+  XMPB: "706"
+  XAHB: "707"
+  XKMB: "708"
+  XCCB: "709"
+  XVPB: "710"
+
+review:                  # Phase 6 maker-checker
+  checker_amount_limit_paise: 10000000   # Rs 1,00,000: at/above this a checker must approve the reviewer's proposal
+
+mock_bank:
+  base_url: http://127.0.0.1:8001
+  timeout_s: 2.0

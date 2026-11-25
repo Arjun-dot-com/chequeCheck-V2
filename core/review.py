@@ -1,0 +1,239 @@
+"""Human review + maker-checker (Phase 6).
+
+* Review queue: cheques whose system decision is NEEDS_REVIEW, oldest first.
+* A reviewer submits field corrections (each with a reason) and a proposed outcome (with a reason).
+  Corrections create a NEW run of field_result rows (originals are never overwritten); rules + decision
+  are re-run on the corrected values and stored for that run — both the original and the corrected
+  system decisions are kept.
+* A checker (a DIFFERENT user — enforced here) must approve/reject the proposal when:
+  amount >= checker_amount_limit_paise, or the proposal is REJECTED, or the amount is unknown.
+  Otherwise the reviewer's proposal is final.
+* If, with the corrected values, the system decision is REJECTED (a hard rule fails on confirmed
+  values) or ON_HOLD (verified post-dated), the reviewer can only propose that same outcome.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+
+from pydantic import BaseModel, Field
+from sqlmodel import Session, select
+
+from core.db import Cheque, DecisionRow, FieldResult, Review, audit, now
+from core.orchestrator import Orchestrator, UploadRejected
+from cv_core.readers.base import ReadResult
+
+CORRECTABLE = ("payee", "amount_words", "amount_figures", "date", "account_number", "ifsc", "cheque_number")
+PROPOSALS = ("APPROVED", "REJECTED", "ON_HOLD")
+
+
+class Correction(BaseModel):
+    field: str
+    value: str
+    reason: str = Field(min_length=3)
+
+
+class ReviewSubmission(BaseModel):
+    corrections: list[Correction] = Field(default_factory=list)
+    proposed_outcome: str
+    reason: str = Field(min_length=3)
+
+
+class CheckSubmission(BaseModel):
+    action: str  # approve | reject
+    reason: str = Field(min_length=3)
+
+
+def normalise_correction(field: str, value: str) -> object:
+    """Validate + normalise a human-entered value. Money: integer paise only."""
+    v = value.strip()
+    if field in ("amount_words", "amount_figures"):
+        if not re.fullmatch(r"\d{1,12}", v):
+            raise UploadRejected(f"{field}: enter the amount as integer paise (e.g. 12500000 for Rs 1,25,000)")
+        if int(v) <= 0:
+            raise UploadRejected(f"{field}: amount must be positive")
+        return int(v)
+    if field == "date":
+        try:
+            return dt.date.fromisoformat(v).isoformat()
+        except ValueError:
+            raise UploadRejected("date: use YYYY-MM-DD") from None
+    if field == "account_number":
+        if not re.fullmatch(r"\d{9,18}", v):
+            raise UploadRejected("account_number: 9-18 digits")
+        return v
+    if field == "ifsc":
+        if not re.fullmatch(r"[A-Z]{4}0[A-Z0-9]{6}", v.upper()):
+            raise UploadRejected("ifsc: invalid format")
+        return v.upper()
+    if field == "cheque_number":
+        if not re.fullmatch(r"\d{6}", v):
+            raise UploadRejected("cheque_number: 6 digits")
+        return v
+    if field == "payee":
+        if not v:
+            raise UploadRejected("payee: empty")
+        return " ".join(v.upper().split())
+    raise UploadRejected(f"field {field} cannot be corrected")
+
+
+class ReviewService:
+    def __init__(self, orc: Orchestrator, checker_amount_limit_paise: int = 1_00_000 * 100) -> None:
+        self.orc = orc
+        self.limit = checker_amount_limit_paise
+
+    # ------------------------------------------------------------------ queues
+    def _decision(self, s: Session, cid: str, run: int) -> DecisionRow | None:
+        return s.exec(select(DecisionRow).where(DecisionRow.cheque_id == cid, DecisionRow.run == run)).first()
+
+    def _amount(self, s: Session, cid: str, run: int) -> int | None:
+        for f in ("amount_figures", "amount_words"):
+            r = s.exec(select(FieldResult).where(FieldResult.cheque_id == cid, FieldResult.run == run, FieldResult.field == f)).first()
+            if r is not None and r.value:
+                v = json.loads(r.value)
+                if isinstance(v, int) and r.state in ("confident", "uncertain"):
+                    return v
+        return None
+
+    def review_queue(self) -> list[dict]:
+        with Session(self.orc.engine) as s:
+            items = []
+            for c in s.exec(select(Cheque).where(Cheque.stage.in_(("DECIDED", "IN_REVIEW"))).order_by(Cheque.created_at)).all():  # type: ignore[attr-defined]
+                d = self._decision(s, c.id, 0)
+                if d is None or d.outcome != "NEEDS_REVIEW" or c.final_outcome:
+                    continue
+                items.append({"id": c.id, "created_at": c.created_at, "mode": c.mode, "stage": c.stage,
+                              "amount_paise": self._amount(s, c.id, 0), "deciding_rule": d.deciding_rule,
+                              "reasons": json.loads(d.reasons)[:3]})
+            return items
+
+    def checker_queue(self) -> list[dict]:
+        with Session(self.orc.engine) as s:
+            out = []
+            for c in s.exec(select(Cheque).where(Cheque.stage == "REVIEWED").order_by(Cheque.created_at)).all():  # type: ignore[arg-type]
+                if not c.checker_required or c.final_outcome:
+                    continue
+                prop = s.exec(select(Review).where(Review.cheque_id == c.id, Review.action == "propose")
+                              .order_by(Review.id.desc())).first()  # type: ignore[union-attr]
+                out.append({"id": c.id, "created_at": c.created_at, "mode": c.mode, "proposed_outcome": c.proposed_outcome,
+                            "proposed_by": prop.username if prop else None, "proposal": json.loads(prop.payload) if prop else {},
+                            "amount_paise": self._amount(s, c.id, c.review_run or 0)})
+            return out
+
+    # ------------------------------------------------------------------ reviewer
+    def submit(self, cid: str, user_id: str, username: str, sub: ReviewSubmission) -> dict:
+        if sub.proposed_outcome not in PROPOSALS:
+            raise UploadRejected("invalid proposed outcome")
+        with Session(self.orc.engine) as s:
+            c = s.get(Cheque, cid)
+            if c is None:
+                raise KeyError(cid)
+            d0 = self._decision(s, cid, 0)
+            if c.stage not in ("DECIDED", "IN_REVIEW") or d0 is None or d0.outcome != "NEEDS_REVIEW" or c.final_outcome:
+                raise UploadRejected("cheque is not awaiting review")
+            fields = {f.field: f for f in s.exec(select(FieldResult).where(FieldResult.cheque_id == cid, FieldResult.run == 0)).all()}
+            runs = [r.run for r in s.exec(select(DecisionRow).where(DecisionRow.cheque_id == cid)).all()]
+            run = max(runs) + 1
+            corrected: dict[str, dict] = {}
+            for corr in sub.corrections:
+                target = "micr_line" if corr.field == "cheque_number" else corr.field
+                if corr.field not in CORRECTABLE or target not in fields:
+                    raise UploadRejected(f"field {corr.field} cannot be corrected")
+                corrected[corr.field] = {"value": normalise_correction(corr.field, corr.value), "reason": corr.reason}
+            for name, orig in fields.items():  # copy every field into the new run (never overwrite run 0)
+                rr = ReadResult.model_validate_json(orig.provenance)
+                key = "cheque_number" if name == "micr_line" else name
+                if key in corrected:
+                    new_val = corrected[key]["value"]
+                    if name == "micr_line":
+                        base = dict(rr.value_normalised) if isinstance(rr.value_normalised, dict) else {}
+                        new_val = {**base, "cheque_number": new_val}
+                    rr = rr.model_copy(update={
+                        # a human-entered value has no model score: confidence None (never the old model score)
+                        "value_normalised": new_val, "state": "confident", "calibration": "human_review", "confidence": None,
+                        "raw_text": str(corrected[key]["value"]),
+                        "provenance": rr.provenance + [{"step": "human_correction", "by": username, "at": now(),
+                                                        "reason": corrected[key]["reason"], "previous_value": orig.value and json.loads(orig.value),
+                                                        "previous_state": orig.state, "previous_confidence": orig.confidence}],
+                        "reasons": rr.reasons + [f"value corrected by reviewer {username}: {corrected[key]['reason']}"]})
+                s.add(FieldResult(cheque_id=cid, run=run, field=name, state=rr.state, value=json.dumps(rr.value_normalised),
+                                  raw_text=rr.raw_text, confidence=rr.confidence, calibration=rr.calibration,
+                                  provenance=rr.model_dump_json()))
+            s.commit()
+            rows = list(s.exec(select(FieldResult).where(FieldResult.cheque_id == cid, FieldResult.run == run)).all())
+            from validation.rules_base import QualityMetrics
+
+            q = QualityMetrics.model_validate_json(c.quality) if c.quality else None
+            d_new = self.orc._validate_and_decide(s, c, run, rows, q, record_presentation=False)
+            # Humans cannot approve past a HARD rule that fails on human-confirmed values, nor release a
+            # verified post-dated cheque early. (The corrected run is kept on record either way.)
+            blocked = ((d_new.outcome == "REJECTED" and sub.proposed_outcome != "REJECTED")
+                       or (d_new.outcome == "ON_HOLD" and sub.proposed_outcome != "ON_HOLD"))
+            if blocked:
+                audit(s, username, "review.proposal_blocked", f"cheque:{cid}",
+                      {"run": run, "proposed_outcome": sub.proposed_outcome, "system_decision_after_corrections": d_new.outcome,
+                       "deciding_rule": d_new.deciding_rule})
+                s.commit()
+                raise UploadRejected(f"with the corrected values the system decision is {d_new.outcome} "
+                                     f"({d_new.reasons[0] if d_new.reasons else d_new.deciding_rule}); "
+                                     f"propose {d_new.outcome} instead")
+            amount = self._amount(s, cid, run)
+            checker = (amount is None or amount >= self.limit or sub.proposed_outcome == "REJECTED"
+                       or (sub.proposed_outcome == "APPROVED" and d_new.outcome == "REJECTED"))
+            c = s.get(Cheque, cid)
+            assert c is not None
+            c.review_run, c.proposed_outcome, c.proposed_by, c.checker_required = run, sub.proposed_outcome, user_id, checker
+            payload = {"run": run, "corrections": {k: {"value": v["value"], "reason": v["reason"]} for k, v in corrected.items()},
+                       "proposed_outcome": sub.proposed_outcome, "reason": sub.reason,
+                       "system_decision_original": d0.outcome, "system_decision_after_corrections": d_new.outcome,
+                       "checker_required": checker}
+            s.add(Review(cheque_id=cid, user_id=user_id, username=username, action="propose", notes=sub.reason, payload=json.dumps(payload)))
+            self.orc._advance(s, c, "REVIEWED")
+            audit(s, username, "review.propose", f"cheque:{cid}", payload)
+            if not checker:
+                self._finalise(s, c, sub.proposed_outcome, username, run)
+            s.commit()
+            return {"stage": c.stage, "run": run, "checker_required": checker, "final_outcome": c.final_outcome,
+                    "system_decision_after_corrections": d_new.outcome}
+
+    # ------------------------------------------------------------------ checker
+    def check(self, cid: str, user_id: str, username: str, sub: CheckSubmission) -> dict:
+        if sub.action not in ("approve", "reject"):
+            raise UploadRejected("invalid action")
+        with Session(self.orc.engine) as s:
+            c = s.get(Cheque, cid)
+            if c is None:
+                raise KeyError(cid)
+            if c.stage != "REVIEWED" or not c.checker_required or c.final_outcome:
+                raise UploadRejected("no proposal awaiting a checker")
+            if c.proposed_by == user_id:
+                raise UploadRejected("the checker must be a different user from the reviewer")
+            s.add(Review(cheque_id=cid, user_id=user_id, username=username, action=f"check_{sub.action}", notes=sub.reason,
+                         payload=json.dumps({"proposed_outcome": c.proposed_outcome, "run": c.review_run})))
+            audit(s, username, f"review.check_{sub.action}", f"cheque:{cid}", {"proposed_outcome": c.proposed_outcome, "reason": sub.reason})
+            if sub.action == "approve":
+                self.orc._advance(s, c, "CHECKED")
+                self._finalise(s, c, c.proposed_outcome or "NEEDS_REVIEW", username, c.review_run or 0)
+            else:  # back to the review queue; the next proposal starts a fresh run
+                c.proposed_outcome = c.proposed_by = None
+                c.checker_required = None
+                self.orc._advance(s, c, "IN_REVIEW")
+            s.commit()
+            return {"stage": c.stage, "final_outcome": c.final_outcome}
+
+    def _finalise(self, s: Session, c: Cheque, outcome: str, username: str, run: int) -> None:
+        c.final_outcome, c.final_by, c.final_at = outcome, username, now()
+        s.add(c)
+        audit(s, username, "cheque.final_outcome", f"cheque:{c.id}", {"outcome": outcome, "run": run})
+        if outcome == "APPROVED" and c.mode == "paying":
+            rows = s.exec(select(FieldResult).where(FieldResult.cheque_id == c.id, FieldResult.run == run)).all()
+            vals = {r.field: json.loads(r.value) if r.value else None for r in rows}
+            micr = vals.get("micr_line") if isinstance(vals.get("micr_line"), dict) else {}
+            self.orc._record_presentation(s, c, vals.get("account_number"), (micr or {}).get("cheque_number"))  # type: ignore[arg-type]
+
+    def history(self, cid: str) -> list[dict]:
+        with Session(self.orc.engine) as s:
+            return [{"at": r.created_at, "by": r.username or r.user_id, "action": r.action, "notes": r.notes, "payload": json.loads(r.payload or "{}")}
+                    for r in s.exec(select(Review).where(Review.cheque_id == cid).order_by(Review.id)).all()]  # type: ignore[arg-type]
