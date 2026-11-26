@@ -31,9 +31,12 @@ def main() -> None:
     syn = OUT / "synth_test"
     summary = json.loads((syn / "summary.json").read_text(encoding="utf-8"))
     gts = [REPO / "data/synth/v1/test/gt.jsonl"]
-    printout = REPO / "data/printout/gt.jsonl"
-    if printout.is_file():
-        gts.append(printout)
+    # the printout group has its own run + report (eval.printout_eval -> reports/printout); its GT is NOT added
+    # here because these predictions cover the synthetic test split only (printout cheques would count as missing)
+    p_sum_path = REPO / "reports/printout/summary.json"
+    p_sum = json.loads(p_sum_path.read_text(encoding="utf-8")) if p_sum_path.is_file() else None
+    p_fields_path = REPO / "reports/printout/fields/report.json"
+    p_fields = json.loads(p_fields_path.read_text(encoding="utf-8"))["groups"]["printout"] if p_fields_path.is_file() else None
     v2 = run_eval(syn / "preds.jsonl", gts, OUT / "fields", REPO / "config/eval.yaml", name="v2_final",
                   notes=["V2 final pipeline (trained detector + field readers + synthetic_only thresholds)"])
     v1 = json.loads((REPO / "reports/v1_baseline/report.json").read_text(encoding="utf-8"))
@@ -47,8 +50,8 @@ def main() -> None:
          "All numbers are on **synthetic** data unless stated. Evaluation groups are reported separately and never averaged.",
          "", "## Sample sizes", "",
          f"- synthetic test split (held-out handwriting fonts): **n = {summary['n']} cheques**",
-         f"- printout (real handwriting on printed templates): **n = {0 if not printout.is_file() else sum(1 for _ in printout.open())}**"
-         + ("" if printout.is_file() else " — not labelled yet, so no real-handwriting result exists")
+         f"- printout (real handwriting on printed templates): **n = {p_sum['n'] if p_sum else 0}**"
+         + (" — separate report: [`reports/printout/REPORT.md`](../printout/REPORT.md)" if p_sum else " — no printout run yet")
          + f" (capture: {gs['printout'].capture}; date window while reading: {'on' if gs['printout'].date_window else 'off'})",
          "- public real cheques: n = 0 (no labelled set)",
          f"- signature verifier: CEDAR test signers = {sig_m['writers']['test'] if sig_m else 'n/a'} writers, "
@@ -84,8 +87,8 @@ def main() -> None:
               "the silent decision errors and — because amount-in-figures is never confident — also removes all automation for now."]
     L += ["", f"SG-01 outcomes (paying mode): {summary['sg01_outcomes_paying']}.", "",
           "## Performance", "",
-          f"- per-cheque latency (extraction + rules, both modes): mean {summary['latency_ms']['mean']} ms, p50 {summary['latency_ms']['p50']} ms, "
-          f"p95 {summary['latency_ms']['p95']} ms (RTX 4050 laptop, 6 GB)",
+          f"- per-cheque latency (extraction + rules, both modes): p50 {summary['latency_ms']['p50']} ms, "
+          f"p95 {summary['latency_ms']['p95']} ms (RTX 4050 laptop, 6 GB; the mean is not shown — a long run can span a system sleep)",
           f"- VRAM peak (torch allocated, all models loaded): {summary['vram_peak_mb']} MB", ""]
     if det_m:
         L += ["## Field detector", "", f"- {det.id}: synthetic test (held-out fonts) mAP50 **{det_m['mAP50']}**, mAP50-95 **{det_m['mAP50_95']}**", ""]
@@ -96,16 +99,26 @@ def main() -> None:
               f"- thresholds (chosen on validation signers): t_low {sig_m['thresholds']['t_low']} (test FAR {t['at_t_low']['far']}, FRR {t['at_t_low']['frr']}), "
               f"t_high {sig_m['thresholds']['t_high']} (test FAR {t['at_t_high']['far']}, FRR {t['at_t_high']['frr']})",
               f"- genuine pairs falling in the uncertain band: {_pct(t['bands_genuine']['uncertain'])} — the verifier is weak; most cheques go to review", ""]
+    fig, dat = g2["normalised"].get("amount_paise@amount_figures", {}), g2["normalised"].get("date_iso", {})
+    pres, pay = summary["modes"]["presenting"], summary["modes"]["paying"]
     L += ["## Honest limits", "",
-          "- No real-cheque or real-handwriting evaluation yet (printout n = 0). Every accuracy number above is synthetic.",
-          "- Amount-in-figures and date are never marked confident (no threshold reached 99% on synthetic validation), so nearly every "
-          "cheque needs a human: the automation rate is low by design until those readers improve (e.g. fine-tuned TrOCR).",
+          ("- Real handwriting: only the printout group (n = "
+           f"{p_sum['n']}, few writers, phone scans) — amount from words confident {_pct(p_fields['normalised']['amount_paise@amount_words']['coverage'])}, "
+           f"amount from figures confident {_pct(p_fields['normalised']['amount_paise@amount_figures']['coverage'])}, payee confident "
+           f"{_pct(p_fields['fields']['payee']['coverage'])}; automation {_pct(p_sum['automation_rate'])}. Every other accuracy number above is synthetic."
+           if p_sum and p_fields else "- No real-handwriting evaluation yet. Every accuracy number above is synthetic."),
+          f"- Amount in figures is marked confident only by cross-field corroboration with a confident amount in words "
+          f"({_pct(fig.get('coverage'))} of synthetic test cheques, {_pct(fig.get('accuracy_when_confident'))} accurate when confident); "
+          "on its own the figures reader never reaches the 99% threshold.",
+          f"- Dates are always reviewed: the date threshold is null (confident share {_pct(dat.get('coverage'))}). A val-calibrated threshold "
+          "for the digit CNN was tried and reverted because it added silent date errors on the synthetic test split.",
+          "- Every words/figures mismatch goes to review (EX-01 policy), never to an automatic rejection.",
+          f"- Automation on the synthetic test split: presenting {_pct(pres['automation_rate'])} ({pres['n_automated']} cheques), "
+          f"paying {_pct(pay['automation_rate'])} ({pay['n_automated']} cheques: {pay['decisions']}); wrong automatic decisions "
+          f"{pres['silent_decision_errors']} / {pay['silent_decision_errors']}. The oracle columns show what perfect readers would allow.",
           "- Thresholds are calibrated on synthetic data only (`synthetic_only`); signature thresholds on CEDAR only.",
-          "- The demo set found a confident misread the synthetic data never exposed (repeated zeros in account numbers); a guard now caps such reads at uncertain.",
-          "- Automation is 0% on the synthetic test set: every cheque currently goes to a human reviewer. The oracle column shows what "
-          "perfect readers would allow (presenting: all APPROVED; paying: 45 APPROVED / 155 REJECTED / 300 review, the latter mostly "
-          "because the signature verifier is in its uncertain band).",
-          "- Latency and decisions were measured with the evaluation clock described above, not the real calendar.",
+          "- The demo set found a confident misread the synthetic data never exposed (repeated digits in account numbers); a guard now caps such reads at uncertain.",
+          "- Synthetic latency and decisions use the evaluation clock described above (GT date + 10 days), not the real calendar.",
           ""]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "REPORT.md").write_text("\n".join(L), encoding="utf-8")

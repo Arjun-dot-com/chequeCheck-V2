@@ -1,6 +1,6 @@
 {
  "name": "v2_final",
- "eval_config_version": "eval-1.1.0",
+ "eval_config_version": "eval-1.2.0",
  "gt_files": [
   "C:\\Users\\arjun\\Desktop\\pyTutirial\\OPENCV\\chequeCheckV2\\data\\synth\\v1\\test\\gt.jsonl"
  ],
@@ -267,6 +267,27 @@
   },
   "public": null,
   "printout": null
+ },
+ "group_meta": {
+  "synthetic": {
+   "group": "synthetic",
+   "date_window": true,
+   "window_reference": "eval_clock",
+   "capture": "rendered synthetic images (config/synth.yaml); handwriting fonts held out per split"
+  },
+  "public": {
+   "group": "public",
+   "date_window": true,
+   "window_reference": "today",
+   "capture": null
+  },
+  "printout": {
+   "group": "printout",
+   "date_window": false,
+   "window_reference": "none",
+   "capture": "Adobe Scan for Android, auto-crop + enhancement, ~130–170 DPI, few writers",
+   "source": "data/printout/filled_cheques.pdf (one embedded JPEG per page, extracted without re-encoding)"
+  }
  },
  "notes": [
   "V2 final pipeline (trained detector + field readers + synthetic_only thresholds)"

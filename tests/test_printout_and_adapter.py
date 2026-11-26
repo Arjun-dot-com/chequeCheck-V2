@@ -50,6 +50,23 @@ def test_printout_loader(tmp_path: Path) -> None:
     assert (out.parent / rec.image_path).resolve() == (photos / "tpl_00.jpg").resolve()
 
 
+def test_printout_loader_keeps_invalid_calendar_date_as_text(tmp_path: Path) -> None:
+    photos = tmp_path / "photos"
+    photos.mkdir()
+    cv2.imwrite(str(photos / "p.jpg"), np.full((40, 80, 3), 255, np.uint8))
+    base = {"bank_name": "B", "ifsc": "XKLB0123456", "account_number": "1", "cheque_number": "2", "micr_code": "3"}
+    _write_csv(tmp_path / "labels.csv", [
+        {**base, "template_id": "tpl_00", "photo_file": "p.jpg", "payee": "A", "amount_figures": "500/-", "date_ddmmyyyy": "31042046"},
+        {**base, "template_id": "tpl_01", "photo_file": "p.jpg", "date_ddmmyyyy": "3104204"},  # 7 digits: still rejected
+    ])
+    out = tmp_path / "gt.jsonl"
+    rep = load_printout(tmp_path / "labels.csv", photos, out)
+    assert rep.loaded == 1 and len(rep.skipped) == 1
+    rec = ChequeGT.model_validate_json(out.read_text(encoding="utf-8").splitlines()[0])
+    assert rec.fields["date"].text == "31042046" and rec.fields["date"].normalised["date_iso"] is None
+    assert rec.flags["date_flag"] == "invalid_calendar_date:31042046"
+
+
 @pytest.mark.skipif(not (REPO / "data" / "fonts" / "handwriting").is_dir(), reason="fonts missing")
 def test_blank_templates_render_and_pdf(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from synth import blank_templates

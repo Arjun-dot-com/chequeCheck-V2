@@ -74,12 +74,18 @@ def row_to_gt(row: dict[str, str], photos_dir: Path, out_dir: Path) -> ChequeGT:
 
     date_txt = val("date_ddmmyyyy")
     date_iso = None
+    date_flag = None
     if date_txt is not None:
         digits = "".join(ch for ch in date_txt if ch.isdigit())
+        if len(digits) != 8:
+            raise ValueError(f"bad date_ddmmyyyy {date_txt!r}: need 8 digits DDMMYYYY")
         try:
             date_iso = dt.datetime.strptime(digits, "%d%m%Y").date().isoformat()
-        except ValueError as exc:
-            raise ValueError(f"bad date_ddmmyyyy {date_txt!r}") from exc
+        except ValueError:
+            # the writer wrote an impossible calendar date (e.g. 31/04): keep the written digits as the text GT,
+            # but there is NO valid ISO date to score against (date_iso stays None and is excluded from scoring)
+            date_flag = f"invalid_calendar_date:{digits}"
+            LOGGER.warning("row %s: date %s is not a valid calendar date - kept as text only", tid, digits)
         date_txt = digits
 
     ifsc = val("ifsc")
@@ -106,7 +112,7 @@ def row_to_gt(row: dict[str, str], photos_dir: Path, out_dir: Path) -> ChequeGT:
         image_id=f"printout_{tid}_{Path(photo).stem}",
         image_path=os.path.relpath(img_path, out_dir).replace("\\", "/"),
         group="printout", split="printout", image_width=size[0], image_height=size[1],
-        fields=fields, boxes={}, flags={"writer_id": val("writer_id"), "notes": val("notes")},
+        fields=fields, boxes={}, flags={"writer_id": val("writer_id"), "notes": val("notes"), "date_flag": date_flag},
         generator={"source": "printout_loader", "template_id": tid},
     )
 

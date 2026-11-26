@@ -5,7 +5,7 @@ All numbers are on **synthetic** data unless stated. Evaluation groups are repor
 ## Sample sizes
 
 - synthetic test split (held-out handwriting fonts): **n = 500 cheques**
-- printout (real handwriting on printed templates): **n = 0** — not photographed yet, so no real-handwriting result exists
+- printout (real handwriting on printed templates): **n = 28** — separate report: [`reports/printout/REPORT.md`](../printout/REPORT.md) (capture: Adobe Scan for Android, auto-crop + enhancement, ~130–170 DPI, few writers; date window while reading: off)
 - public real cheques: n = 0 (no labelled set)
 - signature verifier: CEDAR test signers = 11 writers, 1760 pairs
 
@@ -37,7 +37,7 @@ SG-01 outcomes (paying mode): {'fail_unverified': 393, 'pass': 75, 'fail_verifie
 
 ## Performance
 
-- per-cheque latency (extraction + rules, both modes): mean 57352.4 ms, p50 2204.3 ms, p95 3115.5 ms (RTX 4050 laptop, 6 GB)
+- per-cheque latency (extraction + rules, both modes): p50 2204.3 ms, p95 3115.5 ms (RTX 4050 laptop, 6 GB; the mean is not shown — a long run can span a system sleep)
 - VRAM peak (torch allocated, all models loaded): 1729.1 MB
 
 ## Field detector
@@ -52,9 +52,11 @@ SG-01 outcomes (paying mode): {'fail_unverified': 393, 'pass': 75, 'fail_verifie
 
 ## Honest limits
 
-- No real-cheque or real-handwriting evaluation yet (printout n = 0). Every accuracy number above is synthetic.
-- Amount-in-figures and date are never marked confident (no threshold reached 99% on synthetic validation), so nearly every cheque needs a human: the automation rate is low by design until those readers improve (e.g. fine-tuned TrOCR).
+- Real handwriting: only the printout group (n = 28, few writers, phone scans) — amount from words confident 21.4%, amount from figures confident 0.0%, payee confident 0.0%; automation 0.0%. Every other accuracy number above is synthetic.
+- Amount in figures is marked confident only by cross-field corroboration with a confident amount in words (20.6% of synthetic test cheques, 100.0% accurate when confident); on its own the figures reader never reaches the 99% threshold.
+- Dates are always reviewed: the date threshold is null (confident share 0.0%). A val-calibrated threshold for the digit CNN was tried and reverted because it added silent date errors on the synthetic test split.
+- Every words/figures mismatch goes to review (EX-01 policy), never to an automatic rejection.
+- Automation on the synthetic test split: presenting 0.0% (0 cheques), paying 2.8% (14 cheques: {'NEEDS_REVIEW': 486, 'REJECTED': 14}); wrong automatic decisions 0 / 0. The oracle columns show what perfect readers would allow.
 - Thresholds are calibrated on synthetic data only (`synthetic_only`); signature thresholds on CEDAR only.
-- The demo set found a confident misread the synthetic data never exposed (repeated zeros in account numbers); a guard now caps such reads at uncertain.
-- Automation is 0% on the synthetic test set: every cheque currently goes to a human reviewer. The oracle column shows what perfect readers would allow (presenting: all APPROVED; paying: 45 APPROVED / 155 REJECTED / 300 review, the latter mostly because the signature verifier is in its uncertain band).
-- Latency and decisions were measured with the evaluation clock described above, not the real calendar.
+- The demo set found a confident misread the synthetic data never exposed (repeated digits in account numbers); a guard now caps such reads at uncertain.
+- Synthetic latency and decisions use the evaluation clock described above (GT date + 10 days), not the real calendar.

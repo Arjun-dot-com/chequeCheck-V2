@@ -1,12 +1,15 @@
 # Evaluation report — v2_final
 
 - pipeline(s): v2-final
-- eval config: `eval-1.1.0`; GT: C:\Users\arjun\Desktop\pyTutirial\OPENCV\chequeCheckV2\data\synth\v1\test\gt.jsonl
+- eval config: `eval-1.2.0`; GT: C:\Users\arjun\Desktop\pyTutirial\OPENCV\chequeCheckV2\data\synth\v1\test\gt.jsonl
 - predictions: 500
 
 > Groups are reported separately and **never averaged together**. `coverage` = share of fields the pipeline marked *confident*; `silent error` = critical field marked confident but wrong (share of all GT items). Missing predictions count as `not_detected` (and as wrong for exact match).
 
 ## Group: synthetic
+
+- capture conditions: rendered synthetic images (config/synth.yaml); handwriting fonts held out per split
+- date plausibility window while reading: **on** (reference: eval_clock)
 
 - cheques: 500 (missing predictions: 0)
 - cheques with ≥1 silent critical error: 1.8%
@@ -40,9 +43,14 @@ Handwritten exact match by GT font:
 
 ## Group: public
 
+- date plausibility window while reading: **on** (reference: today)
+
 _No ground truth in this group for this run._
 
 ## Group: printout
+
+- capture conditions: Adobe Scan for Android, auto-crop + enhancement, ~130–170 DPI, few writers
+- date plausibility window while reading: **off**
 
 _No ground truth in this group for this run._
 
