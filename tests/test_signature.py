@@ -153,6 +153,9 @@ def test_sg01_missing_reference_and_unavailable() -> None:
     assert r.outcome == "not_checked" and r.reason.startswith("missing_reference")
     r2 = _sg01(signature_evidence(None, CROP, "1", FakeBank([]), "detector"))
     assert r2.outcome == "not_checked" and "component_unavailable" in r2.reason
+    # bank-down reasons already carry the prefix: it must not be repeated
+    r3 = _sg01({"status": "component_unavailable", "reason": "component_unavailable: mock bank (ConnectTimeout)"})
+    assert r3.reason == "component_unavailable: mock bank (ConnectTimeout)" and r3.reason.count("component_unavailable") == 1
     assert _sg01(None).outcome == "not_checked"
 
 

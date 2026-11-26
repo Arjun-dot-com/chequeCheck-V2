@@ -415,8 +415,9 @@ class SG01Signature(_AccountRule):
         s = ctx.signature
         extra = {k: v for k, v in (s or {}).items() if k not in ("reason", "band")}
         if s is None or s.get("status") == "component_unavailable":
-            why = (s or {}).get("reason", "signature verifier not available")
-            return self.not_checked(ctx, f"{COMPONENT_UNAVAILABLE}: {why}", ["signature"], **extra)
+            why = str((s or {}).get("reason", "signature verifier not available"))
+            reason = why if why.startswith(COMPONENT_UNAVAILABLE) else f"{COMPONENT_UNAVAILABLE}: {why}"
+            return self.not_checked(ctx, reason, ["signature"], **extra)
         if s.get("status") == "missing_reference":
             return self.not_checked(ctx, f"missing_reference: {s.get('reason')}", ["signature"], **extra)
         if s.get("status") == "no_crop":

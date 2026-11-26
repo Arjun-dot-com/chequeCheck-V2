@@ -1,8 +1,11 @@
-# Technical Notes: CV/ML Backend
+# Technical Notes: CV/ML Backend — V1 (historical)
 
-This document describes the implemented architecture, model lifecycle, data
-flow, and known limitations. It reflects the current code rather than the
-original Tesseract/OpenCV-heuristic prototype.
+> **V1-historical — does not describe V2.** Kept for the record of the V1 design. Statements below such as
+> "confidence: 100.0", "YOLO classes IssueBank/ReceiverName/…", the shared signature/amount SNN, and V1's
+> unauthenticated `/scan` are **no longer true** in V2. For V2 see `README.md` and `docs/V2_PHASE*.md`.
+
+This document describes the V1 architecture, model lifecycle, data flow, and known limitations as they
+were in V1 (it reflected the V1 code rather than the original Tesseract/OpenCV-heuristic prototype).
 
 ## Architecture
 

@@ -28,7 +28,7 @@ digit — see the repeated-digit cap in README "Known limitations".)
 | `POST /cheques` (multipart `file`, `mode=presenting|paying`) | 202 `{id}`; ≤ 10 MB; PNG/JPEG/PDF (page 1 only), magic bytes checked |
 | `GET /cheques/{id}` | image size + sha256, quality metrics, fields (value, state, confidence, calibration, box, candidates, provenance), checks, decision (+ versions), risk |
 | `GET /cheques/{id}/events` | SSE: one `stage` event per transition, then `done` |
-| `POST /cheques/{id}/replay` | re-runs every stage on the stored image as a new run; returns version / field / check / decision diff; the original run is untouched |
+| `POST /cheques/{id}/replay` | **re-run and compare (current models)**: re-runs every stage on the stored image with the *currently loaded* models/rules as a new run and returns the version / field / check / decision diff (it does not reload the originally recorded model versions); the original run is untouched |
 | `POST /cheques/{id}/review` | maker-checker: `start` → IN_REVIEW, `submit` → REVIEWED, `check` (different user) → CHECKED |
 | `GET /health` | readiness of detector, htr, printed, micr, signature, mock_bank + audit-chain verification |
 | `POST /scan`, `GET /audit` | legacy V1 endpoints (adapter) |
@@ -41,7 +41,7 @@ Clients only see generic errors; details are logged with account numbers masked 
 IQ-01 failure → `DECIDED` with `RECAPTURE`. Field results are persisted before validation, so a retry
 resumes from the persisted stage; a decided cheque is never re-decided by a retry. GPU work runs on a
 `ThreadPoolExecutor(max_workers=1)`. In paying mode an APPROVED cheque is recorded at the bank as a
-presentation (idempotent per cheque id; AC-06 ignores the cheque's own presentation on replay).
+presentation (idempotent per cheque id; AC-06 ignores the cheque's own presentation on a re-run and compare).
 
 ## Rules (`validation/rules_catalogue.py`, `config/rules.yaml`, version `rules-1.0.0`)
 

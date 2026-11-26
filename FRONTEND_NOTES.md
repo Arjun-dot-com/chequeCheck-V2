@@ -1,9 +1,13 @@
-# Frontend Integration Notes
+# Frontend Integration Notes — V1 legacy `/scan` contract (historical)
 
-This file is the source of truth for the browser-facing API contract. The CV
-service processes uploads in memory/local temporary storage and returns field
-extraction plus visual comparison flags. It does not authenticate users,
-settle payments, or return an approval/rejection decision.
+> **V1-historical.** This file documents the **legacy V1 `POST /scan`** contract only; the "Success
+> response" and "Validation behavior" sections were updated for the V2 legacy adapter. It is **not** the V2
+> API: V2 requires login (JWT, role checks on every endpoint, `/scan` is `bank_admin`-only), stores cheques,
+> and returns decisions — see `README.md`, `docs/V2_PHASE4_5.md` and `docs/V2_PHASE6.md`.
+
+Original V1 text: the CV service processes uploads in memory/local temporary storage and returns field
+extraction plus visual comparison flags. (V1 did not authenticate users, settle payments, or return an
+approval/rejection decision — V2's main API does authenticate and decide.)
 
 ## Base URL
 

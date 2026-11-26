@@ -17,10 +17,14 @@ if (-not (Test-Path data\mock_bank.db)) {
 New-Item -ItemType Directory -Force data\logs | Out-Null
 $env:MOCK_BANK_DB = "data/mock_bank.db"
 $env:MOCK_BANK_URL = "http://127.0.0.1:8001"
-$bank = Start-Process -FilePath $py -ArgumentList "-m uvicorn mock_bank.app:app --host 127.0.0.1 --port 8001" -PassThru -WindowStyle Hidden `
-    -RedirectStandardOutput data\logs\mock_bank.out.log -RedirectStandardError data\logs\mock_bank.err.log
-$api = Start-Process -FilePath $py -ArgumentList "-m uvicorn app:app --host 127.0.0.1 --port 8000" -PassThru -WindowStyle Hidden `
-    -RedirectStandardOutput data\logs\api.out.log -RedirectStandardError data\logs\api.err.log
+# Detached launch: cmd.exe does the log redirection and Start-Process uses ShellExecute (no -Redirect* params),
+# so the servers inherit NO handles from this script. Callers may pipe or redirect this script's output safely.
+function Start-Detached([string]$module, [int]$port, [string]$log) {
+    $cmdline = "/c `"`"$((Resolve-Path $py).Path)`" -m uvicorn $module --host 127.0.0.1 --port $port > data\logs\$log.out.log 2> data\logs\$log.err.log`""
+    return Start-Process -FilePath "cmd.exe" -ArgumentList $cmdline -WorkingDirectory (Get-Location).Path -WindowStyle Hidden -PassThru
+}
+$bank = Start-Detached "mock_bank.app:app" 8001 "mock_bank"
+$api = Start-Detached "app:app" 8000 "api"
 "$($bank.Id) $($api.Id)" | Set-Content data\logs\pids.txt
 Write-Host "Started mock bank (pid $($bank.Id)) and API (pid $($api.Id)); loading models..."
 $ok = $false

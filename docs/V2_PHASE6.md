@@ -26,7 +26,7 @@ Users (username = role): `uploader`, `reviewer`, `checker`, `bank_admin`, `audit
 | review | reviewer, bank_admin | `GET /review-queue`, `POST /cheques/{id}/review` |
 | check | checker, bank_admin | `GET /checker-queue`, `POST /cheques/{id}/check` |
 | audit | auditor, bank_admin | `GET /cheques/{id}/audit`, `GET /audit` |
-| admin | bank_admin | `POST /cheques/{id}/replay`, legacy `POST /scan` |
+| admin | bank_admin | `POST /cheques/{id}/replay` (re-run and compare, current models), legacy `POST /scan` |
 
 `GET /healthz` (liveness) and `POST /auth/login` are the only unauthenticated endpoints. The SSE stream
 takes a 15-minute `events`-scoped token in the query string (EventSource cannot send headers).

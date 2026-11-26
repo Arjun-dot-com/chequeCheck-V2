@@ -12,7 +12,7 @@ role permissions are enforced here (server-side), see core/auth.py PERMISSIONS.
     GET  /checker-queue      [check]         proposals awaiting a checker
     POST /cheques/{id}/check  [check]        approve / reject a proposal (different user from the reviewer)
     GET  /cheques/{id}/audit [audit]         per-cheque audit timeline + chain verification
-    POST /cheques/{id}/replay [admin]        re-run, diff
+    POST /cheques/{id}/replay [admin]        re-run and compare (current models), diff
     GET  /health             [read]          per-component readiness;  GET /healthz (public) liveness only
     POST /scan [admin], GET /audit [audit]   legacy V1 endpoints
 
@@ -244,8 +244,8 @@ def create_app(orchestrator: Orchestrator | None = None, db_path: str = "data/ap
         except KeyError:
             raise HTTPException(404, "not found or not decided yet") from None
         except Exception:
-            LOGGER.exception("replay failed")
-            raise HTTPException(500, "replay failed") from None
+            LOGGER.exception("re-run and compare failed")
+            raise HTTPException(500, "re-run and compare failed") from None
 
     # ------------------------------------------------------------------ review / maker-checker
     @app.get("/review-queue")

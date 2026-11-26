@@ -48,41 +48,7 @@ class FraudChecker:
         """Return whether a crop is missing, invalid, or has no pixels."""
         return not isinstance(crop, np.ndarray) or crop.size == 0
 
-    @staticmethod
-    def _distance_to_similarity(distance: float) -> float:
-        """Map unit-embedding Euclidean distance from ``[0, 2]`` to ``[1, 0]``."""
-        return float(np.clip(1.0 - (distance / 2.0), 0.0, 1.0))
-
-    def check_signature_authenticity(
-        self,
-        extracted_sign_crop: np.ndarray,
-        reference_sign_crop: np.ndarray,
-    ) -> dict[str, bool | float]:
-        """Compare an extracted signature with the account-holder reference.
-
-        Args:
-            extracted_sign_crop: Signature crop extracted from the cheque.
-            reference_sign_crop: Stored genuine signature image.
-
-        Returns:
-            ``is_signed`` is true only when the SNN considers the pair a match.
-            ``similarity_score`` is a normalized score where one is identical
-            and zero is maximally distant. Missing crops return a safe
-            non-match with zero similarity.
-        """
-        if self._is_degenerate(extracted_sign_crop) or self._is_degenerate(
-            reference_sign_crop
-        ):
-            return {"is_signed": False, "similarity_score": 0.0}
-
-        verification = self.snn_verifier.verify(
-            extracted_sign_crop, reference_sign_crop
-        )
-        distance = float(verification["distance_score"])
-        return {
-            "is_signed": bool(verification["is_match"]),
-            "similarity_score": self._distance_to_similarity(distance),
-        }
-
+    # Fix sprint: the dead V1 method check_signature_authenticity was removed. V2 signature checks live in
+    # cv_core/signature/verifier.py + core/signature_check.py (SG-01), which report similarity bands only.
     # V2 Phase 5: the V1 amount-matching use of the SNN (spot_cursive_amount) was removed.
     # Amount consistency is checked by EX-01 (words == figures) and AC-05 (Positive Pay).

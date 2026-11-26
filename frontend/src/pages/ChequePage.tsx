@@ -42,7 +42,7 @@ export default function ChequePage({ id, role }: { id: string; role: Role }) {
         {r.runs.length > 1 && (
           <label className="text-sm">View run
             <select className="ml-1 rounded border px-1" value={run} onChange={(e) => setRun(Number(e.target.value))}>
-              {r.runs.map((x) => <option key={x} value={x}>{x === 0 ? "0 (system)" : x === r.review.review_run ? `${x} (human corrections)` : `${x} (replay)`}</option>)}
+              {r.runs.map((x) => <option key={x} value={x}>{x === 0 ? "0 (system)" : x === r.review.review_run ? `${x} (human corrections)` : `${x} (re-run and compare, current models)`}</option>)}
             </select>
           </label>
         )}

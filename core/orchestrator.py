@@ -326,7 +326,8 @@ class Orchestrator:
             s.commit()
         return {"cheque_id": cheque_id, "run": new_run,
                 "version_changes": {k: {"before": va.get(k), "after": vb.get(k)} for k in sorted(set(va) | set(vb)) if va.get(k) != vb.get(k)},
-                "note": "replay uses the currently loaded components; version_changes lists any that differ from the original run",
+                "note": "re-run and compare (current models): uses the currently loaded components and rules, not the "
+                        "originally recorded versions; version_changes lists any that differ from the original run",
                 "decision": {"before": (a["decision"] or {}).get("outcome"), "after": (b["decision"] or {}).get("outcome")},
                 "fields_changed": fdiff,
                 "checks_changed": {r: {"before": ca.get(r), "after": cb.get(r)} for r in sorted(set(ca) | set(cb)) if ca.get(r) != cb.get(r)}}
