@@ -41,9 +41,14 @@ python -m synth.contact_sheet --split-dir data/synth/v1/test --split-dir data/sy
 
 # 3. printout set
 python -m synth.blank_templates --n 30            # data/printout/blank_cheques.pdf + labels.csv
-#   print at 100% (Actual size), have people fill them in, photograph them into
-#   data/printout/photos/<photo_file>, fill the handwritten columns in labels.csv, then:
+#   print at 100% (Actual size), have people fill them in, scan them into data/printout/filled_cheques.pdf, then:
+python -m eval.printout_prep all   # pages -> photos/page_XX.jpg (bytes untouched); page -> template by SIFT+RANSAC on
+                                   # the PRINTED zones + MICR-band glyph comparison between sibling leaves (no OCR);
+                                   # MATCHES.md / matches.json; photo_file in labels.csv; review/page_XX_tpl_YY.png sheets
+#   fill the handwritten columns in labels.csv (use the review sheets), then:
 python -m synth.printout_loader --csv data/printout/labels.csv --photos data/printout/photos --out data/printout/gt.jsonl
+#   The printout group is read with the date plausibility window OFF (config/eval.yaml group_settings: writers used
+#   arbitrary dates); its capture conditions are recorded there and copied into every evaluation report.
 
 # 4. V1 baseline (+ eval)
 python -m eval.v1_adapter --gt data/synth/v1/test/gt.jsonl --out reports/v1_baseline/preds.jsonl --report-dir reports/v1_baseline

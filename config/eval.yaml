@@ -1,5 +1,5 @@
 # Evaluation harness configuration.
-version: "eval-1.1.0"
+version: "eval-1.2.0"
 
 # Text fields scored with exact match + CER (GT key -> scored as text).
 text_fields:
@@ -35,3 +35,26 @@ ece_bins: 10
 
 # Evaluation groups are reported separately and NEVER averaged together.
 groups: [synthetic, public, printout]
+
+# Per-group run settings (eval/groups.py) + metadata copied into every report.
+#   date_window: apply the date plausibility window (readers.yaml date.window_months_*) while READING dates.
+#   window_reference: what the window is centred on when it is on:
+#     eval_clock = the simulated presentation date used for the rules (synthetic: GT date + 10 days - a simulation
+#                  assumption that a valid cheque is presented soon after its date; NOTE it is derived from GT)
+#     today      = the real calendar date (as in production)
+#   When date_window is false NO window is applied and nothing about the window is derived from ground truth.
+group_settings:
+  synthetic:
+    date_window: true
+    window_reference: eval_clock
+    capture: "rendered synthetic images (config/synth.yaml); handwriting fonts held out per split"
+  public:
+    date_window: true
+    window_reference: today
+    capture: null
+  printout:
+    # writers used arbitrary dates (2012-2067): a window around any presentation date would reject true reads
+    date_window: false
+    window_reference: none
+    capture: "Adobe Scan for Android, auto-crop + enhancement, ~130–170 DPI, few writers"
+    source: "data/printout/filled_cheques.pdf (one embedded JPEG per page, extracted without re-encoding)"

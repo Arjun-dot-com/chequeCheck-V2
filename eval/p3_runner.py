@@ -98,6 +98,9 @@ def to_prediction(image_id: str, res, pipeline: str = "v2-p3") -> ChequePredicti
 def run(gt_path: Path, out: Path, limit: int | None = None, extractor=None) -> dict:  # noqa: ANN001
     from cv_core.extraction import ChequeExtractor
 
+    from .groups import load_group_settings
+
+    groups = load_group_settings()
     ex = extractor or ChequeExtractor()
     with open(gt_path, encoding="utf-8") as fh:
         gts = [ChequeGT.model_validate_json(l) for l in fh if l.strip()]
@@ -113,11 +116,15 @@ def run(gt_path: Path, out: Path, limit: int | None = None, extractor=None) -> d
         for i, gt in enumerate(gts):
             try:
                 ts = time.perf_counter()
-                # evaluation clock: the cheque is presented 10 days after its date (same convention as eval.final_eval)
+                gs = groups[gt.group]
+                # evaluation clock (only where the group's window is on and referenced to it): the cheque is
+                # presented 10 days after its date (same convention as eval.final_eval). Groups with the window
+                # OFF (printout) never compute it.
                 ref = None
-                if gt.fields.get("date") and gt.fields["date"].normalised.get("date_iso"):
+                if gs.date_window and gs.window_reference == "eval_clock" and gt.fields.get("date") \
+                        and gt.fields["date"].normalised.get("date_iso"):
                     ref = dt.date.fromisoformat(str(gt.fields["date"].normalised["date_iso"])) + dt.timedelta(days=10)
-                res = ex.extract_file(gt_path.parent / gt.image_path, reference_date=ref)
+                res = ex.extract_file(gt_path.parent / gt.image_path, **gs.extract_kwargs(ref))
                 lat.append((time.perf_counter() - ts) * 1000)
                 for k, v in res.timings_ms.items():
                     stage.setdefault(k, []).append(v)

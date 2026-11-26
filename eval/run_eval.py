@@ -64,6 +64,12 @@ def render_markdown(report: dict) -> str:
     ]
     for group, g in report["groups"].items():
         lines += [f"## Group: {group}", ""]
+        meta = (report.get("group_meta") or {}).get(group)
+        if meta:
+            if meta.get("capture"):
+                lines.append(f"- capture conditions: {meta['capture']}")
+            lines += [f"- date plausibility window while reading: "
+                      + (f"**on** (reference: {meta.get('window_reference')})" if meta.get("date_window") else "**off**"), ""]
         if g is None:
             lines += ["_No ground truth in this group for this run._", ""]
             continue
@@ -105,6 +111,8 @@ def run(pred_path: Path, gt_paths: list[Path], out_dir: Path, cfg_path: Path, na
     for g in gts:
         by_group[g.group].append(g)
     groups = {grp: (evaluate_group(by_group[grp], preds, cfg) if by_group.get(grp) else None) for grp in cfg["groups"]}
+    from .groups import load_group_settings
+
     report = {
         "name": name or out_dir.name,
         "eval_config_version": cfg["version"],
@@ -112,6 +120,8 @@ def run(pred_path: Path, gt_paths: list[Path], out_dir: Path, cfg_path: Path, na
         "n_predictions": len(preds),
         "pipelines": sorted({p.pipeline for p in preds.values()}),
         "groups": groups,
+        # capture conditions + run settings (e.g. date window on/off) per group, from config/eval.yaml
+        "group_meta": {g: s.model_dump() for g, s in load_group_settings(cfg_path).items()},
         "notes": notes or [],
     }
     out_dir.mkdir(parents=True, exist_ok=True)

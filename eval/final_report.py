@@ -25,6 +25,9 @@ def _pct(v: object) -> str:
 
 
 def main() -> None:
+    from .groups import load_group_settings
+
+    gs = load_group_settings()
     syn = OUT / "synth_test"
     summary = json.loads((syn / "summary.json").read_text(encoding="utf-8"))
     gts = [REPO / "data/synth/v1/test/gt.jsonl"]
@@ -45,7 +48,8 @@ def main() -> None:
          "", "## Sample sizes", "",
          f"- synthetic test split (held-out handwriting fonts): **n = {summary['n']} cheques**",
          f"- printout (real handwriting on printed templates): **n = {0 if not printout.is_file() else sum(1 for _ in printout.open())}**"
-         + ("" if printout.is_file() else " — not photographed yet, so no real-handwriting result exists"),
+         + ("" if printout.is_file() else " — not labelled yet, so no real-handwriting result exists")
+         + f" (capture: {gs['printout'].capture}; date window while reading: {'on' if gs['printout'].date_window else 'off'})",
          "- public real cheques: n = 0 (no labelled set)",
          f"- signature verifier: CEDAR test signers = {sig_m['writers']['test'] if sig_m else 'n/a'} writers, "
          f"{sig_m['pairs']['test'] if sig_m else 'n/a'} pairs", ""]

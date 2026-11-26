@@ -79,7 +79,10 @@ def run(gt_path: Path, out: Path, limit: int | None, seed_json: Path) -> dict:
     from validation.engine import RulesEngine, decide, risk_band
     from validation.rules_base import FieldView
 
+    from .groups import load_group_settings
     from .p3_runner import field_correct, to_prediction
+
+    groups = load_group_settings()
 
     gts = [ChequeGT.model_validate_json(l) for l in gt_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     if limit:
@@ -107,8 +110,12 @@ def run(gt_path: Path, out: Path, limit: int | None, seed_json: Path) -> dict:
                 torch.cuda.reset_peak_memory_stats()
             ts = time.perf_counter()
             q = quality.measure(img)
+            gs = groups[gt.group]
+            if gt.group != "synthetic":
+                # the decision clock below is GT date + 10 days - a synthetic-only simulation (bank seed, oracle decisions)
+                raise ValueError(f"final_eval supports the synthetic group only (got {gt.group}); use eval.p3_runner for field metrics")
             today = dt.date.fromisoformat(gt.fields["date"].normalised["date_iso"]) + dt.timedelta(days=10)  # type: ignore[arg-type]
-            res = comps.extractor.extract(img, data, reference_date=today)  # same evaluation clock as the rules
+            res = comps.extractor.extract(img, data, **gs.extract_kwargs(today))  # same evaluation clock as the rules
             dets = comps.extractor.last_detections
             fields = {k: FieldView(state=r.state, value=r.value_normalised, raw_text=r.raw_text, confidence=r.confidence,
                                    evidence=r.evidence, source=(dets.get(k).source if dets.get(k) else None)) for k, r in res.fields.items()}

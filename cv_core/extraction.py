@@ -44,6 +44,14 @@ class ExtractionResult(BaseModel):
     versions: dict[str, str] = Field(default_factory=dict)
 
 
+def date_window_for(dcfg: dict, reference_date: dt.date | None, enabled: bool = True) -> tuple[dt.date, dt.date] | None:
+    """The date plausibility window, or None when disabled (then nothing - not even ``reference_date`` - is used)."""
+    if not enabled:
+        return None
+    ref = reference_date or dt.date.today()
+    return date_window(ref, int(dcfg.get("window_months_before", 6)), int(dcfg.get("window_months_after", 6)))
+
+
 def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
@@ -100,17 +108,19 @@ class ChequeExtractor:
                 "detector_confidence": det.confidence, **{k: v for k, v in det.provenance.items() if k != "preprocessing"}}
 
     # ------------------------------------------------------------------ main
-    def extract_file(self, path: str | Path, reference_date: dt.date | None = None) -> ExtractionResult:
+    def extract_file(self, path: str | Path, reference_date: dt.date | None = None, date_window: bool = True) -> ExtractionResult:
         data = Path(path).read_bytes()
         img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
         if img is None:
             raise ValueError(f"cannot decode image {path}")
-        return self.extract(img, data, reference_date=reference_date)
+        return self.extract(img, data, reference_date=reference_date, date_window=date_window)
 
     def extract(self, image_bgr: np.ndarray, image_bytes: bytes | None = None,
-                reference_date: dt.date | None = None) -> ExtractionResult:
+                reference_date: dt.date | None = None, date_window: bool = True) -> ExtractionResult:
         """``reference_date``: the presentation date (default today); date reads must fall within the
-        configured window around it (config readers.yaml date.window_months_before/after)."""
+        configured window around it (config readers.yaml date.window_months_before/after).
+        ``date_window=False`` disables that plausibility window entirely (used for evaluation groups with
+        arbitrary dates, see config/eval.yaml group_settings); ``reference_date`` is then ignored for reading."""
         import torch
 
         cuda = torch.cuda.is_available()
@@ -204,8 +214,9 @@ class ChequeExtractor:
                                                     steps["amount_words"])
         if "date" in index:
             dcfg = self.cfg.get("date", {})
-            ref = reference_date or dt.date.today()
-            window = date_window(ref, int(dcfg.get("window_months_before", 6)), int(dcfg.get("window_months_after", 6)))
+            window = date_window_for(dcfg, reference_date, date_window)
+            if window is None:  # (an enabled window is recorded by read_date as step "date.window")
+                steps["date"].append({"step": "date.window", "enabled": False, "reason": "disabled for this evaluation group"})
             y0, y1 = dcfg.get("year_min", 2000), dcfg.get("year_max", 2099)
             box_cands = None
             if cnn_opts:
