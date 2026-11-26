@@ -76,6 +76,8 @@ cd frontend; npm ci; npm run build; cd ..
 
 **Models** — pick one:
 
+- **Download** the released weights: `powershell -ExecutionPolicy Bypass -File scripts\fetch_models.ps1`
+  (see "Running from a fresh clone" below).
 - **Copy** an existing `models\` folder (`models\detector\<run>\…`, `models\signature\<run>\…`) from a machine that
   trained them. `models\registry.json` (in git) records each file's sha256; a file that does not match is refused.
 - **Train** them (registers + activates automatically if they pass the gates):
@@ -84,11 +86,41 @@ cd frontend; npm ci; npm run build; cd ..
   .\venv\Scripts\python.exe train_detector.py --time-hours 1      # YOLOv8s @1024, ~20 min/5 epochs on a 6 GB laptop GPU
   # signature data: see scripts\get_signature_data.md (CEDAR download + extract), then
   .\venv\Scripts\python.exe train_signature.py                    # ~3 min
+  .\venv\Scripts\python.exe train_digits.py                       # date-digit CNN (MNIST + train fonts), ~3 min
   .\venv\Scripts\python.exe calibrate_thresholds.py               # optional: re-calibrate field thresholds on synthetic VAL (~25 min)
   ```
 
 The TrOCR models (`microsoft/trocr-base-handwritten`, `-printed`, ~1.3 GB each) download from Hugging Face on first start.
 Missing components are reported by `/health` and only their checks degrade (e.g. no signature model → SG-01 `not_checked`).
+
+## Running from a fresh clone
+
+The shortest path from `git clone` to a working demo, **without training anything** (weights come from a GitHub
+Release and are sha256-checked against `models/registry.json`, which is in git):
+
+```powershell
+git clone https://github.com/Arjun-dot-com/chequeCheck-V2.git chequeCheckV2; cd chequeCheckV2
+py -3.11 -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+.\venv\Scripts\python.exe -m pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cu130
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File scripts\make_env.ps1                 # .env with random secrets
+cd frontend; npm ci; npm run build; cd ..
+
+powershell -ExecutionPolicy Bypass -File scripts\fetch_models.ps1             # detector, signature, date-digit CNN (sha256-verified)
+.\venv\Scripts\python.exe -m synth.download_fonts
+.\venv\Scripts\python.exe -m synth.generate --config config/synth.yaml --n-train 200   # small synthetic set + mock-bank seed (~1 min)
+powershell -ExecutionPolicy Bypass -File scripts\seed_demo.ps1 -Date 2026-11-26   # mock bank + demo cheques (omit -Date for today)
+powershell -ExecutionPolicy Bypass -File scripts\start_all.ps1
+```
+
+- `fetch_models.ps1` downloads `<task>__<version>.pt` assets from release `models-v1`; a file whose sha256 differs
+  from the registry is deleted and the script exits 1 (the app then reports that component unavailable in `/health`).
+- The release is created by the maintainer with `scripts\package_models.ps1` (it prints the `gh release create` command).
+- `seed_demo.ps1 -Date YYYY-MM-DD` regenerates `demo\cases\*.png` deterministically (same date + same seed → identical
+  bytes). Stale / post-dated cases are relative to that date, so for a live demo use today's date (the default).
+- TrOCR weights download from Hugging Face on first API start (~1.3 GB each).
+- `scripts\reset_app_db.ps1` empties the app database (keeps a timestamped backup in `data\backup\`).
 
 ## Run
 
