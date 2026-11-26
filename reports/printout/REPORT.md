@@ -58,7 +58,7 @@ Text exact match compares the raw transcription (e.g. `Ten thousand only` vs `Ru
 | 13 | 15 | ₹76,92,000 | — (uncertain) | ₹76,92,000 | — (uncertain) | J. SATHISH | LENGTHISH (uncertain) | 2028-08-17 | 2028-08-17 ✓ (uncertain) | NEEDS_REVIEW (EX-01) |
 | 14 | 05 | ₹97,00,000 | — (uncertain) | ₹97,00,000 | — (uncertain) | K. ARUNA | K. ARCUNA (uncertain) | 2050-01-29 | 2050-01-29 ✓ (uncertain) | NEEDS_REVIEW (EX-01) |
 | 15 | 03 | ₹1,00,000 | ₹1,00,000 ✓ (confident) | ₹1,00,000 | — (uncertain) | N. SURESH | NY-SPRESH (uncertain) | 2019-09-11 | 2019-09-11 ✓ (uncertain) | NEEDS_REVIEW (RL-01) |
-| 16 | 01 | ₹90,000 | — (uncertain) | ₹90,000 | — (uncertain) | V. SOMALTHE | VS. SEPING THE (uncertain) | 2004-08-15 | 2064-08-15 (uncertain) | NEEDS_REVIEW (EX-01) |
+| 16 | 01 | ₹90,000 | — (uncertain) | ₹90,000 | — (uncertain) | V. SUMATHI | VS. SEPING THE (uncertain) | 2004-08-15 | 2064-08-15 (uncertain) | NEEDS_REVIEW (EX-01) |
 | 17 | 04 | ₹7,00,000 | ₹7,00,000 ✓ (confident) | ₹7,00,000 | — (uncertain) | V. CHITRA | V. CHITRA ✓ (uncertain) | 2034-05-25 | — (uncertain) | NEEDS_REVIEW (EX-01) |
 | 18 | 00 | ₹10,000 | ₹10,000 ✓ (confident) | ₹10,000 | — (uncertain) | N. RAJESH | N. RAJESH ✓ (uncertain) | 2005-12-30 | — (uncertain) | NEEDS_REVIEW (EX-01) |
 | 19 | 13 | ₹84,00,000 | — (uncertain) | ₹84,00,000 | — (uncertain) | K. RAMANA | K. RAMAYA (uncertain) | 2012-11-22 | 2012-11-22 ✓ (uncertain) | NEEDS_REVIEW (RL-01) |
@@ -74,16 +74,16 @@ Text exact match compares the raw transcription (e.g. `Ten thousand only` vs `Ru
 
 ## Labeller notes (kept verbatim; items marked CHECK were uncertain when labelling)
 
-- page_07.jpg: 'two' and 'lakh' run together ('toolakh')
-- page_09.jpg: figures written without commas
-- page_12.jpg: CHECK payee spelling; date as written is 31/04 = INVALID calendar date
-- page_13.jpg: CHECK payee initial (J or I) and first date digit
-- page_14.jpg: struck-out letter before 'Ninety' (correction in amount words)
-- page_16.jpg: CHECK payee spelling (Somalatha)
+- page_07.jpg: verified: 'two' and 'lakh' run together ('toolakh'); the actual text is two lakh
+- page_09.jpg: verified: figures written without commas; additionally the comma overlapping 2 in 4296000 makes it look like a 4
+- page_12.jpg: verified: payee spelling; date as written is 31/04 = INVALID calendar date
+- page_13.jpg: verified: payee initial (I) and first date digit; the date is (17/08/2028)
+- page_14.jpg: struck-out letter before 'Ninety'; ignore it
+- page_16.jpg: verified: payee spelling - V. Sumathi
 - page_18.jpg: blurry scan
-- page_20.jpg: stray mark/overwrite before 'lakh'
-- page_25.jpg: CHECK first date digit (partly covered)
+- page_20.jpg: verified: stray mark/overwrite before 'lakh'; th was written and then corrected to l
+- page_25.jpg: verified: first date digit (partly covered); it is 0
 - page_27.jpg: faint/low-contrast scan
-- page_28.jpg: 'Ninety' looks misspelt ('Ninty')
+- page_28.jpg: verified: 'Ninety' is misspelt as 'Ninty'
 
 Invalid written dates (kept as text GT, excluded from `date_iso` scoring; oracle treats the date as unreadable): page_12.jpg invalid_calendar_date:31042046

@@ -90,7 +90,7 @@
   "photo": "page_16.jpg",
   "template_id": "tpl_01",
   "writer_id": "2",
-  "label_notes": "CHECK payee spelling (Somalatha)",
+  "label_notes": "verified: payee spelling - V. Sumathi",
   "date_flag": null,
   "quality": {
    "width_px": 1120,
@@ -139,8 +139,8 @@
     "correct": false
    },
    "payee": {
-    "gt": "V. SOMALTHE",
-    "gt_text": "V. Somalthe",
+    "gt": "V. SUMATHI",
+    "gt_text": "V. Sumathi",
     "pred": "VS. SEPING THE",
     "pred_raw": "vs. Seping the",
     "state": "uncertain",
@@ -348,7 +348,7 @@
   "photo": "page_14.jpg",
   "template_id": "tpl_05",
   "writer_id": "1",
-  "label_notes": "struck-out letter before 'Ninety' (correction in amount words)",
+  "label_notes": "struck-out letter before 'Ninety'; ignore it",
   "date_flag": null,
   "quality": {
    "width_px": 1136,
@@ -434,7 +434,7 @@
   "photo": "page_25.jpg",
   "template_id": "tpl_06",
   "writer_id": "2",
-  "label_notes": "CHECK first date digit (partly covered)",
+  "label_notes": "verified: first date digit (partly covered); it is 0",
   "date_flag": null,
   "quality": {
    "width_px": 1208,
@@ -778,7 +778,7 @@
   "photo": "page_20.jpg",
   "template_id": "tpl_11",
   "writer_id": "1",
-  "label_notes": "stray mark/overwrite before 'lakh'",
+  "label_notes": "verified: stray mark/overwrite before 'lakh'; th was written and then corrected to l",
   "date_flag": null,
   "quality": {
    "width_px": 1112,
@@ -1122,7 +1122,7 @@
   "photo": "page_13.jpg",
   "template_id": "tpl_15",
   "writer_id": "2",
-  "label_notes": "CHECK payee initial (J or I) and first date digit",
+  "label_notes": "verified: payee initial (I) and first date digit; the date is (17/08/2028)",
   "date_flag": null,
   "quality": {
    "width_px": 1280,
@@ -1208,7 +1208,7 @@
   "photo": "page_28.jpg",
   "template_id": "tpl_16",
   "writer_id": "2",
-  "label_notes": "'Ninety' looks misspelt ('Ninty')",
+  "label_notes": "verified: 'Ninety' is misspelt as 'Ninty'",
   "date_flag": null,
   "quality": {
    "width_px": 1280,
@@ -1294,7 +1294,7 @@
   "photo": "page_12.jpg",
   "template_id": "tpl_17",
   "writer_id": "2",
-  "label_notes": "CHECK payee spelling; date as written is 31/04 = INVALID calendar date",
+  "label_notes": "verified: payee spelling; date as written is 31/04 = INVALID calendar date",
   "date_flag": "invalid_calendar_date:31042046",
   "quality": {
    "width_px": 1120,
@@ -1724,7 +1724,7 @@
   "photo": "page_07.jpg",
   "template_id": "tpl_22",
   "writer_id": "1",
-  "label_notes": "'two' and 'lakh' run together ('toolakh')",
+  "label_notes": "verified: 'two' and 'lakh' run together ('toolakh'); the actual text is two lakh",
   "date_flag": null,
   "quality": {
    "width_px": 1120,
@@ -2240,7 +2240,7 @@
   "photo": "page_09.jpg",
   "template_id": "tpl_28",
   "writer_id": "1",
-  "label_notes": "figures written without commas",
+  "label_notes": "verified: figures written without commas; additionally the comma overlapping 2 in 4296000 makes it look like a 4",
   "date_flag": null,
   "quality": {
    "width_px": 1280,

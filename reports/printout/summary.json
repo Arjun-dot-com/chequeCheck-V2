@@ -32,5 +32,5 @@
  "n_automated": 0,
  "wrong_automatic_decisions": 0,
  "wrong_automatic_examples": [],
- "latency_ms_p50": 2137.6785000320524
+ "latency_ms_p50": 1900.5744999740273
 }
