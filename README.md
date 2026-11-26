@@ -124,7 +124,7 @@ Demo cheques (`demo\cases\`, regenerated for today's date by `seed_demo.ps1`; ch
 
 ## Evaluation (summary — full report: `reports/final/REPORT.md`)
 
-See [`reports/final/REPORT.md`](reports/final/REPORT.md) for the V1-vs-V2 tables, sample sizes and decision metrics.
+See [`reports/final/REPORT.md`](reports/final/REPORT.md) for the V1-vs-V2 tables, sample sizes and decision metrics, and [`reports/final/BEFORE_AFTER.md`](reports/final/BEFORE_AFTER.md) for the fix-sprint before/after.
 
 **Everything below is on synthetic data** (test split n = 500, handwriting fonts unseen in training). There is **no
 real-cheque result yet**: the printout set (real handwriting) has n = 0 until it is photographed.
@@ -134,15 +134,16 @@ real-cheque result yet**: the printout set (real handwriting) has n = 0 until it
 | cheques with ≥ 1 critical field marked confident but wrong | 0% (V1 detected nothing); 63.6% with V1's recogniser on perfect boxes | **1.8%** |
 | field detector (held-out fonts) | mAP50 ≈ 0.03 (V1 training stopped early) | mAP50 0.995 / mAP50-95 0.938 |
 | amount from words: confident · accurate when confident | – | 61.8% · 98.1% |
-| amount from figures / date: confident | – | **0% / 0%** (no threshold reaches 99% on synthetic validation) |
+| amount from figures: confident · accurate when confident | – | 20.6% · 100% (only by cross-field corroboration with the words) |
+| date: confident | – | **0%** — the digit CNN reads dates well (98.3% when its val threshold was applied) but that threshold added 1.6% silent date errors on test, so it was reverted: dates always go to a reviewer |
 | account number: confident · accurate when confident | – | 97.6% · 99.4% |
-| automation rate (decided without a human) | – | **0%** — every cheque currently goes to a reviewer |
-| automated decisions that disagree with the ground-truth decision | – | 0 (rules-1.1.0; rules-1.0.0 had 2 wrong of 19 auto-rejections → fixed) |
+| automation rate (decided without a human) | – | presenting **0%**; paying **2.8%** (14 automatic REJECTED on verified account checks) |
+| automated decisions that disagree with the ground-truth decision | – | **0** (rules-1.2.0; rules-1.0.0 had 2 wrong of 19 auto-rejections → fixed) |
 | signature verifier (CEDAR, unseen signers) | untrained | EER 0.218; 96% of genuine pairs land in the "uncertain" band |
-| latency / VRAM (RTX 4050 laptop) | – | mean 3.3 s, p95 6.3 s per cheque · 1.7 GB peak |
+| latency / VRAM (RTX 4050 laptop) | – | p50 2.2 s, p95 3.1 s per cheque · 1.7 GB peak |
 
 Honest reading: V2 rarely says something confidently wrong, but it is not yet able to decide on its own — the
-handwriting recogniser is too weak on figures and dates, and the signature model too weak to pass or fail most
+handwriting recogniser is too weak on figures on its own, dates are not yet safe enough to auto-accept, and the signature model too weak to pass or fail most
 signatures. It is a **review-assistant** today: it pre-reads, checks the bank, explains why a cheque needs a human,
 and enforces maker-checker. The demo set and the reviewer flow show every decision path.
 

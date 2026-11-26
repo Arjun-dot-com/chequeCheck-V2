@@ -3,9 +3,9 @@
   "n": 500,
   "eval_clock": "each cheque presented on its GT date + 10 days",
   "latency_ms": {
-   "mean": 3300.2,
-   "p50": 2869.8,
-   "p95": 6316.2
+   "mean": 57352.4,
+   "p50": 2204.3,
+   "p95": 3115.5
   },
   "vram_peak_mb": 1729.1,
   "modes": {
@@ -22,33 +22,34 @@
     "silent_decision_error_rate_of_automated": null,
     "silent_decision_error_examples": [],
     "deciding_rules": {
-     "EX-01": 391,
-     "RL-01": 74,
-     "field:payee": 32,
-     "field:amount_figures": 3
+     "EX-01": 397,
+     "field:payee": 89,
+     "field:date": 13,
+     "RL-01": 1
     }
    },
    "paying": {
     "decisions": {
-     "NEEDS_REVIEW": 500
+     "NEEDS_REVIEW": 486,
+     "REJECTED": 14
     },
     "oracle_decisions": {
      "NEEDS_REVIEW": 300,
      "APPROVED": 45,
      "REJECTED": 155
     },
-    "automation_rate": 0.0,
-    "n_automated": 0,
+    "automation_rate": 0.028,
+    "n_automated": 14,
     "silent_decision_errors": 0,
-    "silent_decision_error_rate_of_automated": null,
+    "silent_decision_error_rate_of_automated": 0.0,
     "silent_decision_error_examples": [],
     "deciding_rules": {
-     "EX-01": 317,
-     "AC-04": 80,
-     "RL-01": 72,
-     "field:payee": 17,
-     "AC-02": 11,
-     "field:amount_figures": 2,
+     "EX-01": 307,
+     "AC-04": 102,
+     "field:payee": 60,
+     "AC-02": 22,
+     "field:date": 7,
+     "RL-01": 1,
      "AC-01": 1
     }
    }
@@ -58,9 +59,7 @@
    "pass": 75,
    "fail_verified": 29,
    "not_checked": 3
-  },
-  "rules_version": "rules-1.1.0",
-  "redecided": "decisions recomputed from persisted extraction after a rules change (no re-extraction)"
+  }
  },
  "fields_v2": {
   "synthetic": {
@@ -172,23 +171,24 @@
     "amount_figures": {
      "n": 500,
      "states": {
-      "uncertain": 500
+      "uncertain": 397,
+      "confident": 103
      },
      "detected_rate": 1.0,
-     "exact_match": 0.068,
-     "cer_mean": 0.3149896825396826,
-     "coverage": 0.0,
-     "accuracy_when_confident": null,
+     "exact_match": 0.088,
+     "cer_mean": 0.30608556998556996,
+     "coverage": 0.206,
+     "accuracy_when_confident": 0.2524271844660194,
      "silent_error_rate": null,
-     "ece": 0.6562957413473881,
-     "n_with_confidence": 405,
+     "ece": 0.6826036936797815,
+     "n_with_confidence": 302,
      "calibration_flags": {
-      "False": 405
+      "False": 302
      },
      "exact_by_font": {
-      "Cedarville Cursive": 0.028409090909090908,
-      "La Belle Aurore": 0.08609271523178808,
-      "Reenie Beanie": 0.09248554913294797
+      "Cedarville Cursive": 0.05113636363636364,
+      "La Belle Aurore": 0.10596026490066225,
+      "Reenie Beanie": 0.10982658959537572
      }
     },
     "date": {
@@ -197,20 +197,20 @@
       "uncertain": 500
      },
      "detected_rate": 1.0,
-     "exact_match": 0.372,
-     "cer_mean": 0.19575,
+     "exact_match": 0.964,
+     "cer_mean": 0.011,
      "coverage": 0.0,
      "accuracy_when_confident": null,
      "silent_error_rate": null,
-     "ece": 0.31501218981409695,
-     "n_with_confidence": 450,
+     "ece": 0.3866193558601102,
+     "n_with_confidence": 497,
      "calibration_flags": {
-      "False": 450
+      "False": 497
      },
      "exact_by_font": {
-      "Cedarville Cursive": 0.46111111111111114,
-      "La Belle Aurore": 0.4563758389261745,
-      "Reenie Beanie": 0.2046783625730994
+      "Cedarville Cursive": 0.9888888888888889,
+      "La Belle Aurore": 0.9865771812080537,
+      "Reenie Beanie": 0.9181286549707602
      }
     },
     "micr_line": {
@@ -256,38 +256,39 @@
     "amount_paise@amount_figures": {
      "n": 500,
      "states": {
-      "uncertain": 405,
+      "uncertain": 302,
+      "confident": 103,
       "not_detected": 95
      },
      "detected_rate": 0.81,
-     "exact_match": 0.224,
+     "exact_match": 0.304,
      "cer_mean": null,
-     "coverage": 0.0,
-     "accuracy_when_confident": null,
+     "coverage": 0.206,
+     "accuracy_when_confident": 1.0,
      "silent_error_rate": 0.0,
-     "ece": 0.467203115262097,
-     "n_with_confidence": 405,
+     "ece": 0.5799546870572648,
+     "n_with_confidence": 302,
      "calibration_flags": {
-      "False": 405
+      "False": 302
      },
      "exact_by_font": {}
     },
     "date_iso": {
      "n": 500,
      "states": {
-      "uncertain": 450,
-      "not_detected": 50
+      "uncertain": 497,
+      "not_detected": 3
      },
-     "detected_rate": 0.9,
-     "exact_match": 0.374,
+     "detected_rate": 0.994,
+     "exact_match": 0.964,
      "cer_mean": null,
      "coverage": 0.0,
      "accuracy_when_confident": null,
      "silent_error_rate": 0.0,
-     "ece": 0.3127899675918747,
-     "n_with_confidence": 450,
+     "ece": 0.3866193558601102,
+     "n_with_confidence": 497,
      "calibration_flags": {
-      "False": 450
+      "False": 497
      },
      "exact_by_font": {}
     },

@@ -16,8 +16,8 @@ Cheques with ≥1 *silent* critical error (critical field marked confident but w
 | value | V1 exact | V2 exact | V2 coverage (confident) | V2 accuracy when confident | V2 silent error |
 |---|---|---|---|---|---|
 | amount_paise@amount_words | 0.0% | 60.6% | 61.8% | 98.1% | 1.2% |
-| amount_paise@amount_figures | 0.0% | 22.4% | 0.0% | n/a | 0.0% |
-| date_iso | 0.0% | 37.4% | 0.0% | n/a | 0.0% |
+| amount_paise@amount_figures | 0.0% | 30.4% | 20.6% | 100.0% | 0.0% |
+| date_iso | 0.0% | 96.4% | 0.0% | n/a | 0.0% |
 | cheque_number | 0.0% | 76.2% | 70.8% | 100.0% | 0.0% |
 | payee (text) | 0.0% | 65.4% | 10.8% | 100.0% | 0.0% |
 | account_number (text) | 0.0% | 99.4% | 97.6% | 99.4% | 0.6% |
@@ -31,15 +31,13 @@ Evaluation clock: each cheque presented on its GT date + 10 days. *Automated* = 
 | mode | automation rate | automated (n) | silent decision errors | system decisions | oracle decisions |
 |---|---|---|---|---|---|
 | presenting | 0.0% | 0 | 0 (n/a of automated) | {'NEEDS_REVIEW': 500} | {'APPROVED': 500} |
-| paying | 0.0% | 0 | 0 (n/a of automated) | {'NEEDS_REVIEW': 500} | {'NEEDS_REVIEW': 300, 'APPROVED': 45, 'REJECTED': 155} |
-
-Rules version rules-1.1.0 (decisions recomputed from persisted extraction after a rules change (no re-extraction)). With the previous rules-1.0.0, paying mode automated 19 cheques (3.8%, all REJECTED) of which **2 were wrong (10.5%)**: one verified 'leaf not issued' caused by a misread account number that the bank did not know, one verified 'insufficient funds' resting on a confidently misread amount-in-words while the figures read was uncertain. rules-1.1.0 makes both cases unverifiable (review), which removes the silent decision errors and — because amount-in-figures is never confident — also removes all automation for now.
+| paying | 2.8% | 14 | 0 (0.0% of automated) | {'NEEDS_REVIEW': 486, 'REJECTED': 14} | {'NEEDS_REVIEW': 300, 'APPROVED': 45, 'REJECTED': 155} |
 
 SG-01 outcomes (paying mode): {'fail_unverified': 393, 'pass': 75, 'fail_verified': 29, 'not_checked': 3}.
 
 ## Performance
 
-- per-cheque latency (extraction + rules, both modes): mean 3300.2 ms, p50 2869.8 ms, p95 6316.2 ms (RTX 4050 laptop, 6 GB)
+- per-cheque latency (extraction + rules, both modes): mean 57352.4 ms, p50 2204.3 ms, p95 3115.5 ms (RTX 4050 laptop, 6 GB)
 - VRAM peak (torch allocated, all models loaded): 1729.1 MB
 
 ## Field detector
