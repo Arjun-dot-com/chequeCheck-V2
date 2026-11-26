@@ -17,11 +17,13 @@ from sqlmodel import Session, delete
 from .db import Account, ChequeBook, History, PositivePay, Presentation, Signature, StopPayment, get_engine
 
 DEMO_IFSC_PREFIX = "XDMO"  # fictional
+# Demo account numbers avoid long runs of one digit: the account-number reader caps such reads at
+# "uncertain" (known limitation: the printed recogniser miscounts repeats, e.g. 900000000003 -> 9000000003).
 DEMO_ACCOUNTS: list[dict] = [
-    {"number": "900000000001", "status": "active", "balance_paise": 50_00_000 * 100, "holders": ["Demo Active Holder"], "note": "healthy"},
-    {"number": "900000000002", "status": "frozen", "balance_paise": 10_000 * 100, "holders": ["Demo Frozen Holder"], "note": "frozen"},
-    {"number": "900000000003", "status": "active", "balance_paise": 5_00_000 * 100, "holders": ["Demo Stop Holder"], "stop": ["000123"]},
-    {"number": "900000000004", "status": "active", "balance_paise": 100 * 100, "holders": ["Demo Low Funds"], "note": "low balance"},
+    {"number": "902718365401", "status": "active", "balance_paise": 50_00_000 * 100, "holders": ["Demo Active Holder"], "note": "healthy"},
+    {"number": "902718365412", "status": "frozen", "balance_paise": 10_000 * 100, "holders": ["Demo Frozen Holder"], "note": "frozen"},
+    {"number": "902718365423", "status": "active", "balance_paise": 5_00_000 * 100, "holders": ["Demo Stop Holder"], "stop": ["000123"]},
+    {"number": "902718365434", "status": "active", "balance_paise": 100 * 100, "holders": ["Demo Low Funds"], "note": "low balance"},
 ]
 FIRST = ["Ravi", "Anita", "Suresh", "Meera", "Imran", "Kavya", "Joseph", "Lakshmi", "Arjun", "Pooja"]
 LAST = ["Traders", "Kumar", "Nair", "Enterprises", "Stores", "Reddy", "Agencies", "Iyer"]

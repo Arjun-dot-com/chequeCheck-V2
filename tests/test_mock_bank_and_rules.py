@@ -56,8 +56,8 @@ def test_mock_bank_endpoints(bank) -> None:  # noqa: ANN001
     assert tc.get("/accounts/123456789012/cheques/000105/status").json()["presented_before"] is True
     assert tc.get("/accounts/123456789012/cheques/000105/status", params={"exclude_ref": "c1"}).json()["presented_before"] is False
     # demo accounts
-    assert tc.get("/accounts/900000000002").json()["status"] == "frozen"
-    assert tc.get("/accounts/900000000003/cheques/000123/status").json()["stopped"] is True
+    assert tc.get("/accounts/902718365412").json()["status"] == "frozen"
+    assert tc.get("/accounts/902718365423/cheques/000123/status").json()["stopped"] is True
 
 
 def _fields(acc: str = "123456789012", chq: str = "000105", amount: int = 7_500_000, date: str = "2026-11-20",

@@ -1,5 +1,5 @@
 {
- "date": "2026-11-25",
+ "date": "2026-11-26",
  "rows": [
   {
    "case": "approved",
@@ -7,7 +7,7 @@
    "expected": "APPROVED",
    "expected_rule": "all-checks",
    "auto": "NEEDS_REVIEW",
-   "auto_rule": "field:amount_figures",
+   "auto_rule": "field:date",
    "auto_ok": false,
    "key_checks": {
     "EX-01": "pass",
@@ -20,31 +20,30 @@
    "fields": {
     "payee": "confident",
     "amount_words": "confident",
-    "amount_figures": "uncertain",
+    "amount_figures": "confident",
     "date": "uncertain",
     "account_number": "confident",
     "micr_line": "confident"
    },
    "reasons": [
-    "field:amount_figures: critical field amount_figures is uncertain",
     "field:date: critical field date is uncertain"
    ],
+   "human_target": "APPROVED",
    "after_review": "APPROVED",
    "after_review_ok": true,
    "corrected_fields": [
-    "amount_figures",
     "date"
    ],
-   "review_note": "proposal accepted"
+   "review_note": "reviewer proposed APPROVED; system on confirmed values: APPROVED"
   },
   {
-   "case": "rejected_words_ne_figures",
+   "case": "review_words_ne_figures_large",
    "mode": "presenting",
-   "expected": "REJECTED",
+   "expected": "NEEDS_REVIEW",
    "expected_rule": "EX-01",
    "auto": "NEEDS_REVIEW",
    "auto_rule": "EX-01",
-   "auto_ok": false,
+   "auto_ok": true,
    "key_checks": {
     "EX-01": "fail_unverified",
     "RL-01": "pass",
@@ -62,17 +61,18 @@
     "micr_line": "confident"
    },
    "reasons": [
-    "EX-01: hard rule unverified failure: words 10000000 paise != figures 7500000 paise",
+    "EX-01: hard rule unverified failure: words 10000000 paise != figures 7500000 paise \u2014 mismatches always go to review",
     "field:amount_figures: critical field amount_figures is uncertain",
     "field:date: critical field date is uncertain"
    ],
+   "human_target": "REJECTED",
    "after_review": "REJECTED",
    "after_review_ok": true,
    "corrected_fields": [
     "amount_figures",
     "date"
    ],
-   "review_note": "proposal accepted (checker required)"
+   "review_note": "reviewer proposed REJECTED; system on confirmed values: NEEDS_REVIEW; checker (different user) approved"
   },
   {
    "case": "review_words_ne_figures",
@@ -99,10 +99,18 @@
     "micr_line": "confident"
    },
    "reasons": [
-    "EX-01: hard rule unverified failure: words 5200000 paise != figures 2500000 paise",
+    "EX-01: hard rule unverified failure: words 5200000 paise != figures 2500000 paise \u2014 mismatches always go to review",
     "field:amount_figures: critical field amount_figures is uncertain",
     "field:date: critical field date is uncertain"
-   ]
+   ],
+   "human_target": "REJECTED",
+   "after_review": "REJECTED",
+   "after_review_ok": true,
+   "corrected_fields": [
+    "amount_figures",
+    "date"
+   ],
+   "review_note": "reviewer proposed REJECTED; system on confirmed values: NEEDS_REVIEW; checker (different user) approved"
   },
   {
    "case": "rejected_stale",
@@ -123,23 +131,22 @@
    "fields": {
     "payee": "confident",
     "amount_words": "confident",
-    "amount_figures": "uncertain",
+    "amount_figures": "confident",
     "date": "uncertain",
     "account_number": "confident",
     "micr_line": "confident"
    },
    "reasons": [
-    "RL-01: hard rule unverified failure: stale: dated 2026-07-23, valid until 2026-10-23, presented 2026-11-25",
-    "field:amount_figures: critical field amount_figures is uncertain",
+    "RL-01: hard rule unverified failure: stale: dated 2026-07-24, valid until 2026-10-24, presented 2026-11-26",
     "field:date: critical field date is uncertain"
    ],
+   "human_target": "REJECTED",
    "after_review": "REJECTED",
    "after_review_ok": true,
    "corrected_fields": [
-    "amount_figures",
     "date"
    ],
-   "review_note": "proposal accepted (checker required)"
+   "review_note": "reviewer proposed REJECTED; system on confirmed values: REJECTED; checker (different user) approved"
   },
   {
    "case": "on_hold_postdated",
@@ -147,7 +154,7 @@
    "expected": "ON_HOLD",
    "expected_rule": "RL-02",
    "auto": "NEEDS_REVIEW",
-   "auto_rule": "field:amount_figures",
+   "auto_rule": "field:date",
    "auto_ok": false,
    "key_checks": {
     "EX-01": "pass",
@@ -160,63 +167,51 @@
    "fields": {
     "payee": "confident",
     "amount_words": "confident",
-    "amount_figures": "uncertain",
+    "amount_figures": "confident",
     "date": "uncertain",
     "account_number": "confident",
     "micr_line": "confident"
    },
    "reasons": [
-    "field:amount_figures: critical field amount_figures is uncertain",
     "field:date: critical field date is uncertain",
-    "RL-02: check failed: post-dated: 2026-12-15 is after 2026-11-25",
-    "RL-02: possibly post-dated (date not confident): post-dated: 2026-12-15 is after 2026-11-25"
+    "RL-02: check failed: post-dated: 2026-12-16 is after 2026-11-26",
+    "RL-02: possibly post-dated (date not confident): post-dated: 2026-12-16 is after 2026-11-26"
    ],
+   "human_target": "ON_HOLD",
    "after_review": "ON_HOLD",
    "after_review_ok": true,
    "corrected_fields": [
-    "amount_figures",
     "date"
    ],
-   "review_note": "proposal accepted"
+   "review_note": "reviewer proposed ON_HOLD; system on confirmed values: ON_HOLD"
   },
   {
    "case": "rejected_stop_payment",
    "mode": "paying",
    "expected": "REJECTED",
    "expected_rule": "AC-03",
-   "auto": "NEEDS_REVIEW",
-   "auto_rule": "AC-01",
-   "auto_ok": false,
+   "auto": "REJECTED",
+   "auto_rule": "AC-03",
+   "auto_ok": true,
    "key_checks": {
     "EX-01": "pass",
     "RL-01": "pass",
     "RL-02": "pass",
-    "AC-03": "not_checked",
+    "AC-03": "fail_verified",
     "AC-05": "pass",
     "SG-01": "not_checked"
    },
    "fields": {
     "payee": "confident",
     "amount_words": "confident",
-    "amount_figures": "uncertain",
+    "amount_figures": "confident",
     "date": "uncertain",
-    "account_number": "uncertain",
+    "account_number": "confident",
     "micr_line": "confident"
    },
    "reasons": [
-    "AC-01: hard rule unverified failure: account not found at bank (could be a misread account number)",
-    "AC-04: hard rule unverified failure: insufficient funds",
-    "AC-02: required check not done: account not found at bank: cheque-book status unknown",
-    "AC-03: required check not done: account not found at bank: stop-payment status unknown"
-   ],
-   "after_review": "REJECTED",
-   "after_review_ok": true,
-   "corrected_fields": [
-    "amount_figures",
-    "date",
-    "account_number"
-   ],
-   "review_note": "proposal accepted (checker required)"
+    "AC-03: stop payment registered"
+   ]
   },
   {
    "case": "review_signature_missing_reference",
@@ -224,29 +219,27 @@
    "expected": "NEEDS_REVIEW",
    "expected_rule": "SG-01",
    "auto": "NEEDS_REVIEW",
-   "auto_rule": "AC-01",
+   "auto_rule": "SG-01",
    "auto_ok": true,
    "key_checks": {
     "EX-01": "pass",
     "RL-01": "pass",
     "RL-02": "pass",
-    "AC-03": "not_checked",
+    "AC-03": "pass",
     "AC-05": "pass",
     "SG-01": "not_checked"
    },
    "fields": {
     "payee": "confident",
     "amount_words": "confident",
-    "amount_figures": "uncertain",
+    "amount_figures": "confident",
     "date": "uncertain",
-    "account_number": "uncertain",
+    "account_number": "confident",
     "micr_line": "confident"
    },
    "reasons": [
-    "AC-01: hard rule unverified failure: account not found at bank (could be a misread account number)",
-    "AC-04: hard rule unverified failure: insufficient funds",
-    "AC-02: required check not done: account not found at bank: cheque-book status unknown",
-    "AC-03: required check not done: account not found at bank: stop-payment status unknown"
+    "SG-01: required check not done: missing_reference: no reference signatures on file",
+    "field:date: critical field date is uncertain"
    ]
   },
   {
@@ -268,16 +261,16 @@
    "fields": {
     "payee": "uncertain",
     "amount_words": "confident",
-    "amount_figures": "uncertain",
+    "amount_figures": "confident",
     "date": "uncertain",
     "account_number": "confident",
     "micr_line": "confident"
    },
    "reasons": [
     "field:payee: critical field payee is uncertain",
-    "field:amount_figures: critical field amount_figures is uncertain",
     "field:date: critical field date is uncertain",
-    "SG-01: signature in uncertain band"
+    "SG-01: signature in uncertain band",
+    "AC-05: Positive Pay: Positive Pay mismatch: ['amount', 'date']"
    ]
   }
  ]

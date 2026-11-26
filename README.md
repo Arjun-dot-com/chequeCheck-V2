@@ -105,16 +105,24 @@ The app is served **from your laptop**: it must stay on, awake and online during
 Demo cheques (`demo\cases\`, regenerated for today's date by `seed_demo.ps1`; check them with
 `.\venv\Scripts\python.exe -m demo.verify_demo` → `demo\VERIFY_REPORT.md`):
 
-| file | mode | intended outcome | how it gets there today |
+`python -m demo.make_demo --date 2026-11-26` reproduces a given day's set byte-for-byte (all randomness is seeded).
+*Intended* is what the **system** should decide on its own; *human* is how a reviewer (+ checker) resolves it.
+The current automatic / after-review results are in `demo\VERIFY_REPORT.md`.
+
+| file | mode | intended (system) | human resolution |
 |---|---|---|---|
-| approved | presenting | APPROVED | reviewer confirms amount/date (figures & date are never auto-confident) |
-| rejected_words_ne_figures | presenting | REJECTED (EX-01) | reviewer confirms both amounts → hard rule fails on confirmed values |
-| review_words_ne_figures | presenting | NEEDS_REVIEW (EX-01) | automatic |
-| rejected_stale | presenting | REJECTED (RL-01) | reviewer confirms the date |
-| on_hold_postdated | presenting | ON_HOLD (RL-02) | reviewer confirms the date |
-| rejected_stop_payment | paying | REJECTED (AC-03) | reviewer confirms the account number (repeated-zero guard) |
-| review_signature_missing_reference | paying | NEEDS_REVIEW (SG-01) | automatic |
-| review_positive_pay_mismatch | paying | NEEDS_REVIEW (AC-05) | automatic |
+| approved | presenting | APPROVED | — (or reviewer confirms any field the models were unsure of) |
+| review_words_ne_figures_large | presenting | NEEDS_REVIEW (EX-01) | reviewer proposes REJECTED, checker confirms |
+| review_words_ne_figures | presenting | NEEDS_REVIEW (EX-01) | reviewer proposes REJECTED, checker confirms |
+| rejected_stale | presenting | REJECTED (RL-01) | — |
+| on_hold_postdated | presenting | ON_HOLD (RL-02) | — |
+| rejected_stop_payment | paying | REJECTED (AC-03) | — |
+| review_signature_missing_reference | paying | NEEDS_REVIEW (SG-01) | reviewer decides |
+| review_positive_pay_mismatch | paying | NEEDS_REVIEW (AC-05) | reviewer decides |
+
+Both words≠figures cases are *intended* to reach review (rules-1.2.0, `ex01_mismatch_always_review`): amount in
+figures is only ever confident by agreeing with the words, so an automatic "verified mismatch" would rest on a single
+read. Earlier versions listed the large mismatch as an automatic REJECTED; that is no longer the policy.
 
 ## Tests
 
@@ -146,6 +154,18 @@ Honest reading: V2 rarely says something confidently wrong, but it is not yet ab
 handwriting recogniser is too weak on figures on its own, dates are not yet safe enough to auto-accept, and the signature model too weak to pass or fail most
 signatures. It is a **review-assistant** today: it pre-reads, checks the bank, explains why a cheque needs a human,
 and enforces maker-checker. The demo set and the reviewer flow show every decision path.
+
+## Known limitations
+
+- **Repeated-digit cap on account numbers.** An account number read with a run of more than 3 identical digits
+  (`config/readers.yaml → account_number.max_repeat_run_for_confident`) is capped at *uncertain*, whatever the model
+  score: the printed recogniser was seen to drop repeats (`900000000003` read as `9000000003` at 0.94), and the
+  synthetic calibration data rarely contains such runs. Real accounts like `500000000123` therefore always go to review
+  for the account number. The demo accounts (`9027183654xx`) deliberately avoid long runs.
+- Amount in figures is never confident on its own (only by corroboration with the words); words≠figures always goes
+  to review.
+- All thresholds are calibrated on synthetic data only; no real-cheque evaluation yet.
+- Signature verification lands most genuine pairs in the uncertain band (CEDAR EER 0.218).
 
 ## Repository map
 

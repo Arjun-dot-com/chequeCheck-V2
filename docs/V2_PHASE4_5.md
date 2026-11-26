@@ -17,8 +17,9 @@ curl.exe -N http://127.0.0.1:8000/cheques/<id>/events
 curl.exe http://127.0.0.1:8000/health
 ```
 
-Demo accounts (fictional bank, IFSC prefix `XDMO`): `900000000001` active, `900000000002` frozen,
-`900000000003` stop payment on cheque `000123`, `900000000004` low balance.
+Demo accounts (fictional bank, IFSC prefix `XDMO`): `902718365401` active, `902718365412` frozen,
+`902718365423` stop payment on cheque `000123`, `902718365434` low balance. (Numbers avoid long runs of one
+digit — see the repeated-digit cap in README "Known limitations".)
 
 ## API
 

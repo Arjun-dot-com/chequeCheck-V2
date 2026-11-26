@@ -1,6 +1,9 @@
 """Generate the curated demo cheques (one per decision path) for TODAY's date.
 
-    python -m demo.make_demo            -> demo/cases/*.png + demo/cases.json
+    python -m demo.make_demo [--date YYYY-MM-DD]   -> demo/cases/*.png + demo/cases.json
+
+Deterministic: every random choice is seeded (account plan from config/synth.yaml's seed, signature rng 0,
+render rng 1), so the same --date and the same data/synth/v1/bank_seed.json give byte-identical images.
 
 Uses the synthetic generator's renderer (no augmentation, a legible handwriting font) and accounts that
 exist in the mock bank: synthetic test-split accounts from bank_seed.json and the hand-written demo
@@ -88,20 +91,22 @@ def build(today: dt.date | None = None) -> list[dict]:
     cases = [
         ("approved", "presenting", "APPROVED", "all-checks", synth_spec(_hand(assets, "Anita Traders", A, A, d_ok, sig), free_no),
          "clean cheque, words == figures, valid date"),
-        ("rejected_words_ne_figures", "presenting", "REJECTED", "EX-01", synth_spec(_hand(assets, "Anita Traders", 1_00_000 * 100, 75_000 * 100, d_ok, sig), free_no),
-         "words Rs 1,00,000 vs figures Rs 75,000 - REJECTED only if both fields are read confidently"),
+        # rules-1.2.0 (ex01_mismatch_always_review): a words/figures mismatch is NEVER auto-rejected - the system
+        # routes it to review; the human (reviewer + mandatory checker) rejects it on the confirmed amounts.
+        ("review_words_ne_figures_large", "presenting", "NEEDS_REVIEW", "EX-01", synth_spec(_hand(assets, "Anita Traders", 1_00_000 * 100, 75_000 * 100, d_ok, sig), free_no),
+         "words Rs 1,00,000 vs figures Rs 75,000 - mismatches always go to review (policy); reviewer proposes REJECTED, checker confirms"),
         ("review_words_ne_figures", "presenting", "NEEDS_REVIEW", "EX-01", synth_spec(_hand(assets, "Anita Traders", 52_000 * 100, 25_000 * 100, d_ok, sig), free_no),
-         "words Rs 52,000 vs figures Rs 25,000 with at least one field uncertain"),
+         "words Rs 52,000 vs figures Rs 25,000 - mismatches always go to review (policy); reviewer proposes REJECTED, checker confirms"),
         ("rejected_stale", "presenting", "REJECTED", "RL-01", synth_spec(_hand(assets, "Anita Traders", A, A, today - dt.timedelta(days=125), sig), free_no),
          "dated about 4 months ago"),
         ("on_hold_postdated", "presenting", "ON_HOLD", "RL-02", synth_spec(_hand(assets, "Anita Traders", A, A, today + dt.timedelta(days=20), sig), free_no),
          "dated 20 days ahead"),
         ("rejected_stop_payment", "paying", "REJECTED", "AC-03", demo_spec(DEMO_ACCOUNTS[2]["number"], DEMO_ACCOUNTS[2]["holders"][0],
                                                                            _hand(assets, "Ravi Kumar", A, A, d_ok, demo_sig), "000123"),
-         "demo account 900000000003 has a stop payment on cheque 000123"),
+         f"demo account {DEMO_ACCOUNTS[2]['number']} has a stop payment on cheque 000123"),
         ("review_signature_missing_reference", "paying", "NEEDS_REVIEW", "SG-01", demo_spec(DEMO_ACCOUNTS[0]["number"], DEMO_ACCOUNTS[0]["holders"][0],
                                                                                            _hand(assets, "Ravi Kumar", A, A, d_ok, demo_sig), "000101"),
-         "demo account 900000000001 has no reference signatures -> SG-01 not_checked(missing_reference)"),
+         f"demo account {DEMO_ACCOUNTS[0]['number']} has no reference signatures -> SG-01 not_checked(missing_reference)"),
     ]
     if pp is not None:
         cases.append(("review_positive_pay_mismatch", "paying", "NEEDS_REVIEW", "AC-05",
@@ -109,14 +114,18 @@ def build(today: dt.date | None = None) -> list[dict]:
                       f"Positive Pay registered Rs {int(pp['amount_paise']) // 100:,}; cheque written for Rs 5,000 more"))
     else:
         print("NOTE: no Positive Pay entry in this bank seed (small dataset?) - Positive Pay demo case skipped")
+    # what the human ends with when the intended system outcome is NEEDS_REVIEW but the case has a known resolution
+    human_outcome = {"review_words_ne_figures_large": "REJECTED", "review_words_ne_figures": "REJECTED"}
     OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob("*.png"):  # drop cases renamed/removed since the last run
+        old.unlink()
     manifest = []
     for name, mode, expected, rule, spec, note in cases:
         img = render_cheque(spec, 7.92, np.random.default_rng(1)).image
         path = OUT / f"{name}.png"
         cv2.imwrite(str(path), cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR))
         manifest.append({"case": name, "file": f"demo/cases/{name}.png", "mode": mode, "expected": expected, "expected_rule": rule,
-                         "note": note, "account_last4": spec.account_number[-4:], "cheque_number": spec.micr.cheque_number,
+                         "human_outcome": human_outcome.get(name), "note": note, "account_last4": spec.account_number[-4:], "cheque_number": spec.micr.cheque_number,
                          "truth": {"payee": spec.hand.payee, "date": spec.hand.date.isoformat(),  # type: ignore[union-attr]
                                    "words": spec.hand.words, "figures": spec.hand.figures,  # type: ignore[union-attr]
                                    "words_paise": parse_amount_words(spec.hand.words).amount_paise,  # type: ignore[union-attr]
@@ -127,8 +136,14 @@ def build(today: dt.date | None = None) -> list[dict]:
     return manifest
 
 
-def main() -> None:
-    for m in build():
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Generate the demo cheques (deterministic for a given --date).")
+    ap.add_argument("--date", type=dt.date.fromisoformat, default=None,
+                    help="reference 'today' (YYYY-MM-DD); default: the real today. Same date -> identical images.")
+    args = ap.parse_args(argv)
+    for m in build(args.date):
         print(f"{m['case']:38s} {m['mode']:10s} expect {m['expected']:13s} {m['file']}")
 
 
