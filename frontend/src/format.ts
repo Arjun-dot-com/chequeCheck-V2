@@ -43,30 +43,31 @@ export const FIELD_LABEL: Record<string, string> = {
 };
 
 export const STATE_STYLE: Record<FieldState, { label: string; border: string; badge: string }> = {
-  confident: { label: "confident", border: "border-emerald-500", badge: "bg-emerald-100 text-emerald-800" },
-  uncertain: { label: "uncertain", border: "border-amber-500", badge: "bg-amber-100 text-amber-800" },
-  not_detected: { label: "not detected", border: "border-rose-500", badge: "bg-rose-100 text-rose-800" },
-  unsupported: { label: "not read", border: "border-slate-400", badge: "bg-slate-200 text-slate-700" },
+  confident: { label: "confident", border: "border-[var(--color-state-confident)]", badge: "bg-[var(--color-state-confident-bg)] text-[var(--color-state-confident-text)]" },
+  uncertain: { label: "uncertain", border: "border-[var(--color-state-uncertain)]", badge: "bg-[var(--color-state-uncertain-bg)] text-[var(--color-state-uncertain-text)]" },
+  not_detected: { label: "not detected", border: "border-[var(--color-state-not-detected)]", badge: "bg-[var(--color-state-not-detected-bg)] text-[var(--color-state-not-detected-text)]" },
+  unsupported: { label: "not read", border: "border-[var(--color-state-unsupported)]", badge: "bg-[var(--color-state-unsupported-bg)] text-[var(--color-state-unsupported-text)]" },
 };
 
 export const OUTCOME_STYLE: Record<Outcome, { label: string; cls: string }> = {
-  pass: { label: "pass", cls: "bg-emerald-100 text-emerald-800" },
-  fail_verified: { label: "fail (verified)", cls: "bg-rose-100 text-rose-800" },
-  fail_unverified: { label: "fail (unverified) — flagged for review", cls: "bg-amber-100 text-amber-800" },
-  not_checked: { label: "not checked", cls: "bg-slate-200 text-slate-700" },
-  not_applicable: { label: "not applicable", cls: "bg-slate-100 text-slate-500" },
+  pass: { label: "pass", cls: "bg-[var(--color-outcome-pass-bg)] text-[var(--color-outcome-pass-text)]" },
+  fail_verified: { label: "fail (verified)", cls: "bg-[var(--color-outcome-fail-verified-bg)] text-[var(--color-outcome-fail-verified-text)]" },
+  fail_unverified: { label: "fail (unverified) — flagged for review", cls: "bg-[var(--color-outcome-fail-unverified-bg)] text-[var(--color-outcome-fail-unverified-text)]" },
+  not_checked: { label: "not checked", cls: "bg-[var(--color-outcome-not-checked-bg)] text-[var(--color-outcome-not-checked-text)]" },
+  not_applicable: { label: "not applicable", cls: "bg-[var(--color-outcome-not-applicable-bg)] text-[var(--color-outcome-not-applicable-text)]" },
 };
 
 export const DECISION_STYLE: Record<string, { title: string; cls: string }> = {
-  APPROVED: { title: "Approved", cls: "bg-emerald-600" },
-  NEEDS_REVIEW: { title: "Needs review — flagged for review", cls: "bg-amber-600" },
-  REJECTED: { title: "Rejected", cls: "bg-rose-700" },
-  ON_HOLD: { title: "On hold", cls: "bg-sky-700" },
-  RECAPTURE: { title: "Recapture the image", cls: "bg-slate-700" },
+  APPROVED: { title: "Approved", cls: "bg-[var(--color-decision-approved)]" },
+  NEEDS_REVIEW: { title: "Needs review — flagged for review", cls: "bg-[var(--color-decision-needs-review)]" },
+  REJECTED: { title: "Rejected", cls: "bg-[var(--color-decision-rejected)]" },
+  ON_HOLD: { title: "On hold", cls: "bg-[var(--color-decision-on-hold)]" },
+  RECAPTURE: { title: "Recapture the image", cls: "bg-[var(--color-decision-recapture)]" },
 };
 
 export const CHECK_GROUPS: { name: string; match: (id: string) => boolean }[] = [
-  { name: "Extraction", match: (id) => id.startsWith("IQ") || id.startsWith("EX") },
+  { name: "Image Quality", match: (id) => id.startsWith("IQ") },
+  { name: "Extraction", match: (id) => id.startsWith("EX") },
   { name: "Instrument", match: (id) => id.startsWith("RL") },
   { name: "Account", match: (id) => id.startsWith("AC") },
   { name: "Signature", match: (id) => id.startsWith("SG") },

@@ -9,6 +9,7 @@ export interface Candidate { text: string; score: number | null; parsed?: unknow
 export interface FieldResult {
   state: FieldState; value: unknown; raw_text: string | null; confidence: number | null; calibration: string;
   box: number[] | null; source: string | null; reasons: string[]; candidates: Candidate[]; model_ids: string[];
+  provenance?: Record<string, unknown>[]; evidence?: Record<string, unknown>[];
 }
 export interface Check { rule_id: string; outcome: Outcome; requirement: "required" | "optional"; hard: boolean; reason: string; details: Record<string, unknown> }
 export interface Decision { outcome: string; step: number; deciding_rule: string; reasons: string[]; return_reasons: string[]; release_date: string | null; versions: Record<string, string> }
@@ -21,12 +22,36 @@ export interface ChequeResult {
   runs: number[];
 }
 export interface ReviewEntry { at: string; by: string; action: string; notes: string; payload: Record<string, unknown> }
+export interface HealthResponse {
+  status: string;
+  components: Record<string, { ready: boolean; detail?: string }>;
+  audit_chain: { ok: boolean; detail: string };
+  degraded: string[];
+}
+export interface ReplayResponse {
+  cheque_id: string;
+  run: number;
+  version_changes: Record<string, { before: unknown; after: unknown }>;
+  note: string;
+  decision: { before: string | null; after: string | null };
+  fields_changed: Record<string, { before: Record<string, unknown>; after: Record<string, unknown> }>;
+  checks_changed: Record<string, { before: string | null; after: string | null }>;
+}
 
 const KEY = "chequecheck.session";
 export const session = {
-  get(): Session | null { const s = sessionStorage.getItem(KEY); return s ? (JSON.parse(s) as Session) : null; },
-  set(s: Session) { sessionStorage.setItem(KEY, JSON.stringify(s)); },
-  clear() { sessionStorage.removeItem(KEY); },
+  get(): Session | null {
+    try {
+      const s = sessionStorage.getItem(KEY);
+      return s ? (JSON.parse(s) as Session) : null;
+    } catch { return null; }
+  },
+  set(s: Session) {
+    try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch { /* noop */ }
+  },
+  clear() {
+    try { sessionStorage.removeItem(KEY); } catch { /* noop */ }
+  },
 };
 
 export class ApiError extends Error { constructor(public status: number, msg: string) { super(msg); } }
@@ -49,6 +74,7 @@ const json = (body: unknown): RequestInit => ({ method: "POST", headers: { "Cont
 
 export const api = {
   login: (username: string, password: string) => request<Session>("/auth/login", json({ username, password })),
+  health: () => request<HealthResponse>("/health"),
   upload: (file: File, mode: string) => {
     const fd = new FormData(); fd.append("file", file); fd.append("mode", mode);
     return request<{ id: string; events_token: string }>("/cheques", { method: "POST", body: fd });
@@ -58,6 +84,7 @@ export const api = {
   list: () => request<{ id: string; created_at: string; mode: string; stage: string; final_outcome: string | null }[]>("/cheques"),
   image: (id: string) => request<Blob>(`/cheques/${id}/image`, {}, true),
   report: (id: string) => request<Blob>(`/cheques/${id}/report.pdf`, {}, true),
+  replay: (id: string) => request<ReplayResponse>(`/cheques/${id}/replay`, { method: "POST" }),
   reviewQueue: () => request<{ id: string; created_at: string; mode: string; amount_paise: number | null; deciding_rule: string; reasons: string[] }[]>("/review-queue"),
   checkerQueue: () => request<{ id: string; created_at: string; mode: string; proposed_outcome: string; proposed_by: string | null; amount_paise: number | null; proposal: Record<string, unknown> }[]>("/checker-queue"),
   submitReview: (id: string, body: { corrections: { field: string; value: string; reason: string }[]; proposed_outcome: string; reason: string }) =>
@@ -72,4 +99,5 @@ export const can = {
   review: (r?: Role) => r === "reviewer" || r === "bank_admin",
   check: (r?: Role) => r === "checker" || r === "bank_admin",
   audit: (r?: Role) => r === "auditor" || r === "bank_admin",
+  admin: (r?: Role) => r === "bank_admin",
 };
