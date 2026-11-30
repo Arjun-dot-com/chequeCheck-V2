@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/auth/:path*", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/auth/:path*" },
+    { "source": "/cheques/:path*", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/cheques/:path*" },
+    { "source": "/review-queue", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/review-queue" },
+    { "source": "/checker-queue", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/checker-queue" },
+    { "source": "/health", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/health" },
+    { "source": "/healthz", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/healthz" },
+    { "source": "/audit", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/audit" },
+    { "source": "/scan", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/scan" }
+  ]
+}
