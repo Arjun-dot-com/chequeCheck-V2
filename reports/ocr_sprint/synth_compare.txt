@@ -1,0 +1,8 @@
+synthetic test cheques compared: 138
+field            exact old exact new conf old conf new silent old silent new
+amount_words         60.9%     78.3%    62.3%    67.4%          2          2
+amount_figures       32.6%     44.2%    19.6%    34.1%          0          0
+date                 97.8%     97.8%     0.0%     0.0%          0          0
+payee                67.4%     67.4%    10.9%    10.9%          0          0
+ifsc                 97.1%     97.1%    86.2%    86.2%          2          2
+account_number       99.3%     99.3%    98.6%    98.6%          1          1

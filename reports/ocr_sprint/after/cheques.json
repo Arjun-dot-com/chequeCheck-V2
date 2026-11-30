@@ -1,0 +1,2410 @@
+[
+ {
+  "image_id": "printout_tpl_00_page_18",
+  "photo": "page_18.jpg",
+  "template_id": "tpl_00",
+  "writer_id": "1",
+  "label_notes": "blurry scan",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 480,
+   "laplacian_var": 242.48,
+   "glare_frac": 0.0011,
+   "skew_deg": -0.21
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "pass",
+   "EX-02": "pass",
+   "EX-03": "fail_unverified",
+   "EX-04": "not_checked",
+   "EX-05": "pass",
+   "EX-06": "not_checked",
+   "EX-07": "fail_unverified",
+   "RL-01": "not_checked",
+   "RL-02": "not_checked",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 1000000,
+    "gt_text": "Ten thousand only",
+    "pred": 1000000,
+    "pred_raw": "ten-thousand",
+    "state": "confident",
+    "confidence": 0.8063160516056714,
+    "calibration": "synthetic_only",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 1000000,
+    "gt_text": "10,000/-",
+    "pred": 1000000,
+    "pred_raw": "10 000",
+    "state": "confident",
+    "confidence": null,
+    "calibration": "cross_field_corroboration",
+    "correct": true
+   },
+   "payee": {
+    "gt": "N. RAJESH",
+    "gt_text": "N. Rajesh",
+    "pred": "N. RAJESH",
+    "pred_raw": "n. Rajesh",
+    "state": "uncertain",
+    "confidence": 0.7444399188733825,
+    "calibration": "none",
+    "correct": true
+   },
+   "date": {
+    "gt": "2005-12-30",
+    "gt_text": "30122005",
+    "pred": null,
+    "pred_raw": "4 Bigels",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "confident",
+   "amount_words": "confident",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "confident",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_01_page_16",
+  "photo": "page_16.jpg",
+  "template_id": "tpl_01",
+  "writer_id": "2",
+  "label_notes": "verified: payee spelling - V. Sumathi",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1120,
+   "height_px": 480,
+   "laplacian_var": 278.85,
+   "glare_frac": 0.0002,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 9000000,
+    "gt_text": "Ninety thousand rupees only",
+    "pred": null,
+    "pred_raw": "\" Alipety thousand rupees 0 0",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 9000000,
+    "gt_text": "90,000/-",
+    "pred": 9000000,
+    "pred_raw": "90 000",
+    "state": "uncertain",
+    "confidence": 0.9643129911086517,
+    "calibration": "none",
+    "correct": true
+   },
+   "payee": {
+    "gt": "V. SUMATHI",
+    "gt_text": "V. Sumathi",
+    "pred": "VISPERING THE",
+    "pred_raw": "vispering the",
+    "state": "uncertain",
+    "confidence": 0.3859735972103527,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2004-08-15",
+    "gt_text": "15082004",
+    "pred": "2064-08-15",
+    "pred_raw": "15082064",
+    "state": "uncertain",
+    "confidence": 0.5473476579427182,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_03_page_15",
+  "photo": "page_15.jpg",
+  "template_id": "tpl_03",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1056,
+   "height_px": 504,
+   "laplacian_var": 495.42,
+   "glare_frac": 0.0002,
+   "skew_deg": 0.56
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "pass",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 10000000,
+    "gt_text": "One Lakh rupee only",
+    "pred": 10000000,
+    "pred_raw": "One lakh-rupee only",
+    "state": "confident",
+    "confidence": 0.877718377460376,
+    "calibration": "synthetic_only",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 10000000,
+    "gt_text": "1,00,000/-",
+    "pred": 10000000,
+    "pred_raw": "1 00 000",
+    "state": "confident",
+    "confidence": null,
+    "calibration": "cross_field_corroboration",
+    "correct": true
+   },
+   "payee": {
+    "gt": "N. SURESH",
+    "gt_text": "N. Suresh",
+    "pred": "NY. SPREGH",
+    "pred_raw": "NY. Spregh .",
+    "state": "uncertain",
+    "confidence": 0.4879358008790718,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2019-09-11",
+    "gt_text": "11092019",
+    "pred": "2019-09-11",
+    "pred_raw": "11092019",
+    "state": "uncertain",
+    "confidence": 0.6303228752917391,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "confident",
+   "amount_words": "confident",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_04_page_17",
+  "photo": "page_17.jpg",
+  "template_id": "tpl_04",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 480,
+   "laplacian_var": 546.12,
+   "glare_frac": 0.0,
+   "skew_deg": -0.27
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "fail_unverified",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "not_checked",
+   "RL-02": "not_checked",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 70000000,
+    "gt_text": "Seven lakh rupees only",
+    "pred": 70000000,
+    "pred_raw": "Seven lakh rupees only ,",
+    "state": "confident",
+    "confidence": 0.8378564756803157,
+    "calibration": "synthetic_only",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 70000000,
+    "gt_text": "7,00,000/-",
+    "pred": 100000010,
+    "pred_raw": "1,000,000.1",
+    "state": "uncertain",
+    "confidence": 0.3881922812792107,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "V. CHITRA",
+    "gt_text": "V. Chitra",
+    "pred": "WCHETRA",
+    "pred_raw": "WChetra .",
+    "state": "uncertain",
+    "confidence": 0.525331361434641,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2034-05-25",
+    "gt_text": "25052034",
+    "pred": null,
+    "pred_raw": "12th congressional election",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "confident",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_05_page_14",
+  "photo": "page_14.jpg",
+  "template_id": "tpl_05",
+  "writer_id": "1",
+  "label_notes": "struck-out letter before 'Ninety'; ignore it",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1136,
+   "height_px": 456,
+   "laplacian_var": 623.29,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 970000000,
+    "gt_text": "Ninety seven lakh only",
+    "pred": 970000000,
+    "pred_raw": "onlY ninety seven lakh only",
+    "state": "uncertain",
+    "confidence": 0.09564798205869238,
+    "calibration": "none",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 970000000,
+    "gt_text": "97,00,000/-",
+    "pred": 9100000100,
+    "pred_raw": "91 00 0001",
+    "state": "uncertain",
+    "confidence": 0.8594428536364213,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "K. ARUNA",
+    "gt_text": "K. Aruna",
+    "pred": "K. ARENA",
+    "pred_raw": "K. Arena",
+    "state": "uncertain",
+    "confidence": 0.7779634891451764,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2050-01-29",
+    "gt_text": "29012050",
+    "pred": "2050-01-29",
+    "pred_raw": "29012050",
+    "state": "uncertain",
+    "confidence": 0.18023505864784828,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_06_page_25",
+  "photo": "page_25.jpg",
+  "template_id": "tpl_06",
+  "writer_id": "2",
+  "label_notes": "verified: first date digit (partly covered); it is 0",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1208,
+   "height_px": 528,
+   "laplacian_var": 497.4,
+   "glare_frac": 0.0,
+   "skew_deg": -0.39
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "pass",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 390000000,
+    "gt_text": "Thirty Nine lakh only",
+    "pred": 390000000,
+    "pred_raw": "Thirty nine lakh only",
+    "state": "uncertain",
+    "confidence": 0.4356802019628499,
+    "calibration": "none",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 390000000,
+    "gt_text": "39,00,000/-",
+    "pred": null,
+    "pred_raw": "239,000,000611 .",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "M. ANUMITHA",
+    "gt_text": "M. Anumitha",
+    "pred": "PTI. ANGMITHA",
+    "pred_raw": "PTI. Angmitha",
+    "state": "uncertain",
+    "confidence": 0.4458828787836115,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2027-10-09",
+    "gt_text": "09102027",
+    "pred": "2021-10-09",
+    "pred_raw": "091 02021",
+    "state": "uncertain",
+    "confidence": 0.31781263037637825,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "confident",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_07_page_22",
+  "photo": "page_22.jpg",
+  "template_id": "tpl_07",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 378.32,
+   "glare_frac": 0.0029,
+   "skew_deg": 1.05
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 7600000,
+    "gt_text": "Seventy six thousand only",
+    "pred": null,
+    "pred_raw": "mass . Sguenty six thousand 0 0",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 7600000,
+    "gt_text": "76,000/-",
+    "pred": 16000100,
+    "pred_raw": "16 0001",
+    "state": "uncertain",
+    "confidence": 0.5575481219876118,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "V. SUVERCHALA",
+    "gt_text": "V. Suverchala",
+    "pred": "U. SOUVERNAGH",
+    "pred_raw": "U. Souvernagh",
+    "state": "uncertain",
+    "confidence": 0.5943307933858282,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2001-11-10",
+    "gt_text": "10112001",
+    "pred": "2001-11-15",
+    "pred_raw": "15112001",
+    "state": "uncertain",
+    "confidence": 0.1573861815313231,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_08_page_24",
+  "photo": "page_24.jpg",
+  "template_id": "tpl_08",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 456.24,
+   "glare_frac": 0.0004,
+   "skew_deg": -0.18
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 170000000,
+    "gt_text": "Seventeen lakh only",
+    "pred": 170000000,
+    "pred_raw": "seventeen lakh only",
+    "state": "confident",
+    "confidence": 0.8704719419242575,
+    "calibration": "synthetic_only",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 170000000,
+    "gt_text": "17,00,000/-",
+    "pred": 170008400,
+    "pred_raw": "1700084",
+    "state": "uncertain",
+    "confidence": 0.1210341364893343,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "B. SURAJ",
+    "gt_text": "B. Suraj",
+    "pred": "B. SORAJ",
+    "pred_raw": "B. Soraj",
+    "state": "uncertain",
+    "confidence": 0.8779125570334074,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2025-12-14",
+    "gt_text": "14122025",
+    "pred": "2025-12-14",
+    "pred_raw": "14122025",
+    "state": "uncertain",
+    "confidence": 0.35682039583792474,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "confident",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_09_page_21",
+  "photo": "page_21.jpg",
+  "template_id": "tpl_09",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 273.05,
+   "glare_frac": 0.0004,
+   "skew_deg": -0.98
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "fail_unverified",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "not_checked",
+   "RL-02": "not_checked",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 467900000,
+    "gt_text": "Forty six lakh Seventy nine thousand only",
+    "pred": 467900000,
+    "pred_raw": "\" Forty six lakh seventy nine thousand only -",
+    "state": "confident",
+    "confidence": 0.8191828465005921,
+    "calibration": "synthetic_only",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 467900000,
+    "gt_text": "46,79,000",
+    "pred": 461902,
+    "pred_raw": "46 19.02",
+    "state": "uncertain",
+    "confidence": 0.5054859966350891,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "C. NATRAJ",
+    "gt_text": "C. Natraj",
+    "pred": "C. NATURAL",
+    "pred_raw": "c. Natural",
+    "state": "uncertain",
+    "confidence": 0.8051870680071228,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2020-10-11",
+    "gt_text": "11102020",
+    "pred": null,
+    "pred_raw": "11 October",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "confident",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_11_page_20",
+  "photo": "page_20.jpg",
+  "template_id": "tpl_11",
+  "writer_id": "1",
+  "label_notes": "verified: stray mark/overwrite before 'lakh'; th was written and then corrected to l",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1112,
+   "height_px": 464,
+   "laplacian_var": 607.13,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "pass",
+   "EX-06": "fail_unverified",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 749000000,
+    "gt_text": "Seventy four lakh Ninety thousand only",
+    "pred": null,
+    "pred_raw": "\" Frequently been though it is not 1st century",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 749000000,
+    "gt_text": "74,90,000/-",
+    "pred": 7419000000,
+    "pred_raw": "74190000",
+    "state": "uncertain",
+    "confidence": 0.7006982977981823,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "E. RENUKA",
+    "gt_text": "E. Renuka",
+    "pred": "E. RENUKA",
+    "pred_raw": "E. Renuka",
+    "state": "uncertain",
+    "confidence": 0.821398673767197,
+    "calibration": "none",
+    "correct": true
+   },
+   "date": {
+    "gt": "2040-03-14",
+    "gt_text": "14032040",
+    "pred": "2047-03-14",
+    "pred_raw": "14032047",
+    "state": "uncertain",
+    "confidence": 0.5799292894991722,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_12_page_23",
+  "photo": "page_23.jpg",
+  "template_id": "tpl_12",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 439.85,
+   "glare_frac": 0.0014,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 9600000,
+    "gt_text": "Ninety Six thousand only",
+    "pred": 9600000,
+    "pred_raw": "rupees Ninety Six thousand only",
+    "state": "uncertain",
+    "confidence": 0.030036710161835026,
+    "calibration": "none",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 9600000,
+    "gt_text": "96,000/-",
+    "pred": 96100100,
+    "pred_raw": "96 1001",
+    "state": "uncertain",
+    "confidence": 0.6047658311218288,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "J. VASUDEV",
+    "gt_text": "J. Vasudev",
+    "pred": "I. VASUDEV",
+    "pred_raw": "I. Vasudev .",
+    "state": "uncertain",
+    "confidence": 0.8085327570805768,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2010-01-11",
+    "gt_text": "11012010",
+    "pred": "2011-01-17",
+    "pred_raw": "17012011",
+    "state": "uncertain",
+    "confidence": 0.20369327857787303,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_13_page_19",
+  "photo": "page_19.jpg",
+  "template_id": "tpl_13",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1120,
+   "height_px": 640,
+   "laplacian_var": 295.9,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 840000000,
+    "gt_text": "Eighty four lakh only",
+    "pred": null,
+    "pred_raw": "among Eighty toces taken only ,",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 840000000,
+    "gt_text": "84,00,000",
+    "pred": 8400000,
+    "pred_raw": "84,000",
+    "state": "uncertain",
+    "confidence": 0.8656017212843704,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "K. RAMANA",
+    "gt_text": "K. Ramana",
+    "pred": "K. RAMAYA",
+    "pred_raw": "K. Ramaya",
+    "state": "uncertain",
+    "confidence": 0.8259133581659565,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2012-11-22",
+    "gt_text": "22112012",
+    "pred": "2012-11-22",
+    "pred_raw": "22112012",
+    "state": "uncertain",
+    "confidence": 0.03085847373934276,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_14_page_01",
+  "photo": "page_01.jpg",
+  "template_id": "tpl_14",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 194.34,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 140000000,
+    "gt_text": "Fourteen lakh only",
+    "pred": 140000000,
+    "pred_raw": "Fourteen lakh only",
+    "state": "confident",
+    "confidence": 0.8329542044113618,
+    "calibration": "synthetic_only",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 140000000,
+    "gt_text": "14,00,000/-",
+    "pred": 14000000,
+    "pred_raw": "140000",
+    "state": "uncertain",
+    "confidence": 0.4865611439248622,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "K. RAM NARAYANAN",
+    "gt_text": "K. Ram Narayanan",
+    "pred": "K. RAM NARAYAN",
+    "pred_raw": "K. Ram Narayan .",
+    "state": "uncertain",
+    "confidence": 0.8103579048986143,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2014-04-12",
+    "gt_text": "12042014",
+    "pred": "2014-04-12",
+    "pred_raw": "12042014",
+    "state": "uncertain",
+    "confidence": 0.7194033356163531,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "confident",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_15_page_13",
+  "photo": "page_13.jpg",
+  "template_id": "tpl_15",
+  "writer_id": "2",
+  "label_notes": "verified: payee initial (I) and first date digit; the date is (17/08/2028)",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 278.03,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 769200000,
+    "gt_text": "Seventy six lakh Ninety two thousand only",
+    "pred": null,
+    "pred_raw": "# Seventy six lakh ninety two thousand only -",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 769200000,
+    "gt_text": "76,92,000",
+    "pred": 769200000,
+    "pred_raw": "76 92000",
+    "state": "uncertain",
+    "confidence": 0.47621531468952755,
+    "calibration": "none",
+    "correct": true
+   },
+   "payee": {
+    "gt": "J. SATHISH",
+    "gt_text": "J. Sathish",
+    "pred": "I SATHESH",
+    "pred_raw": "I sathesh .",
+    "state": "uncertain",
+    "confidence": 0.7849370643524746,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2028-08-17",
+    "gt_text": "17082028",
+    "pred": "2028-08-17",
+    "pred_raw": "17082028",
+    "state": "uncertain",
+    "confidence": 0.3562109947101996,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_16_page_28",
+  "photo": "page_28.jpg",
+  "template_id": "tpl_16",
+  "writer_id": "2",
+  "label_notes": "verified: 'Ninety' is misspelt as 'Ninty'",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 272.52,
+   "glare_frac": 0.0001,
+   "skew_deg": 0.17
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 229600000,
+    "gt_text": "Twenty two lakh Ninety six thousand only",
+    "pred": 729600000,
+    "pred_raw": "seventy two lakh Ninety six thousand only",
+    "state": "uncertain",
+    "confidence": 0.08714194214153151,
+    "calibration": "none",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 229600000,
+    "gt_text": "22,96,000/-",
+    "pred": 229600,
+    "pred_raw": "22 96.00",
+    "state": "uncertain",
+    "confidence": 0.900681210411342,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "S. VINODINI",
+    "gt_text": "S. Vinodini",
+    "pred": "SETTLINGLING",
+    "pred_raw": "settlingling . . . .",
+    "state": "uncertain",
+    "confidence": 0.24213901175814306,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2032-03-28",
+    "gt_text": "28032032",
+    "pred": "2032-02-28",
+    "pred_raw": "28022032",
+    "state": "uncertain",
+    "confidence": 0.07895248096826289,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_17_page_12",
+  "photo": "page_12.jpg",
+  "template_id": "tpl_17",
+  "writer_id": "2",
+  "label_notes": "verified: payee spelling; date as written is 31/04 = INVALID calendar date",
+  "date_flag": "invalid_calendar_date:31042046",
+  "quality": {
+   "width_px": 1120,
+   "height_px": 480,
+   "laplacian_var": 313.0,
+   "glare_frac": 0.0002,
+   "skew_deg": -0.81
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "fail_unverified",
+   "EX-04": "not_checked",
+   "EX-05": "pass",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "not_checked",
+   "RL-02": "not_checked",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "NEEDS_REVIEW",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 769400000,
+    "gt_text": "Seventy six lakh Ninety four thousand only",
+    "pred": null,
+    "pred_raw": "more # M.S.C.KN. ) four-background only now",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 769400000,
+    "gt_text": "76,94,000/-",
+    "pred": null,
+    "pred_raw": "tobymoonly",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "J. SUKUMAR",
+    "gt_text": "J. Sukumar",
+    "pred": "TO SEPTEMBER",
+    "pred_raw": "to September .",
+    "state": "uncertain",
+    "confidence": 0.6391150349728516,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "31042046 (invalid date)",
+    "gt_text": "31042046",
+    "pred": null,
+    "pred_raw": "succeeding",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "confident",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_18_page_27",
+  "photo": "page_27.jpg",
+  "template_id": "tpl_18",
+  "writer_id": "1",
+  "label_notes": "faint/low-contrast scan",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 167.49,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "fail_unverified",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "not_checked",
+   "RL-02": "not_checked",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 668200000,
+    "gt_text": "Sixty six lakh Eighty two thousand rupees only",
+    "pred": null,
+    "pred_raw": "an sick his side \" but the eighty teenager thousand rupees only .",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 668200000,
+    "gt_text": "66,82,000/-",
+    "pred": 668200000,
+    "pred_raw": "6682000",
+    "state": "uncertain",
+    "confidence": 0.6496773326487314,
+    "calibration": "none",
+    "correct": true
+   },
+   "payee": {
+    "gt": "G. VENUGOPAL",
+    "gt_text": "G. Venugopal",
+    "pred": "GAVENGOPAL",
+    "pred_raw": "Gavengopal .",
+    "state": "uncertain",
+    "confidence": 0.5518119356815558,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2041-09-06",
+    "gt_text": "06092041",
+    "pred": null,
+    "pred_raw": "bibliography .",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_19_page_11",
+  "photo": "page_11.jpg",
+  "template_id": "tpl_19",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 373.4,
+   "glare_frac": 0.0003,
+   "skew_deg": 0.43
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 748600000,
+    "gt_text": "Seventy four lakh Eighty six thousand rupees only",
+    "pred": null,
+    "pred_raw": "runner . In French Australia photographer spoken .",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 748600000,
+    "gt_text": "74,86,000/-",
+    "pred": 74840000,
+    "pred_raw": "748,400",
+    "state": "uncertain",
+    "confidence": 0.43151403882538164,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "S. DAMAYANTHI",
+    "gt_text": "S. Damayanthi",
+    "pred": "S. DAMAYANTHI",
+    "pred_raw": "S. Damayanthi",
+    "state": "uncertain",
+    "confidence": 0.8582744100440198,
+    "calibration": "none",
+    "correct": true
+   },
+   "date": {
+    "gt": "2040-04-03",
+    "gt_text": "03042040",
+    "pred": "2047-06-02",
+    "pred_raw": "02062047",
+    "state": "uncertain",
+    "confidence": 0.02852812401504588,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_20_page_26",
+  "photo": "page_26.jpg",
+  "template_id": "tpl_20",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 456.01,
+   "glare_frac": 0.0006,
+   "skew_deg": -0.56
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 427900000,
+    "gt_text": "Forty two lakh Seventy Nine thousand rupees only",
+    "pred": null,
+    "pred_raw": "\" Forbidden at the Wayback Tracks beginning 0 1",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 427900000,
+    "gt_text": "42,79,000/-",
+    "pred": null,
+    "pred_raw": "etc.zig , cockpit",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "Y. ANANYA",
+    "gt_text": "Y. Ananya",
+    "pred": "TO AVANGA",
+    "pred_raw": "to Avanga",
+    "state": "uncertain",
+    "confidence": 0.5326816493190114,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2019-09-09",
+    "gt_text": "09092019",
+    "pred": "2019-09-09",
+    "pred_raw": "09092019",
+    "state": "uncertain",
+    "confidence": 0.678310468032519,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_21_page_10",
+  "photo": "page_10.jpg",
+  "template_id": "tpl_21",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1112,
+   "height_px": 504,
+   "laplacian_var": 432.54,
+   "glare_frac": 0.0001,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 566400000,
+    "gt_text": "Fifty six lakh Sixty four thousand rupees only",
+    "pred": null,
+    "pred_raw": "\" The fundamental response is today but 0 1",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 566400000,
+    "gt_text": "56,64,000/-",
+    "pred": 5661000400,
+    "pred_raw": "56610004",
+    "state": "uncertain",
+    "confidence": 0.4506123648701486,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "L. CHINMAYI",
+    "gt_text": "L. Chinmayi",
+    "pred": "LE CHINANGUI",
+    "pred_raw": "Le Chinangui",
+    "state": "uncertain",
+    "confidence": 0.6312668774384034,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2022-10-16",
+    "gt_text": "16102022",
+    "pred": "2022-10-16",
+    "pred_raw": "16102022",
+    "state": "uncertain",
+    "confidence": 0.6530365214343058,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_22_page_07",
+  "photo": "page_07.jpg",
+  "template_id": "tpl_22",
+  "writer_id": "1",
+  "label_notes": "verified: 'two' and 'lakh' run together ('toolakh'); the actual text is two lakh",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1120,
+   "height_px": 480,
+   "laplacian_var": 349.06,
+   "glare_frac": 0.0001,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "pass",
+   "EX-06": "pass",
+   "EX-07": "pass",
+   "RL-01": "fail_unverified",
+   "RL-02": "pass",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "REJECTED",
+  "oracle_rule": "RL-01",
+  "fields": {
+   "amount_words": {
+    "gt": 428400000,
+    "gt_text": "Forty two lakh Eighty four thousand rupees only",
+    "pred": null,
+    "pred_raw": "# Early school of the English House . God she",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 428400000,
+    "gt_text": "42,84,000/-",
+    "pred": 422100000,
+    "pred_raw": "42,21,000",
+    "state": "uncertain",
+    "confidence": 0.4706472922852815,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "K. SANDEEP",
+    "gt_text": "K. Sandeep",
+    "pred": "K. SANDEEP",
+    "pred_raw": "K. Sandeep",
+    "state": "uncertain",
+    "confidence": 0.9362521349357376,
+    "calibration": "none",
+    "correct": true
+   },
+   "date": {
+    "gt": "2015-10-03",
+    "gt_text": "03102015",
+    "pred": "2015-10-02",
+    "pred_raw": "02102015",
+    "state": "uncertain",
+    "confidence": 0.39767931361546444,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "confident",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_23_page_03",
+  "photo": "page_03.jpg",
+  "template_id": "tpl_23",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 291.77,
+   "glare_frac": 0.0013,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "field:payee",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "pass",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 1400000,
+    "gt_text": "Fourteen thousand only",
+    "pred": 1400000,
+    "pred_raw": "forirteen thousand only",
+    "state": "confident",
+    "confidence": 0.8846559664892646,
+    "calibration": "synthetic_only",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 1400000,
+    "gt_text": "14,000/-",
+    "pred": 1400000,
+    "pred_raw": "14 000",
+    "state": "confident",
+    "confidence": null,
+    "calibration": "cross_field_corroboration",
+    "correct": true
+   },
+   "payee": {
+    "gt": "M. KIRAN",
+    "gt_text": "M. Kiran",
+    "pred": "M.I. KI. VAN",
+    "pred_raw": "M.I. Ki. van",
+    "state": "uncertain",
+    "confidence": 0.5033131742510186,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2047-07-09",
+    "gt_text": "09072047",
+    "pred": "2047-07-09",
+    "pred_raw": "09072047",
+    "state": "uncertain",
+    "confidence": 0.30604023753500426,
+    "calibration": "none",
+    "correct": true
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "confident",
+   "amount_words": "confident",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_24_page_06",
+  "photo": "page_06.jpg",
+  "template_id": "tpl_24",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 317.4,
+   "glare_frac": 0.0005,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 203200000,
+    "gt_text": "Twenty lakh thirty two thousand rupees only",
+    "pred": null,
+    "pred_raw": "Implementally taken at the beginning time to 2nd v.",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 203200000,
+    "gt_text": "20,32,000/-",
+    "pred": 2032000400,
+    "pred_raw": "20320004.00",
+    "state": "uncertain",
+    "confidence": 0.05089709748740656,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "M. KISHORE",
+    "gt_text": "M. Kishore",
+    "pred": "MCKISPHERE",
+    "pred_raw": "mckisphere .",
+    "state": "uncertain",
+    "confidence": 0.46688571716117505,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2032-11-19",
+    "gt_text": "19112032",
+    "pred": "2032-11-17",
+    "pred_raw": "17112032",
+    "state": "uncertain",
+    "confidence": 0.008985283547341127,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_25_page_02",
+  "photo": "page_02.jpg",
+  "template_id": "tpl_25",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1440,
+   "height_px": 640,
+   "laplacian_var": 493.2,
+   "glare_frac": 0.0001,
+   "skew_deg": -0.38
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 189200000,
+    "gt_text": "Eighteen lakh Ninety two thousand rupees only",
+    "pred": null,
+    "pred_raw": "was Eighteen but in Ninely stood thousand rupees only .",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 189200000,
+    "gt_text": "18,92,000",
+    "pred": 1819200000,
+    "pred_raw": "18192000",
+    "state": "uncertain",
+    "confidence": 0.9437796153112646,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "L. MANASA DEVI",
+    "gt_text": "L. Manasa Devi",
+    "pred": "LIPPONAUGA . DEUX",
+    "pred_raw": "Lipponauga . Deux",
+    "state": "uncertain",
+    "confidence": 0.4203020782213529,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2050-12-22",
+    "gt_text": "22122050",
+    "pred": "2057-12-22",
+    "pred_raw": "22122057",
+    "state": "uncertain",
+    "confidence": 0.2505559773836199,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_26_page_08",
+  "photo": "page_08.jpg",
+  "template_id": "tpl_26",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1120,
+   "height_px": 480,
+   "laplacian_var": 348.59,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "fail_unverified",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "not_checked",
+   "RL-02": "not_checked",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 203000000,
+    "gt_text": "Twenty lakh thirty thousand rupees only",
+    "pred": null,
+    "pred_raw": "was recently lakh theirty thousand success only .",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 203000000,
+    "gt_text": "20,30,000",
+    "pred": 33000000,
+    "pred_raw": "3 30000",
+    "state": "uncertain",
+    "confidence": 0.38999825332874183,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "V. SUKUMAR",
+    "gt_text": "V. Sukumar",
+    "pred": "V. SOUKUMAN",
+    "pred_raw": "V. Soukuman",
+    "state": "uncertain",
+    "confidence": 0.7095579387246825,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2030-03-03",
+    "gt_text": "03032030",
+    "pred": null,
+    "pred_raw": "1913 1932",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_27_page_04",
+  "photo": "page_04.jpg",
+  "template_id": "tpl_27",
+  "writer_id": "1",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 320.47,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "not_checked",
+   "EX-02": "fail_unverified",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 423900000,
+    "gt_text": "Forty two lakh Thirty Nine thousand rupees only",
+    "pred": null,
+    "pred_raw": "# Easy through the skyline thousand rupees only ...",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "synthetic_only",
+    "correct": false
+   },
+   "amount_figures": {
+    "gt": 423900000,
+    "gt_text": "42,39,000/-",
+    "pred": null,
+    "pred_raw": "74.42,",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "N. SHARANYA",
+    "gt_text": "N. Sharanya",
+    "pred": "IJL. SHARANGA",
+    "pred_raw": "IJL. Sharanga",
+    "state": "uncertain",
+    "confidence": 0.42939136417031054,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2040-04-04",
+    "gt_text": "04042040",
+    "pred": "2067-04-06",
+    "pred_raw": "06042067",
+    "state": "uncertain",
+    "confidence": 0.09819512646925345,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_28_page_09",
+  "photo": "page_09.jpg",
+  "template_id": "tpl_28",
+  "writer_id": "1",
+  "label_notes": "verified: figures written without commas; additionally the comma overlapping 2 in 4296000 makes it look like a 4",
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 640,
+   "laplacian_var": 357.82,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "RL-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "pass",
+   "EX-02": "pass",
+   "EX-03": "fail_unverified",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "not_checked",
+   "RL-02": "not_checked",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 429600000,
+    "gt_text": "Forty two lakh Ninety six thousand rupees only",
+    "pred": 429600000,
+    "pred_raw": "\" Forty two lakh ninety . six-thousand rupees only",
+    "state": "uncertain",
+    "confidence": 0.7150215828649301,
+    "calibration": "none",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 429600000,
+    "gt_text": "4296000",
+    "pred": 429600000,
+    "pred_raw": "4296000",
+    "state": "uncertain",
+    "confidence": 0.7049201969608907,
+    "calibration": "none",
+    "correct": true
+   },
+   "payee": {
+    "gt": "K. NAVDEEP",
+    "gt_text": "K. Navdeep",
+    "pred": "K. NAVDEEP",
+    "pred_raw": "K. Navdeep",
+    "state": "uncertain",
+    "confidence": 0.28594088883235025,
+    "calibration": "none",
+    "correct": true
+   },
+   "date": {
+    "gt": "2060-02-02",
+    "gt_text": "02022060",
+    "pred": null,
+    "pred_raw": "10 October 2020",
+    "state": "uncertain",
+    "confidence": null,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "confident",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ },
+ {
+  "image_id": "printout_tpl_29_page_05",
+  "photo": "page_05.jpg",
+  "template_id": "tpl_29",
+  "writer_id": "2",
+  "label_notes": null,
+  "date_flag": null,
+  "quality": {
+   "width_px": 1280,
+   "height_px": 480,
+   "laplacian_var": 376.53,
+   "glare_frac": 0.0,
+   "skew_deg": 0.0
+  },
+  "system_decision": "NEEDS_REVIEW",
+  "system_rule": "EX-01",
+  "checks": {
+   "IQ-01": "pass",
+   "EX-01": "fail_unverified",
+   "EX-02": "pass",
+   "EX-03": "pass",
+   "EX-04": "not_checked",
+   "EX-05": "fail_unverified",
+   "EX-06": "not_checked",
+   "EX-07": "pass",
+   "RL-01": "pass",
+   "RL-02": "fail_unverified",
+   "RL-03": "not_checked",
+   "RL-04": "not_checked"
+  },
+  "oracle_decision": "ON_HOLD",
+  "oracle_rule": "RL-02",
+  "fields": {
+   "amount_words": {
+    "gt": 170000000,
+    "gt_text": "Seventeen lakh rupees only",
+    "pred": 170000000,
+    "pred_raw": "seventeen lakh rupees only",
+    "state": "uncertain",
+    "confidence": 0.1281995695883373,
+    "calibration": "none",
+    "correct": true
+   },
+   "amount_figures": {
+    "gt": 170000000,
+    "gt_text": "17,00,000",
+    "pred": 11000000,
+    "pred_raw": "1 10000",
+    "state": "uncertain",
+    "confidence": 0.8425079921971543,
+    "calibration": "none",
+    "correct": false
+   },
+   "payee": {
+    "gt": "H. SHARANYA",
+    "gt_text": "H. Sharanya",
+    "pred": "H. STARRAYA",
+    "pred_raw": "H. Starraya",
+    "state": "uncertain",
+    "confidence": 0.6315836962689663,
+    "calibration": "none",
+    "correct": false
+   },
+   "date": {
+    "gt": "2040-10-21",
+    "gt_text": "21102040",
+    "pred": "2042-10-21",
+    "pred_raw": "21102042",
+    "state": "uncertain",
+    "confidence": 0.44778980661982914,
+    "calibration": "none",
+    "correct": false
+   }
+  },
+  "field_states": {
+   "payee": "uncertain",
+   "amount_figures": "uncertain",
+   "amount_words": "uncertain",
+   "date": "uncertain",
+   "ifsc": "uncertain",
+   "account_number": "confident",
+   "bank_block": "uncertain",
+   "micr_line": "uncertain",
+   "signature": "unsupported"
+  }
+ }
+]

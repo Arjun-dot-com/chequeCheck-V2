@@ -20,13 +20,15 @@ from .geometry import prepare_image
 from .readers.amount_figures import read_amount_figures
 from .readers.amount_words import read_amount_words
 from .readers.base import ReadResult, Thresholds, load_readers_config, not_detected
-from .readers.corroboration import corroborate_amount_figures
+from .readers.corroboration import agree_words_figures, corroborate_amount_figures, merge_alternatives
 from .readers.digits import DigitRecognizer
 from .readers.date import combine_box_digits, date_window, digit_options, find_date_boxes, read_date, remove_box_lines
 from .readers.fallback import SecondRecognizer, maybe_cascade
-from .readers.htr import TrOCREngine, combine_lines, split_lines
+from .readers.figures_seg import digits_only_image
+from .readers.htr import TrOCREngine, combine_lines, line_images, split_lines
 from .readers.micr import MicrReader
 from .readers.payee import read_payee
+from .readers.pen import pen_only, remove_rules_and_tighten
 from .readers.printed import read_account_number, read_bank_block, read_ifsc
 
 HANDWRITTEN = ("payee", "amount_words", "amount_figures", "date")
@@ -50,6 +52,39 @@ def date_window_for(dcfg: dict, reference_date: dt.date | None, enabled: bool = 
         return None
     ref = reference_date or dt.date.today()
     return date_window(ref, int(dcfg.get("window_months_before", 6)), int(dcfg.get("window_months_after", 6)))
+
+
+def _supports_constraint(engine: object) -> bool:
+    import inspect
+
+    try:
+        return "constraint" in inspect.signature(engine.recognize_batch).parameters  # type: ignore[attr-defined]
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
+def _tag(cands: list, source: str) -> list:
+    for c in cands:
+        c.meta["source"] = source
+    return cands
+
+
+def _words_value(text: str) -> int | None:
+    from .readers.amount_words import parse_amount_words
+
+    return parse_amount_words(text).amount_paise
+
+
+def _figures_value(text: str) -> int | None:
+    from .readers.amount_figures import parse_amount_figures
+
+    return parse_amount_figures(text).amount_paise
+
+
+def _payee_value(text: str) -> str | None:
+    from .readers.payee import normalise_payee
+
+    return normalise_payee(text) or None
 
 
 def _sha(b: bytes) -> str:
@@ -158,10 +193,13 @@ class ChequeExtractor:
             steps["date"].append({"step": "remove_box_lines", "method": "morphological open (long strokes) -> white"})
         if "amount_words" in dets and dets["amount_words"].crop.size:
             crop = dets["amount_words"].crop
-            bands = split_lines(crop, ls.get("ink_row_frac", 0.02), ls.get("min_gap_rows", 4), ls.get("min_line_height_frac", 0.12))
-            for y0, y1 in bands:
-                add("amount_words", crop[y0:y1])
-            steps["amount_words"].append({"step": "line_split", "method": "horizontal_projection", "bands": bands, **ls})
+            bands = split_lines(crop, ls.get("ink_row_frac", 0.02), ls.get("min_gap_rows", 4), ls.get("min_line_height_frac", 0.12),
+                                valley=True)
+            words_lines, how = line_images(crop, bands)
+            for li in words_lines:
+                add("amount_words", li)
+            steps["amount_words"].append({"step": "line_split", "method": "horizontal_projection (+valley when lines touch)",
+                                          "bands": bands, "line_images": how, **ls})
         date_cells: list[tuple[int, int, int, int]] = []
         box_crops: list[np.ndarray] = []
         if "date" in dets and dets["date"].crop.size:
@@ -180,6 +218,50 @@ class ChequeExtractor:
         elif len(box_crops) == 8 and self.htr:
             # single digits: separate short batch (a batch decodes until its longest sequence ends)
             boxes_read = self.htr.recognize_batch(box_crops, max_new_tokens=4)
+        # ---- secondary reading paths (closed-vocabulary fields): constrained decoding, segmentation, pen-only.
+        # Cascade: run for a field only when its PRIMARY read is not confident (see _secondary_for below).
+        sec = self.cfg.get("secondary_paths", {"enabled": True})
+        sec_on = bool(sec.get("enabled", True)) and self.htr is not None
+        if sec_on and not _supports_constraint(self.htr):
+            sec_on = False
+            for f in ("payee", "amount_words", "amount_figures"):
+                if f in steps:
+                    steps[f].append({"step": "secondary_paths", "skipped": "recogniser does not support constrained decoding"})
+
+        sec_ms = [0.0]
+
+        def _secondary_for(field: str) -> list:
+            t = time.perf_counter()
+            try:
+                return _secondary_paths(field)
+            finally:
+                sec_ms[0] += (time.perf_counter() - t) * 1000
+
+        def _secondary_paths(field: str) -> list:
+            if field == "payee":
+                pc, pinfo = pen_only(dets["payee"].crop)
+                steps["payee"].append({"step": "secondary_paths", "paths": ["pen_only+name_charset"], "pen_only": pinfo,
+                                       "note": "character class only (letters, '.', spaces); no name list is used"})
+                return _tag(self.htr.recognize_batch([pc], constraint="name")[0], "payee:pen_only+name_charset")
+            if field == "amount_words":
+                alts = _tag(combine_lines(self.htr.recognize_batch([remove_rules_and_tighten(li) for li in words_lines],
+                                                                   constraint="words")), "words:clean+vocab_constrained")
+                pcrop, pinfo = pen_only(dets["amount_words"].crop)
+                if pinfo.get("applied"):
+                    plines, _ = line_images(pcrop, split_lines(pcrop, valley=True))
+                    alts += _tag(combine_lines(self.htr.recognize_batch(plines)), "words:pen_only")
+                steps["amount_words"].append({"step": "secondary_paths", "paths": ["clean+vocab_constrained", "pen_only"],
+                                              "pen_only": pinfo})
+                return alts
+            dimg, dinfo = digits_only_image(dets["amount_figures"].crop, steps["amount_figures"])
+            if dimg is None:
+                steps["amount_figures"].append({"step": "secondary_paths", "skipped": "no digit components found"})
+                return []
+            steps["amount_figures"].append({"step": "secondary_paths", "commas_seen": dinfo.get("n_commas", 0),
+                                            "paths": ["digits_only", "digits_only+constrained"]})
+            return (_tag(self.htr.recognize_batch([dimg])[0], "figures:digits_only")
+                    + _tag(self.htr.recognize_batch([dimg], constraint="figures")[0], "figures:digits_only+constrained"))
+
         t_hw = time.perf_counter()
 
         # ---- printed batch
@@ -206,12 +288,21 @@ class ChequeExtractor:
         out: dict[str, ReadResult] = {}
         if "payee" in index:
             out["payee"] = read_payee(hw[index["payee"][0]], th, hmid, steps["payee"])
+            if sec_on and out["payee"].state != "confident":
+                out["payee"] = merge_alternatives(out["payee"], _secondary_for("payee"), _payee_value, ["payee:pen_only+name_charset"],
+                                                 supply_value=False)  # candidates only: did not generalise (writer 2, synthetic)
         if "amount_figures" in index:
             out["amount_figures"] = read_amount_figures(hw[index["amount_figures"][0]], th, hmid, steps["amount_figures"])
+            if sec_on and out["amount_figures"].state != "confident":
+                out["amount_figures"] = merge_alternatives(out["amount_figures"], _secondary_for("amount_figures"), _figures_value,
+                                                           ["figures:digits_only", "figures:digits_only+constrained"])
         if "amount_words" in index:
             cands = combine_lines([hw[i] for i in index["amount_words"]])
             out["amount_words"] = read_amount_words(cands, th, hmid, self.cfg.get("amount_words", {}).get("max_edit_distance"),
                                                     steps["amount_words"])
+            if sec_on and out["amount_words"].state != "confident":
+                out["amount_words"] = merge_alternatives(out["amount_words"], _secondary_for("amount_words"), _words_value,
+                                                         ["words:clean+vocab_constrained", "words:pen_only"])
         if "date" in index:
             dcfg = self.cfg.get("date", {})
             window = date_window_for(dcfg, reference_date, date_window)
@@ -257,6 +348,10 @@ class ChequeExtractor:
                 if r.state == "confident":
                     r.state = "uncertain"
             out[f] = maybe_cascade(r, dets[f].crop if f in dets else None, self.cfg, self.second)
+        # words<->figures agreement selects a shared value for non-confident fields (no promotion), then the
+        # calibrated corroboration rule. Both run AFTER the template-fallback cap.
+        if out["amount_words"].state != "not_detected" and out["amount_figures"].state != "not_detected":
+            out["amount_words"], out["amount_figures"] = agree_words_figures(out["amount_words"], out["amount_figures"])
         # cross-field corroboration AFTER the template-fallback cap, so a capped words read can never corroborate
         out["amount_figures"] = corroborate_amount_figures(
             out["amount_words"], out["amount_figures"],
@@ -270,7 +365,8 @@ class ChequeExtractor:
                         for f, d in dets.items()},
             timings_ms={"preprocess": round((t_prep - t0) * 1000, 1), "detect": round((t_det - t_prep) * 1000, 1),
                         "handwriting": round((t_hw - t_det) * 1000, 1), "printed": round((t_pr - t_hw) * 1000, 1),
-                        "micr": round((t_micr - t_pr) * 1000, 1), "total": round((t_end - t0) * 1000, 1)},
+                        "micr": round((t_micr - t_pr) * 1000, 1),
+                        "secondary_paths": round(sec_ms[0], 1), "total": round((t_end - t0) * 1000, 1)},
             vram_peak_mb=round(torch.cuda.max_memory_allocated() / 2**20, 1) if cuda else None,
             versions={"readers_config": self.cfg["version"], "thresholds": th.version, "profile": self.detector.profile.version},
         )

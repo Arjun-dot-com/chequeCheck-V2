@@ -69,6 +69,21 @@ def field_views(rows: list[FieldResult]) -> dict[str, FieldView]:
     return out
 
 
+def _candidates_for_review(cands: list[dict], per_source: int = 3, limit: int = 9) -> list[dict]:
+    """Up to ``per_source`` candidates from EACH reading path (primary + secondary paths), so a reviewer sees the
+    alternatives that were considered - same list-of-candidates shape as before."""
+    out: list[dict] = []
+    seen: dict[str, int] = {}
+    for c in cands:
+        src = str((c.get("meta") or {}).get("source", "primary"))
+        if seen.get(src, 0) < per_source:
+            seen[src] = seen.get(src, 0) + 1
+            out.append(c)
+        if len(out) >= limit:
+            break
+    return out
+
+
 class Orchestrator:
     def __init__(self, engine, components, rules: RulesEngine | None = None, store_dir: str | Path = "data/store",  # noqa: ANN001
                  clock: Callable[[], dt.date] = dt.date.today, max_bytes: int = MAX_UPLOAD_BYTES,
@@ -278,7 +293,7 @@ class Orchestrator:
                                        "box": (dets.get(f.field) or {}).get("box_in_original") or (dets.get(f.field) or {}).get("box"),
                                        "source": (dets.get(f.field) or {}).get("source"),
                                        "reasons": rr.get("reasons", []), "evidence": rr.get("evidence", []),
-                                       "candidates": rr.get("candidates", [])[:5], "provenance": rr.get("provenance", []),
+                                       "candidates": _candidates_for_review(rr.get("candidates", [])), "provenance": rr.get("provenance", []),
                                        "model_ids": rr.get("model_ids", [])}
             return {
                 "id": c.id, "mode": c.mode, "stage": c.stage, "created_at": c.created_at, "run": run,

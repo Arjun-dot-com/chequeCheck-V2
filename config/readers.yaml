@@ -1,5 +1,6 @@
 # Field readers configuration (Phase 3).
-version: "readers-1.2.0"   # 1.2: date digit CNN + date window; amount figures cross-field corroboration
+version: "readers-1.3.0"   # 1.3: secondary reading paths (constrained decoding, digit segmentation, pen-only), valley line split, words<->figures agreement
+# 1.2: date digit CNN + date window; amount figures cross-field corroboration
 
 device: auto            # auto | cuda | cpu
 fp16: true              # only applied on CUDA
@@ -53,6 +54,9 @@ micr:
   on_us_char: "C"
   amount_char: "B"
   dash_char: "D"
+
+secondary_paths:        # 1.3 - extra candidates for closed-vocabulary fields; never raise a state (see readers/corroboration.py)
+  enabled: true          # false -> exactly the 1.2 reading paths
 
 fallback:               # second recogniser cascade (vision LLM) — disabled
   enabled: false

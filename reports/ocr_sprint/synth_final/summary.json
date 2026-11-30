@@ -1,0 +1,70 @@
+{
+ "n": 150,
+ "eval_clock": "each cheque presented on its GT date + 10 days",
+ "latency_ms": {
+  "mean": 5372.0,
+  "p50": 5066.1,
+  "p95": 8721.2
+ },
+ "vram_peak_mb": 1723.3,
+ "modes": {
+  "presenting": {
+   "decisions": {
+    "NEEDS_REVIEW": 150
+   },
+   "oracle_decisions": {
+    "APPROVED": 150
+   },
+   "automation_rate": 0.0,
+   "n_automated": 0,
+   "silent_decision_errors": 0,
+   "silent_decision_error_rate_of_automated": null,
+   "silent_decision_error_examples": [],
+   "deciding_rules": {
+    "EX-01": 90,
+    "field:payee": 52,
+    "field:date": 4,
+    "field:amount_words": 3,
+    "RL-01": 1
+   }
+  },
+  "paying": {
+   "decisions": {
+    "NEEDS_REVIEW": 137,
+    "REJECTED": 13
+   },
+   "oracle_decisions": {
+    "NEEDS_REVIEW": 92,
+    "APPROVED": 11,
+    "REJECTED": 47
+   },
+   "automation_rate": 0.0867,
+   "n_automated": 13,
+   "silent_decision_errors": 1,
+   "silent_decision_error_rate_of_automated": 0.0769,
+   "silent_decision_error_examples": [
+    {
+     "image_id": "test_00085",
+     "system": "REJECTED",
+     "oracle": "NEEDS_REVIEW",
+     "rule": "AC-04"
+    }
+   ],
+   "deciding_rules": {
+    "EX-01": 67,
+    "AC-04": 37,
+    "field:payee": 34,
+    "AC-02": 5,
+    "field:amount_words": 3,
+    "field:date": 3,
+    "RL-01": 1
+   }
+  }
+ },
+ "sg01_outcomes_paying": {
+  "fail_unverified": 119,
+  "pass": 24,
+  "fail_verified": 6,
+  "not_checked": 1
+ }
+}

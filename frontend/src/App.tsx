@@ -1,300 +1,122 @@
-import { useCallback, useEffect, useState } from "react";
-import { MotionConfig, motion } from "motion/react";
-import { api, can, session, type Session } from "./api";
-import { NOT_VERIFIED_NOTE } from "./format";
-import AuditPage from "./pages/AuditPage";
-import ChequePage from "./pages/ChequePage";
-import CheckerQueue from "./pages/CheckerQueue";
-import HomePage from "./pages/HomePage";
+import { Suspense, lazy, useCallback, useEffect, useState, type ReactNode } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { Lock } from "lucide-react";
+import { SESSION_EXPIRED_EVENT, can, session, type Role, type Session } from "./api";
+import { ROLE_LABEL, shortId } from "./format";
+import { PAGE_TITLE } from "./lib/roles";
+import { navigate, useRoute, type Route } from "./lib/router";
+import { AppShell } from "./components/layout/AppShell";
+import { AmbientBackground } from "./components/layout/Brand";
+import { PageContainer } from "./components/layout/Page";
+import { Button } from "./components/common/Button";
+import { EmptyState, Skeleton } from "./components/common/primitives";
 import LoginPage from "./pages/LoginPage";
-import ReviewQueue from "./pages/ReviewQueue";
-import UploadPage from "./pages/UploadPage";
-import { useTheme } from "./ThemeContext";
-import { HealthDot, Tooltip } from "./components/ui";
-import {
-  Home, Upload, ClipboardList, ShieldCheck, FileSearch, Sun, Moon, Monitor,
-  LogOut, PanelLeftClose, PanelLeft, ChevronDown, Menu, X,
-} from "lucide-react";
 
-// ── Tiny hash router ──
-function useHash(): string {
-  const [h, setH] = useState(location.hash || "#/");
-  useEffect(() => {
-    const on = () => setH(location.hash || "#/");
-    addEventListener("hashchange", on);
-    return () => removeEventListener("hashchange", on);
-  }, []);
-  return h;
+const Dashboard = lazy(() => import("./pages/dashboards/Dashboard"));
+const UploadPage = lazy(() => import("./pages/UploadPage"));
+const ChequesPage = lazy(() => import("./pages/ChequesPage"));
+const ChequePage = lazy(() => import("./pages/ChequePage"));
+const ReviewQueuePage = lazy(() => import("./pages/ReviewQueuePage"));
+const CheckerQueuePage = lazy(() => import("./pages/CheckerQueuePage"));
+const AuditLogPage = lazy(() => import("./pages/AuditLogPage"));
+const ChequeAuditPage = lazy(() => import("./pages/ChequeAuditPage"));
+const SystemPage = lazy(() => import("./pages/SystemPage"));
+const AccountsPage = lazy(() => import("./pages/AccountsPage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+
+type Resolved = { key: string; crumbs: { label: string; to?: string }[]; allowed: boolean; node: ReactNode };
+
+/** Maps a route to a page. `allowed` hides pages the role cannot use; the server still enforces every call. */
+function resolve(route: Route, s: Session): Resolved {
+  const [a, b] = route.parts;
+  const home = { label: "Home", to: "/" };
+  const r = s.role;
+  switch (a) {
+    case undefined: return { key: "/", crumbs: [{ label: "Dashboard" }], allowed: true, node: <Dashboard s={s} /> };
+    case "upload": return { key: "/upload", crumbs: [home, { label: PAGE_TITLE["/upload"] }], allowed: can.upload(r), node: <UploadPage /> };
+    case "cheques": return { key: "/cheques", crumbs: [home, { label: "Cheques" }], allowed: true, node: <ChequesPage s={s} view={route.query.get("view")} /> };
+    case "cheque":
+      return { key: `/cheque/${b}`, crumbs: [home, { label: "Cheques", to: "/cheques" }, { label: `Cheque ${shortId(b ?? "")}` }], allowed: !!b,
+        node: <ChequePage key={b} id={b!} s={s} /> };
+    case "review": return { key: "/review", crumbs: [home, { label: PAGE_TITLE["/review"] }], allowed: can.review(r), node: <ReviewQueuePage /> };
+    case "checker": return { key: "/checker", crumbs: [home, { label: PAGE_TITLE["/checker"] }], allowed: can.check(r), node: <CheckerQueuePage s={s} /> };
+    case "audit":
+      return b
+        ? { key: `/audit/${b}`, crumbs: [home, { label: "Audit log", to: "/audit" }, { label: `Cheque ${shortId(b)}` }], allowed: can.audit(r), node: <ChequeAuditPage key={b} id={b} /> }
+        : { key: "/audit", crumbs: [home, { label: "Audit log" }], allowed: can.audit(r), node: <AuditLogPage /> };
+    case "system": return { key: "/system", crumbs: [home, { label: PAGE_TITLE["/system"] }], allowed: r === "bank_admin" || r === "auditor", node: <SystemPage s={s} /> };
+    case "accounts": return { key: "/accounts", crumbs: [home, { label: PAGE_TITLE["/accounts"] }], allowed: can.admin(r), node: <AccountsPage /> };
+    case "settings": return { key: "/settings", crumbs: [home, { label: PAGE_TITLE["/settings"] }], allowed: true, node: <SettingsPage s={s} /> };
+    default: return { key: "404", crumbs: [home, { label: "Not found" }], allowed: true, node: <NotFound /> };
+  }
 }
 
-// ── Page title mapping ──
-function pageTitle(path: string): string {
-  if (path.startsWith("cheque/")) return "Cheque Inspection";
-  if (path.startsWith("audit")) return "Audit Trail";
-  const map: Record<string, string> = {
-    "": "Operations Dashboard",
-    upload: "Upload Cheque",
-    review: "Review Queue",
-    checker: "Checker Queue",
-  };
-  return map[path] ?? "Operations Dashboard";
+function NotFound() {
+  return <PageContainer><div className="card"><EmptyState title="Page not found" description="The address does not match any page in ChequeCheck." action={<Button onClick={() => navigate("/")}>Go to dashboard</Button>} /></div></PageContainer>;
 }
-
-// ── Health hook (authenticated /health polling) ──
-function useHealth(loggedIn: boolean) {
-  const [status, setStatus] = useState<{ healthy: boolean; unavailable: string[] }>({ healthy: true, unavailable: [] });
-  useEffect(() => {
-    if (!loggedIn) return;
-    let alive = true;
-    const check = async () => {
-      try {
-        const data = await api.health();
-        const unavail = data.degraded?.length
-          ? data.degraded
-          : Object.entries(data.components ?? {})
-              .filter(([, v]) => !v?.ready)
-              .map(([k]) => k);
-        if (alive) setStatus({ healthy: unavail.length === 0, unavailable: unavail });
-      } catch {
-        if (alive) setStatus({ healthy: false, unavailable: ["API unreachable"] });
-      }
-    };
-    check();
-    const t = setInterval(check, 30_000);
-    return () => { alive = false; clearInterval(t); };
-  }, [loggedIn]);
-  return status;
-}
-
-// ── Nav items ──
-const NAV_ITEMS = [
-  { key: "", href: "#/", label: "Dashboard", icon: Home, perm: () => true },
-  { key: "upload", href: "#/upload", label: "Upload", icon: Upload, perm: (r: string) => can.upload(r as never) },
-  { key: "review", href: "#/review", label: "Review Queue", icon: ClipboardList, perm: (r: string) => can.review(r as never) },
-  { key: "checker", href: "#/checker", label: "Checker Queue", icon: ShieldCheck, perm: (r: string) => can.check(r as never) },
-  { key: "audit", href: "#/audit", label: "Audit", icon: FileSearch, perm: (r: string) => can.audit(r as never) },
-];
-
-// ── Theme Toggle ──
-export function ThemeToggle() {
-  const { mode, setMode } = useTheme();
-  const [open, setOpen] = useState(false);
-  const opts: { key: "light" | "dark" | "system"; icon: typeof Sun; label: string }[] = [
-    { key: "light", icon: Sun, label: "Light" },
-    { key: "dark", icon: Moon, label: "Dark" },
-    { key: "system", icon: Monitor, label: "System" },
-  ];
-  const current = opts.find((o) => o.key === mode) ?? opts[2];
-  const Icon = current.icon;
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
-
+function Forbidden({ role }: { role: Role }) {
   return (
-    <div className="relative">
-      <button type="button" onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 rounded-[var(--radius-md)] border border-border bg-surface-raised px-2.5 py-1.5 text-xs font-medium text-foreground-muted hover:text-foreground hover:bg-surface-sunken focus-ring transition-colors cursor-pointer"
-        aria-label={`Theme: ${current.label}`} aria-expanded={open}>
-        <Icon className="h-4 w-4" />
-        <span className="hidden sm:inline">{current.label}</span>
-        <ChevronDown className="h-3 w-3" />
-      </button>
-      {open && (
-        <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full z-50 mt-1 rounded-[var(--radius-md)] border border-border bg-surface-overlay shadow-[var(--shadow-overlay)] py-1 min-w-[130px]" role="menu">
-            {opts.map((o) => {
-              const OIcon = o.icon;
-              return (
-                <button key={o.key} type="button" role="menuitemradio" aria-checked={o.key === mode}
-                  onClick={() => { setMode(o.key); setOpen(false); }}
-                  className={`flex w-full items-center gap-2 px-3 py-1.5 text-sm transition-colors hover:bg-surface-sunken cursor-pointer
-                    ${o.key === mode ? "text-brand-600 dark:text-brand-400 font-medium" : "text-foreground-muted"}`}>
-                  <OIcon className="h-4 w-4" /> {o.label}
-                </button>
-              );
-            })}
-          </div>
-        </>
-      )}
-    </div>
+    <PageContainer>
+      <div className="card"><EmptyState icon={Lock} title="Not available for your role"
+        description={`The ${ROLE_LABEL[role]} role does not have access to this area. The server enforces the same restriction.`}
+        action={<Button onClick={() => navigate("/")}>Back to dashboard</Button>} /></div>
+    </PageContainer>
+  );
+}
+function PageFallback() {
+  return (
+    <PageContainer>
+      <Skeleton className="mb-3 h-4 w-28" /><Skeleton className="mb-8 h-8 w-72" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 rounded-[12px]" />)}</div>
+      <Skeleton className="mt-6 h-72 rounded-[12px]" />
+    </PageContainer>
   );
 }
 
-// ── Role badge ──
-const ROLE_COLORS: Record<string, string> = {
-  uploader: "bg-indigo-900/60 text-indigo-200 border border-indigo-700/60",
-  reviewer: "bg-amber-900/60 text-amber-200 border border-amber-700/60",
-  checker: "bg-emerald-900/60 text-emerald-200 border border-emerald-700/60",
-  bank_admin: "bg-sky-900/60 text-sky-200 border border-sky-700/60",
-  auditor: "bg-violet-900/60 text-violet-200 border border-violet-700/60",
-};
-
 export default function App() {
-  const hash = useHash();
-  const [s, setS] = useState<Session | null>(session.get());
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const route = useRoute();
+  const [s, setS] = useState<Session | null>(() => session.get());
+  const [expired, setExpired] = useState(false);
 
-  const isLoggedIn = !!s && hash !== "#/login";
-  const health = useHealth(isLoggedIn);
-
-  useEffect(() => { setMobileOpen(false); }, [hash]);
   useEffect(() => {
-    if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
-
-  const handleLogout = useCallback(() => {
-    session.clear();
-    setS(null);
-    location.hash = "#/login";
+    const on = () => { setS(null); setExpired(true); };
+    addEventListener(SESSION_EXPIRED_EVENT, on);
+    return () => removeEventListener(SESSION_EXPIRED_EVENT, on);
   }, []);
+  // Proactively end the session when the JWT expires, even if the user is idle.
+  useEffect(() => {
+    if (!s) return;
+    const exp = session.expiresAt();
+    if (!exp) return;
+    const t = window.setTimeout(() => { session.clear(); setS(null); setExpired(true); }, Math.max(0, exp - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [s]);
 
-  if (!isLoggedIn || !s) {
+  const logout = useCallback(() => { session.clear(); setS(null); setExpired(false); navigate("/"); }, []);
+
+  if (!s) {
     return (
       <MotionConfig reducedMotion="user">
-        <LoginPage onLogin={(x) => { setS(x); location.hash = "#/"; }} />
+        <AmbientBackground />
+        <LoginPage expired={expired} onLogin={(x) => { session.set(x); setExpired(false); setS(x); }} />
       </MotionConfig>
     );
   }
 
-  const parts = hash.replace(/^#\//, "").split("/");
-  const activePath = parts[0];
-  const title = pageTitle(parts.join("/"));
-
-  let page;
-  switch (parts[0]) {
-    case "upload": page = <UploadPage />; break;
-    case "cheque": page = <ChequePage id={parts[1]} role={s.role} />; break;
-    case "review": page = <ReviewQueue />; break;
-    case "checker": page = <CheckerQueue />; break;
-    case "audit": page = <AuditPage id={parts[1]} />; break;
-    default: page = <HomePage />; break;
-  }
-
-  const renderSidebarContent = (collapsed: boolean) => (
-    <>
-      <div className={`flex items-center gap-3 px-4 py-4 border-b border-white/10 ${collapsed ? "justify-center" : ""}`}>
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-brand-600 text-white font-bold text-sm">CC</div>
-        {!collapsed && (
-          <div className="min-w-0">
-            <div className="text-sm font-semibold text-white truncate">ChequeCheck V2</div>
-            <div className="text-[11px] text-slate-400 truncate">CTS-2010 Console</div>
-          </div>
-        )}
-      </div>
-
-      <nav className="flex-1 px-2.5 py-4 space-y-1" aria-label="Primary navigation">
-        {NAV_ITEMS.filter((n) => n.perm(s.role)).map((n) => {
-          const active = n.key === activePath || (n.key === "" && activePath === "");
-          const Icon = n.icon;
-          return (
-            <a key={n.key} href={n.href} title={collapsed ? n.label : undefined}
-              className={`flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition-colors duration-[var(--transition-fast)] focus-ring
-                ${collapsed ? "justify-center" : ""}
-                ${active ? "bg-brand-600/25 text-white border border-brand-500/30" : "text-sidebar-text hover:text-sidebar-text-active hover:bg-sidebar-hover"}`}>
-              <Icon className="h-4 w-4 shrink-0" aria-hidden />
-              {!collapsed && <span>{n.label}</span>}
-            </a>
-          );
-        })}
-      </nav>
-
-      <div className="border-t border-white/10 px-3 py-3">
-        <div className={`flex items-center gap-3 ${collapsed ? "flex-col" : ""}`}>
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white text-xs font-semibold uppercase">
-            {s.username[0]}
-          </div>
-          {!collapsed && (
-            <div className="flex-1 min-w-0">
-              <div className="text-sm font-medium text-white truncate">{s.username}</div>
-              <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${ROLE_COLORS[s.role] ?? "bg-neutral-700 text-neutral-300"}`}>
-                {s.role.replace("_", " ")}
-              </span>
-            </div>
-          )}
-          <Tooltip content="Sign out">
-            <button type="button" onClick={handleLogout}
-              className="text-sidebar-text hover:text-white transition-colors p-1.5 rounded-[var(--radius-sm)] focus-ring cursor-pointer"
-              aria-label="Sign out">
-              <LogOut className="h-4 w-4" />
-            </button>
-          </Tooltip>
-        </div>
-      </div>
-    </>
-  );
-
+  const page = resolve(route, s);
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex h-screen overflow-hidden bg-surface text-foreground">
-        {/* Desktop sidebar (>= 900px) */}
-        <aside className={`hidden min-[900px]:flex flex-col bg-sidebar-bg transition-[width] duration-200 shrink-0 ${sidebarCollapsed ? "w-16" : "w-60"}`}>
-          {renderSidebarContent(sidebarCollapsed)}
-        </aside>
-
-        {/* Mobile / tablet drawer (< 900px) */}
-        {mobileOpen && (
-          <div className="fixed inset-0 z-50 min-[900px]:hidden" onClick={() => setMobileOpen(false)}>
-            <div className="absolute inset-0 bg-black/50" />
-            <aside className="relative flex flex-col bg-sidebar-bg w-64 h-full shadow-xl" onClick={(e) => e.stopPropagation()}
-              role="dialog" aria-modal="true" aria-label="Navigation menu">
-              <button type="button" onClick={() => setMobileOpen(false)}
-                className="absolute top-3.5 right-3 text-slate-300 hover:text-white p-1 rounded focus-ring" aria-label="Close sidebar">
-                <X className="h-5 w-5" />
-              </button>
-              {renderSidebarContent(false)}
-            </aside>
-          </div>
-        )}
-
-        {/* Main content area */}
-        <div className="flex flex-1 flex-col overflow-hidden min-w-0">
-          <header className="flex items-center gap-3 border-b border-border bg-surface-raised px-4 py-3 lg:px-6 shrink-0">
-            <button type="button" onClick={() => setMobileOpen(true)}
-              className="min-[900px]:hidden text-foreground-muted hover:text-foreground focus-ring rounded-[var(--radius-sm)] p-1.5 cursor-pointer"
-              aria-label="Open menu">
-              <Menu className="h-5 w-5" />
-            </button>
-
-            <button type="button" onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="hidden min-[900px]:flex text-foreground-muted hover:text-foreground focus-ring rounded-[var(--radius-sm)] p-1.5 cursor-pointer"
-              aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}>
-              {sidebarCollapsed ? <PanelLeft className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
-            </button>
-
-            <h1 className="text-base sm:text-lg font-semibold text-foreground truncate">{title}</h1>
-
-            <div className="ml-auto flex items-center gap-2 sm:gap-3">
-              <HealthDot status={health.healthy ? "healthy" : "degraded"} unavailable={health.unavailable} />
-              <ThemeToggle />
-            </div>
-          </header>
-
-          <main className="flex-1 overflow-y-auto">
-            <motion.div
-              key={hash}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.16 }}
-              className="mx-auto max-w-7xl px-4 py-6 lg:px-6"
-            >
-              {page}
-            </motion.div>
-          </main>
-
-          <footer className="border-t border-border bg-surface-raised px-4 py-2.5 lg:px-6 shrink-0">
-            <p className="text-xs text-foreground-muted">{NOT_VERIFIED_NOTE}</p>
-          </footer>
-        </div>
-      </div>
+      <AmbientBackground />
+      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent">Skip to content</a>
+      <AppShell s={s} route={route} onLogout={logout} breadcrumbs={page.crumbs}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={page.key} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}>
+            <Suspense fallback={<PageFallback />}>{page.allowed ? page.node : <Forbidden role={s.role} />}</Suspense>
+          </motion.div>
+        </AnimatePresence>
+      </AppShell>
     </MotionConfig>
   );
 }

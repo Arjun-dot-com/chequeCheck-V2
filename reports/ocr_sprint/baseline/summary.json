@@ -1,0 +1,36 @@
+{
+ "group": "printout",
+ "n": 28,
+ "excluded": [],
+ "mode": "presenting",
+ "decision_clock": "real calendar date 2026-11-30 (not derived from any ground-truth date)",
+ "group_settings": {
+  "group": "printout",
+  "date_window": false,
+  "window_reference": "none",
+  "capture": "Adobe Scan for Android, auto-crop + enhancement, ~130–170 DPI, few writers",
+  "source": "data/printout/filled_cheques.pdf (one embedded JPEG per page, extracted without re-encoding)"
+ },
+ "readers_versions": {
+  "readers_config": "readers-1.2.0",
+  "thresholds": "thresholds-1.1.1-synthval-20261126-digitcnn-date-null",
+  "profile": "profile-cts2010-1.0.0"
+ },
+ "decisions": {
+  "NEEDS_REVIEW": 28
+ },
+ "oracle_decisions": {
+  "REJECTED": 12,
+  "ON_HOLD": 15,
+  "NEEDS_REVIEW": 1
+ },
+ "deciding_rules": {
+  "EX-01": 19,
+  "RL-01": 9
+ },
+ "automation_rate": 0.0,
+ "n_automated": 0,
+ "wrong_automatic_decisions": 0,
+ "wrong_automatic_examples": [],
+ "latency_ms_p50": 1918.3060999494046
+}

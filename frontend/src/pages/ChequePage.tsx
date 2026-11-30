@@ -1,295 +1,222 @@
-import { useCallback, useEffect, useState } from "react";
-import { api, can, type ChequeResult, type ReplayResponse, type ReviewEntry, type Role } from "../api";
-import { ChecksList, DecisionHero, FieldCards, StateLegend } from "../components/ChequeParts";
-import ImageOverlay from "../components/ImageOverlay";
-import { CheckerPanel, ReviewForm } from "../components/ReviewForm";
-import { Badge, Button, Card, Dialog, ErrorBox, Select, Skeleton, SkeletonCard, Tabs, shortId } from "../components/ui";
-import { Download, RefreshCw, ArrowRight } from "lucide-react";
-import { useToast } from "../ToastContext";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { ClipboardCheck, Cpu, Download, FileSearch, GitCompare, History, Image as ImageIcon, ListChecks, ScanText, ShieldCheck } from "lucide-react";
+import { api, can, type ChequeResult, type ReplayResponse, type Session } from "../api";
+import { dateTime, shortId, statusFromResult, TERMINAL_STAGES } from "../format";
+import { useAsync, useBlobUrl } from "../hooks/useAsync";
+import { useChequeEvents } from "../hooks/useChequeEvents";
+import { useMedia } from "../hooks/useMedia";
+import { navigate, setQuery, useRoute } from "../lib/router";
+import { useToast } from "../context/ToastContext";
+import { PageContainer, PageHeader, ReadOnlyBanner } from "../components/layout/Page";
+import { Button } from "../components/common/Button";
+import { Badge, Card, CopyButton, InlineAlert, KeyValue, SelectInput, Skeleton, Tabs, Tooltip } from "../components/common/primitives";
+import { ModeBadge, StatusBadge } from "../components/display/StatusBadge";
+import { ChequeImageViewer } from "../components/cheque/ChequeImageViewer";
+import { FieldList } from "../components/cheque/FieldPanel";
+import { ValidationFindings } from "../components/cheque/ValidationFindings";
+import { DecisionPanel, RiskBand } from "../components/cheque/DecisionPanel";
+import { ProcessingTimeline } from "../components/cheque/ProcessingTimeline";
+import { ReplayDialog } from "../components/cheque/ReplayDialog";
+import { CorrectionEditor } from "../components/review/CorrectionEditor";
+import { CheckerApprovalPanel } from "../components/review/CheckerApprovalPanel";
+import { ReviewHistory } from "../components/review/ReviewHistory";
 
-export default function ChequePage({ id, role }: { id: string; role: Role }) {
-  const [r, setR] = useState<ChequeResult | null>(null);
-  const [run, setRun] = useState(0);
-  const [history, setHistory] = useState<ReviewEntry[]>([]);
-  const [err, setErr] = useState<string | null>(null);
-  const [highlightField, setHighlightField] = useState<string | null>(null);
-  const [expandedField, setExpandedField] = useState<string | null>(null);
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<string>("fields");
-  const [replaying, setReplaying] = useState(false);
-  const [replayDiff, setReplayDiff] = useState<ReplayResponse | null>(null);
+/** Panels side by side on wide screens; a tabbed arrangement on smaller ones (one instance of each panel either way). */
+function Workspace({ panels }: { panels: { key: string; label: string; icon: typeof ImageIcon; node: ReactNode; span?: string }[] }) {
+  const three = useMedia("(min-width: 1760px)");
+  const two = useMedia("(min-width: 1100px)");
+  const [tab, setTab] = useState(panels[panels.length - 1].key);
+  if (three) {
+    return (
+      <div className="grid grid-cols-12 items-start gap-5">
+        {panels.map((p, i) => (
+          <div key={p.key} className={`${p.span ?? "col-span-4"} ${i === 0 ? "sticky top-4" : ""}`}>{p.node}</div>
+        ))}
+      </div>
+    );
+  }
+  if (two) {
+    // Image keeps a usable width: image + middle panel stacked on the left, the action/last panel on the right.
+    return (
+      <div className="grid grid-cols-12 items-start gap-5">
+        <div className="col-span-7 space-y-5">{panels[0].node}{panels.slice(1, -1).map((p) => <div key={p.key}>{p.node}</div>)}</div>
+        <div className="col-span-5">{panels[panels.length - 1].node}</div>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-4">
+      <Tabs label="Workspace panels" active={tab} onChange={setTab} tabs={panels.map((p) => ({ key: p.key, label: p.label, icon: p.icon }))} />
+      {panels.find((p) => p.key === tab)?.node}
+    </div>
+  );
+}
+
+export default function ChequePage({ id, s }: { id: string; s: Session }) {
+  const route = useRoute();
+  const run = Number(route.query.get("run") ?? 0) || 0;
   const { toast } = useToast();
+  const [r, setR] = useState<ChequeResult | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
+  const [replaying, setReplaying] = useState(false);
+  const [diff, setDiff] = useState<ReplayResponse | null>(null);
+  const [tick, setTick] = useState(0);
 
-  const load = useCallback(() => {
-    api.cheque(id, run).then(setR).catch((e) => setErr(e.message));
-    api.history(id).then(setHistory).catch(() => setHistory([]));
-  }, [id, run]);
-
-  useEffect(() => { load(); }, [load]);
+  const load = useCallback(() => setTick((t) => t + 1), []);
   useEffect(() => {
-    if (!r || r.decision || r.failed) return;
-    const t = setTimeout(load, 1500);
-    return () => clearTimeout(t);
-  }, [r, load]);
+    let alive = true;
+    api.cheque(id, run).then((x) => { if (alive) { setR(x); setErr(null); } }).catch((e: Error) => alive && setErr(e.message));
+    return () => { alive = false; };
+  }, [id, run, tick]);
 
+  const history = useAsync(() => api.history(id), [id, tick]);
+  const originalNeeded = !!r && (r.run !== 0 || (r.stage === "REVIEWED" && r.review.review_run !== null));
+  const original = useAsync(() => (originalNeeded ? api.cheque(id, 0) : Promise.resolve(null)), [id, originalNeeded, tick]);
+  // Checker examines the receiver's corrected run when there is one.
+  const reviewRun = useAsync(() => (r && r.stage === "REVIEWED" && r.review.review_run && run === 0 ? api.cheque(id, r.review.review_run) : Promise.resolve(null)),
+    [id, r?.stage, r?.review.review_run, run, tick]);
+  const img = useBlobUrl(() => api.image(id), id);
+  const events = useChequeEvents(id);
+
+  // When the live stream reaches a terminal stage, refresh the result once (no polling timers).
   useEffect(() => {
-    let u: string | null = null;
-    api.image(id).then((b) => { u = URL.createObjectURL(b); setImageUrl(u); }).catch(() => setImageUrl(null));
-    return () => { if (u) URL.revokeObjectURL(u); };
-  }, [id]);
-
-  const awaitingReview = !!r && r.decision?.outcome === "NEEDS_REVIEW" && ["DECIDED", "IN_REVIEW"].includes(r.stage) && !r.review.final_outcome;
-  const awaitingCheck = !!r && r.stage === "REVIEWED" && !!r.review.checker_required && !r.review.final_outcome;
-
-  // Auto-select review/checker tab when action is awaited for the current role
-  useEffect(() => {
-    if (awaitingReview && can.review(role) && run === 0) setActiveTab("review");
-    else if (awaitingCheck && can.check(role)) setActiveTab("checker");
-  }, [awaitingReview, awaitingCheck, role, run]);
+    if (events.status === "done" && r && !TERMINAL_STAGES.includes(r.stage)) load();
+  }, [events.status, r, load]);
 
   async function download() {
+    setDownloading(true);
     try {
       const b = await api.report(id);
       const u = URL.createObjectURL(b);
-      const a = Object.assign(document.createElement("a"), { href: u, download: `cheque_${id}.pdf` });
-      a.click();
-      URL.revokeObjectURL(u);
-      toast("success", "PDF report downloaded");
-    } catch (e) {
-      const msg = (e as Error).message;
-      setErr(msg);
-      toast("error", msg);
-    }
+      Object.assign(document.createElement("a"), { href: u, download: `cheque_${id}.pdf` }).click();
+      window.setTimeout(() => URL.revokeObjectURL(u), 1000);
+      toast("success", "Report downloaded", `cheque_${shortId(id)}.pdf`);
+    } catch (e) { toast("error", "Report could not be generated", (e as Error).message); }
+    finally { setDownloading(false); }
   }
-
-  async function handleReplay() {
+  async function replay() {
     setReplaying(true);
-    setErr(null);
-    try {
-      const diff = await api.replay(id);
-      setReplayDiff(diff);
-      toast("success", `Re-run #${diff.run} complete`);
-      load();
-    } catch (e) {
-      const msg = (e as Error).message;
-      setErr(msg);
-      toast("error", msg);
-    } finally {
-      setReplaying(false);
-    }
+    try { setDiff(await api.replay(id)); load(); toast("success", "Re-run complete", "Compare the result with the original decision."); }
+    catch (e) { toast("error", "Re-run failed", (e as Error).message); }
+    finally { setReplaying(false); }
   }
 
-  if (!r) return err ? <ErrorBox error={err} /> : (
-    <div className="space-y-4">
-      <Skeleton className="h-8 w-1/3" />
-      <SkeletonCard />
-      <div className="grid gap-4 lg:grid-cols-5">
-        <div className="lg:col-span-3"><SkeletonCard /></div>
-        <div className="lg:col-span-2"><SkeletonCard /></div>
-      </div>
-    </div>
+  if (!r) {
+    return (
+      <PageContainer wide>
+        {err ? <InlineAlert tone="danger" title="Cheque could not be loaded" action={<Button size="sm" variant="secondary" onClick={load}>Retry</Button>}>{err}</InlineAlert> : (
+          <><Skeleton className="mb-2 h-4 w-32" /><Skeleton className="mb-6 h-8 w-80" /><Skeleton className="mb-5 h-24 rounded-[12px]" />
+            <div className="grid gap-5 xl:grid-cols-3"><Skeleton className="h-96 rounded-[12px]" /><Skeleton className="h-96 rounded-[12px]" /><Skeleton className="h-96 rounded-[12px]" /></div></>
+        )}
+      </PageContainer>
+    );
+  }
+
+  const status = statusFromResult(r);
+  const awaitingReview = r.decision?.outcome === "NEEDS_REVIEW" && ["DECIDED", "IN_REVIEW"].includes(r.stage) && !r.review.final_outcome;
+  const awaitingCheck = r.stage === "REVIEWED" && !!r.review.checker_required && !r.review.final_outcome;
+  const reviewMode = awaitingReview && can.review(s.role) && run === 0;
+  const checkMode = awaitingCheck && can.check(s.role) && run === 0;
+  const shown = checkMode && reviewRun.data ? reviewRun.data : r;
+  const runLabel = (x: number) => x === 0 ? "Run 0 — original system run" : x === r.review.review_run ? `Run ${x} — receiver corrections` : `Run ${x} — re-run & compare`;
+
+  const imagePanel = (
+    <Card title="Cheque image" icon={ImageIcon} bodyClassName="p-4">
+      <ChequeImageViewer result={shown} imageUrl={img.url} imageError={img.error} selected={selected} onSelect={(f) => setSelected((x) => (x === f ? null : f))} />
+    </Card>
+  );
+  const fieldsPanel = (
+    <Card title={`Extracted information${shown.run ? ` · run ${shown.run}` : ""}`} subtitle={checkMode && reviewRun.data ? "Receiver-corrected values; originals shown struck through" : undefined} icon={ScanText} bodyClassName="p-4">
+      <FieldList r={shown} original={shown.run !== 0 ? original.data : null} selected={selected} onSelect={setSelected} imageUrl={img.url} />
+    </Card>
+  );
+  const findingsPanel = (
+    <Card title="Validation findings" icon={ListChecks} bodyClassName="p-4">
+      <ValidationFindings checks={shown.checks} />
+    </Card>
   );
 
-  const showReviewTab = awaitingReview && can.review(role) && run === 0;
-  const showCheckerTab = awaitingCheck && can.check(role);
-  const useSplitWorkspace = showReviewTab || showCheckerTab;
-
-  const tabs = [
-    ...(showReviewTab ? [{ key: "review", label: "Review & Correct" }] : []),
-    ...(showCheckerTab ? [{ key: "checker", label: "Checker Decision" }] : []),
-    { key: "fields", label: "Fields", count: Object.keys(r.fields).length },
-    { key: "checks", label: "Checks", count: r.checks.length },
-  ];
-
-  const handleBoxClick = (name: string) => {
-    setHighlightField(name);
-    setExpandedField(name);
-    if (useSplitWorkspace) setActiveTab("fields");
-  };
-
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-bold text-foreground">
-          Cheque <span className="font-mono text-brand-700 dark:text-brand-400">{shortId(r.id)}</span>
-        </h1>
-        <Badge className="bg-surface-sunken text-foreground-muted">{r.mode}</Badge>
-        <span className="text-sm text-foreground-muted">
-          stage {r.stage} · received {r.created_at.replace("T", " ").slice(0, 19)}
-        </span>
-
-        {r.runs.length > 1 && (
-          <Select aria-label="View run" value={String(run)} onChange={(e) => setRun(Number(e.target.value))} className="w-auto text-sm">
-            {r.runs.map((x) => (
-              <option key={x} value={x}>
-                {x === 0 ? "Run 0 (system)" : x === r.review.review_run ? `Run ${x} (human corrections)` : `Run ${x} (re-run & compare)`}
-              </option>
-            ))}
-          </Select>
-        )}
-
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          {can.admin(role) && r.decision && (
-            <Button variant="secondary" size="sm" onClick={handleReplay} disabled={replaying}>
-              <RefreshCw className={`h-4 w-4 ${replaying ? "animate-spin" : ""}`} />
-              {replaying ? "Re-running…" : "Re-run & compare"}
-            </Button>
+    <PageContainer wide>
+      <PageHeader
+        eyebrow={reviewMode ? "Review workspace" : checkMode ? "Checker workspace" : "Cheque inspection"}
+        title={<span className="flex flex-wrap items-center gap-2">Cheque <span className="font-mono text-accent-text">{shortId(r.id)}</span></span>}
+        meta={<>
+          <StatusBadge status={status} withHelp />
+          <ModeBadge mode={r.mode} />
+          <span className="text-sm text-fg-muted">Submitted {dateTime(r.created_at)}</span>
+          <span className="flex items-center text-xs text-fg-subtle"><span className="font-mono">{r.id}</span><CopyButton value={r.id} label="Copy full cheque ID" /></span>
+        </>}
+        actions={<>
+          {r.runs.length > 1 && (
+            <div className="w-64"><SelectInput aria-label="Run to display" value={String(run)} onChange={(e) => setQuery({ run: e.target.value === "0" ? null : e.target.value })}>
+              {r.runs.map((x) => <option key={x} value={x}>{runLabel(x)}</option>)}
+            </SelectInput></div>
           )}
-          <Button variant="secondary" size="sm" onClick={download}>
-            <Download className="h-4 w-4" /> Download PDF
-          </Button>
+          {can.audit(s.role) && <Button variant="secondary" icon={FileSearch} onClick={() => navigate(`/audit/${id}`)}>Audit trail</Button>}
+          {can.admin(s.role) ? (
+            <Button variant="secondary" icon={GitCompare} onClick={replay} loading={replaying} loadingText="Re-running…" disabled={!r.decision}>Re-run & compare</Button>
+          ) : s.role === "auditor" ? (
+            <Tooltip content="Decision replay (POST /replay) is restricted to the Bank Admin role by the server.">
+              <span><Button variant="secondary" icon={GitCompare} disabled>Re-run & compare</Button></span>
+            </Tooltip>
+          ) : null}
+          <Button icon={Download} onClick={download} loading={downloading} loadingText="Generating PDF…" disabled={!r.decision}>Download report</Button>
+        </>} />
+
+      {s.role === "auditor" && <ReadOnlyBanner what="this cheque, its provenance and its decisions" />}
+      {awaitingCheck && can.check(s.role) && run !== 0 && <InlineAlert tone="info" className="mb-5" title="Viewing a different run">Switch back to run 0 to act on the pending proposal.</InlineAlert>}
+
+      <Card className="mb-5" bodyClassName="p-5"><ProcessingTimeline events={events.events} status={events.status} currentStage={r.stage} /></Card>
+
+      <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <DecisionPanel r={r} />
+        <div className="space-y-4">
+          <RiskBand risk={r.risk} />
+          {r.decision && (
+            <div className="rounded-[10px] border border-line bg-surface p-3.5 text-sm">
+              <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-fg"><Cpu className="h-4 w-4 text-fg-muted" />Recorded versions</p>
+              <KeyValue cols={1} items={Object.entries(r.decision.versions).filter(([, v]) => v).slice(0, 8).map(([k, v]) => ({ k, v: String(v), mono: true }))} />
+            </div>
+          )}
         </div>
       </div>
 
-      <ErrorBox error={err} />
-
-      {/* Decision hero banner */}
-      <DecisionHero r={r} />
-
-      {/* Main content grid: side-by-side workspace when reviewing/checking, or standard 3/2 split */}
-      {useSplitWorkspace ? (
-        <div className="grid gap-6 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-4 space-y-4">
-            <Card title="Cheque image" right={<StateLegend />}>
-              <ImageOverlay
-                result={r}
-                imageUrl={imageUrl}
-                highlightField={highlightField}
-                onFieldHover={setHighlightField}
-                onFieldClick={handleBoxClick}
-              />
-            </Card>
-          </div>
-          <div className="lg:col-span-7 space-y-4">
-            <Tabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
-            {activeTab === "review" && showReviewTab && <ReviewForm r={r} onDone={load} />}
-            {activeTab === "checker" && showCheckerTab && <CheckerPanel r={r} history={history} onDone={load} />}
-            {activeTab === "fields" && (
-              <FieldCards
-                r={r}
-                imageUrl={imageUrl}
-                highlightField={highlightField}
-                expandedField={expandedField}
-                onExpandChange={setExpandedField}
-                onFieldHover={setHighlightField}
-              />
-            )}
-            {activeTab === "checks" && <ChecksList r={r} />}
-          </div>
-        </div>
+      {reviewMode ? (
+        <Workspace panels={[
+          { key: "image", label: "Image", icon: ImageIcon, node: imagePanel, span: "col-span-4" },
+          { key: "fields", label: "Fields & findings", icon: ScanText, span: "col-span-4", node: <div className="space-y-5">{fieldsPanel}{findingsPanel}</div> },
+          { key: "review", label: "Correct & propose", icon: ClipboardCheck, span: "col-span-4",
+            node: <Card title="Correct & propose" subtitle="Maker step" icon={ClipboardCheck} bodyClassName="p-4"><CorrectionEditor r={r} onDone={load} /></Card> },
+        ]} />
+      ) : checkMode ? (
+        <Workspace panels={[
+          { key: "image", label: "Image", icon: ImageIcon, node: imagePanel, span: "col-span-4" },
+          { key: "fields", label: "Fields & findings", icon: ScanText, span: "col-span-4", node: <div className="space-y-5">{fieldsPanel}{findingsPanel}</div> },
+          { key: "check", label: "Checker decision", icon: ShieldCheck, span: "col-span-4",
+            node: <Card title="Independent verification" subtitle="Checker step" icon={ShieldCheck} bodyClassName="p-4">
+              <CheckerApprovalPanel r={r} original={original.data ?? r} history={history.data ?? []} me={s.username} onDone={load} /></Card> },
+        ]} />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-5 items-start">
-          <div className="space-y-6 lg:col-span-3">
-            <Card title="Cheque image" right={<StateLegend />}>
-              <ImageOverlay
-                result={r}
-                imageUrl={imageUrl}
-                highlightField={highlightField}
-                onFieldHover={setHighlightField}
-                onFieldClick={handleBoxClick}
-              />
-            </Card>
-            <FieldCards
-              r={r}
-              imageUrl={imageUrl}
-              highlightField={highlightField}
-              expandedField={expandedField}
-              onExpandChange={setExpandedField}
-              onFieldHover={setHighlightField}
-            />
-          </div>
-          <div className="space-y-6 lg:col-span-2">
-            <ChecksList r={r} />
-          </div>
-        </div>
+        <Workspace panels={[
+          { key: "image", label: "Image", icon: ImageIcon, node: imagePanel, span: "col-span-5" },
+          { key: "fields", label: "Fields", icon: ScanText, node: fieldsPanel, span: "col-span-4" },
+          { key: "checks", label: "Findings", icon: ListChecks, node: findingsPanel, span: "col-span-3" },
+        ]} />
       )}
 
-      {/* Review history timeline */}
-      {history.length > 0 && (
-        <Card title="Review history">
-          <div className="relative pl-6 border-l-2 border-border space-y-4">
-            {history.map((h, i) => (
-              <div key={i} className="relative">
-                <div className="absolute -left-[25px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-surface-raised border border-border">
-                  <div className="h-2 w-2 rounded-full bg-brand-600 dark:bg-brand-400" />
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5 text-sm">
-                  <span className="text-foreground-muted font-tabular">{h.at.replace("T", " ").slice(0, 19)}</span>
-                  <span>·</span>
-                  <strong className="text-foreground">{h.by}</strong>
-                  <Badge className="bg-surface-sunken text-foreground-muted">{h.action.replace("_", " ")}</Badge>
-                </div>
-                <p className="text-sm text-foreground-muted mt-0.5">{h.notes}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
+      {awaitingReview && !can.review(s.role) && s.role !== "auditor" && (
+        <InlineAlert tone="info" className="mt-5">This cheque is waiting for a receiver. You'll see the outcome here once it has been reviewed.</InlineAlert>
       )}
 
-      {/* Re-run and compare diff dialog */}
-      <Dialog open={replayDiff !== null} onClose={() => setReplayDiff(null)} title={`Re-run & compare (Run #${replayDiff?.run ?? ""})`} wide>
-        {replayDiff && (
-          <div className="space-y-4 text-sm">
-            <p className="text-xs text-foreground-muted">{replayDiff.note}</p>
+      <Card className="mt-5" title="Review history" subtitle="Receiver proposals and checker actions" icon={History}
+        actions={history.data?.length ? <Badge tone="neutral">{history.data.length} entr{history.data.length === 1 ? "y" : "ies"}</Badge> : undefined}>
+        {history.loading && !history.data ? <Skeleton className="h-20" /> : <ReviewHistory items={history.data ?? []} />}
+      </Card>
 
-            <div className="rounded-[var(--radius-md)] border border-border bg-surface-sunken p-3 flex items-center gap-3">
-              <span className="font-medium text-foreground">Decision:</span>
-              <Badge className="bg-surface-raised text-foreground">{replayDiff.decision.before ?? "—"}</Badge>
-              <ArrowRight className="h-4 w-4 text-foreground-muted" />
-              <Badge className="bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-200">{replayDiff.decision.after ?? "—"}</Badge>
-            </div>
-
-            {Object.keys(replayDiff.version_changes).length > 0 && (
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground-muted mb-1.5">Version changes</h4>
-                <ul className="space-y-1 text-xs font-mono">
-                  {Object.entries(replayDiff.version_changes).map(([k, v]) => (
-                    <li key={k}>{k}: {String(v.before)} → {String(v.after)}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground-muted mb-1.5">
-                Fields changed ({Object.keys(replayDiff.fields_changed).length})
-              </h4>
-              {Object.keys(replayDiff.fields_changed).length === 0 ? (
-                <p className="text-xs text-foreground-muted">No field differences from Run 0.</p>
-              ) : (
-                <ul className="space-y-1.5 text-xs">
-                  {Object.entries(replayDiff.fields_changed).map(([k, v]) => (
-                    <li key={k} className="rounded border border-border p-2 font-mono">
-                      <strong>{k}</strong>: {JSON.stringify(v.before)} → {JSON.stringify(v.after)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground-muted mb-1.5">
-                Checks changed ({Object.keys(replayDiff.checks_changed).length})
-              </h4>
-              {Object.keys(replayDiff.checks_changed).length === 0 ? (
-                <p className="text-xs text-foreground-muted">No check outcome differences from Run 0.</p>
-              ) : (
-                <ul className="space-y-1 text-xs font-mono">
-                  {Object.entries(replayDiff.checks_changed).map(([k, v]) => (
-                    <li key={k}>{k}: {v.before ?? "—"} → {v.after ?? "—"}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="flex justify-end gap-2 pt-2">
-              <Button variant="secondary" onClick={() => setReplayDiff(null)}>Close</Button>
-              <Button onClick={() => { setRun(replayDiff.run); setReplayDiff(null); }}>Inspect Run {replayDiff.run}</Button>
-            </div>
-          </div>
-        )}
-      </Dialog>
-    </div>
+      <ReplayDialog diff={diff} onClose={() => setDiff(null)} onInspect={(n) => { setDiff(null); setQuery({ run: String(n) }); }} />
+    </PageContainer>
   );
 }

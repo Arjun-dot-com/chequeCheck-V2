@@ -37,9 +37,75 @@ def to_pil_rgb(crop: np.ndarray) -> Image.Image:
     return Image.fromarray(np.ascontiguousarray(rgb))
 
 
+def _valley_cut(profile: np.ndarray, valley_ratio: float = 0.45) -> int | None:
+    """Row to split two handwritten lines whose ascenders/descenders touch (no blank row between them).
+
+    Looks for the deepest point of the smoothed ink profile in the middle 30-70% of the crop and accepts it
+    only if it is well below the ink peaks on BOTH sides (valley <= ratio x the smaller peak)."""
+    h = len(profile)
+    if h < 30:
+        return None
+    k = max(3, h // 25) | 1
+    sm = np.convolve(profile, np.ones(k) / k, mode="same")
+    lo, hi = int(h * 0.3), int(h * 0.7)
+    cut = lo + int(np.argmin(sm[lo:hi]))
+    top_peak, bot_peak = float(sm[:cut].max(initial=0)), float(sm[cut:].max(initial=0))
+    if min(top_peak, bot_peak) <= 0 or sm[cut] > valley_ratio * min(top_peak, bot_peak):
+        return None
+    total = float(profile.sum())
+    if total <= 0 or min(profile[:cut].sum(), profile[cut:].sum()) < 0.25 * total:
+        return None  # one side is only stray ink / a ruled-line remnant: not a second line of writing
+    return cut
+
+
+def join_lines(images: list[np.ndarray]) -> np.ndarray:
+    """Place line images side by side (common height, white gap) so a multi-line phrase is read as ONE line -
+    this lets a phrase-level grammar constrain the whole amount instead of each fragment separately."""
+    if len(images) == 1:
+        return images[0]
+    hgt = max(im.shape[0] for im in images)
+    parts = []
+    for im in images:
+        im = im if im.ndim == 3 else cv2.cvtColor(im, cv2.COLOR_GRAY2BGR)
+        s = hgt / im.shape[0]
+        parts.append(cv2.resize(im, (max(1, int(im.shape[1] * s)), hgt)))
+        parts.append(np.full((hgt, max(8, hgt // 2), 3), 255, np.uint8))
+    return np.hstack(parts[:-1])
+
+
+def line_images(crop: np.ndarray, bands: list[tuple[int, int]]) -> tuple[list[np.ndarray], str]:
+    """Images of each text line. With blank gaps a line is a plain slice; when lines touch (valley split),
+    every connected ink component is assigned WHOLE to the line holding most of its pixels, so descenders of
+    one line never appear as fragments at the edge of the next (which a recogniser would read as a word)."""
+    if len(bands) <= 1:
+        return [crop], "single"
+    gray = crop if crop.ndim == 2 else cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+    _, inv = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    touching = any(a < bands[i - 1][1] + 2 for i, (a, _) in enumerate(bands) if i)
+    if not touching and len(bands) > 1 and all(not inv[max(0, a - 1):a + 1].any() for a, _ in bands[1:]):
+        return [crop[a:b] for a, b in bands], "slice"
+    n, labels = cv2.connectedComponents(inv, connectivity=8)
+    owner = np.zeros(n, int)
+    for i in range(1, n):
+        ys = np.nonzero(labels == i)[0]
+        owner[i] = int(np.argmax([((ys >= a) & (ys < b)).sum() for a, b in bands]))
+    out = []
+    bg = np.full_like(crop, 255)
+    for li, (a, b) in enumerate(bands):
+        mine = np.isin(labels, [i for i in range(1, n) if owner[i] == li])
+        img = np.where(mine[..., None] if crop.ndim == 3 else mine, crop, bg)
+        ys = np.nonzero(mine.any(axis=1))[0]
+        y0, y1 = (max(0, int(ys[0]) - 4), min(crop.shape[0], int(ys[-1]) + 5)) if len(ys) else (a, b)
+        out.append(img[y0:y1])
+    return out, "component_assignment"
+
+
 def split_lines(crop: np.ndarray, ink_row_frac: float = 0.02, min_gap_rows: int = 4,
-                min_line_height_frac: float = 0.12) -> list[tuple[int, int]]:
-    """Horizontal projection profile -> list of (y0, y1) text-line bands. One band if no clear gap."""
+                min_line_height_frac: float = 0.12, valley: bool = False) -> list[tuple[int, int]]:
+    """Horizontal projection profile -> list of (y0, y1) text-line bands. One band if no clear gap.
+
+    ``valley=True``: when no blank gap separates lines, fall back to the profile valley (handwriting whose
+    descenders touch the next line's ascenders); used for the amount in words."""
     h = crop.shape[0]
     gray = crop if crop.ndim == 2 else cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
     _, inv = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
@@ -62,6 +128,10 @@ def split_lines(crop: np.ndarray, ink_row_frac: float = 0.02, min_gap_rows: int 
             y += 1
     min_h = max(4, int(h * min_line_height_frac))
     bands = [b for b in bands if b[1] - b[0] >= min_h]
+    if len(bands) <= 1 and valley:
+        cut = _valley_cut(profile)
+        if cut is not None:
+            return [(0, cut), (cut, h)]
     if len(bands) <= 1:
         return [(0, h)]
     # extend bands to midpoints between them so descenders/ascenders are kept
@@ -106,11 +176,14 @@ class TrOCREngine:
             pass
         return "local"
 
-    def recognize_batch(self, crops: list[np.ndarray], max_new_tokens: int | None = None) -> list[list[Candidate]]:
+    def recognize_batch(self, crops: list[np.ndarray], max_new_tokens: int | None = None,
+                        constraint: str | None = None) -> list[list[Candidate]]:
         """Top-k candidates (text, score in [0,1], n_tokens) for each crop, best first.
 
         ``max_new_tokens`` overrides the config for short fields (e.g. single date digits) —
         a batch runs until its longest sequence ends, so short and long crops are batched apart.
+        ``constraint`` ("words" | "figures" | "digits"): restrict beam search to the field's language
+        (see readers/constrained.py). Scores stay the model's own (unrenormalised) sequence probabilities.
         """
         import torch
 
@@ -121,6 +194,10 @@ class TrOCREngine:
         kwargs = dict(self.gen_kwargs)
         if max_new_tokens is not None:
             kwargs["max_new_tokens"] = max_new_tokens
+        if constraint is not None:
+            from .constrained import make_prefix_fn
+
+            kwargs["prefix_allowed_tokens_fn"] = make_prefix_fn(self.processor.tokenizer, constraint)
         with torch.inference_mode():
             out = self.model.generate(pixel_values, **kwargs)
         k = self.gen_kwargs["num_return_sequences"]
@@ -135,7 +212,8 @@ class TrOCREngine:
                 text = " ".join(texts[j].split())
                 s = None if scores[j] is None else float(min(1.0, math.exp(float(scores[j]))))
                 if text not in cands or (s or 0) > (cands[text].score or 0):  # merge duplicate strings
-                    cands[text] = Candidate(text=text, score=s, meta={"n_tokens": lengths[j], "log_score": None if scores[j] is None else float(scores[j])})
+                    cands[text] = Candidate(text=text, score=s, meta={"n_tokens": lengths[j], "log_score": None if scores[j] is None else float(scores[j]),
+                                                                      "source": f"constrained:{constraint}" if constraint else "unconstrained"})
             results.append(sorted(cands.values(), key=lambda c: -(c.score or 0.0)))
         return results
 

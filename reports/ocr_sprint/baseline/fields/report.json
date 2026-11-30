@@ -1,0 +1,275 @@
+{
+ "name": "printout",
+ "eval_config_version": "eval-1.2.0",
+ "gt_files": [
+  "data\\printout\\gt.jsonl"
+ ],
+ "n_predictions": 28,
+ "pipelines": [
+  "v2-final"
+ ],
+ "groups": {
+  "synthetic": null,
+  "public": null,
+  "printout": {
+   "n_cheques": 28,
+   "missing_predictions": 0,
+   "fields": {
+    "bank_block": {
+     "n": 28,
+     "states": {
+      "uncertain": 28
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.03571428571428571,
+     "cer_mean": 1.7790353860842583,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": 0.8065446727964518,
+     "n_with_confidence": 28,
+     "calibration_flags": {
+      "False": 28
+     },
+     "exact_by_font": {}
+    },
+    "ifsc": {
+     "n": 28,
+     "states": {
+      "uncertain": 15,
+      "confident": 13
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.5,
+     "cer_mean": 0.14935064935064934,
+     "coverage": 0.4642857142857143,
+     "accuracy_when_confident": 0.8461538461538461,
+     "silent_error_rate": null,
+     "ece": 0.3127304246950126,
+     "n_with_confidence": 24,
+     "calibration_flags": {
+      "synthetic_only": 24
+     },
+     "exact_by_font": {}
+    },
+    "account_number": {
+     "n": 28,
+     "states": {
+      "confident": 28
+     },
+     "detected_rate": 1.0,
+     "exact_match": 1.0,
+     "cer_mean": 0.0,
+     "coverage": 1.0,
+     "accuracy_when_confident": 1.0,
+     "silent_error_rate": 0.0,
+     "ece": 0.0582090249363999,
+     "n_with_confidence": 28,
+     "calibration_flags": {
+      "synthetic_only": 28
+     },
+     "exact_by_font": {}
+    },
+    "payee": {
+     "n": 28,
+     "states": {
+      "uncertain": 28
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.14285714285714285,
+     "cer_mean": 0.40942073799216655,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": 0.46230997733202467,
+     "n_with_confidence": 28,
+     "calibration_flags": {
+      "synthetic_only": 28
+     },
+     "exact_by_font": {}
+    },
+    "amount_words": {
+     "n": 28,
+     "states": {
+      "confident": 6,
+      "uncertain": 22
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.07142857142857142,
+     "cer_mean": 0.5558488219395327,
+     "coverage": 0.21428571428571427,
+     "accuracy_when_confident": 0.3333333333333333,
+     "silent_error_rate": null,
+     "ece": 0.5183288362618745,
+     "n_with_confidence": 6,
+     "calibration_flags": {
+      "synthetic_only": 6
+     },
+     "exact_by_font": {}
+    },
+    "amount_figures": {
+     "n": 28,
+     "states": {
+      "uncertain": 28
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.0,
+     "cer_mean": 0.511437074829932,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": 0.5197756788058843,
+     "n_with_confidence": 7,
+     "calibration_flags": {
+      "False": 7
+     },
+     "exact_by_font": {}
+    },
+    "date": {
+     "n": 28,
+     "states": {
+      "uncertain": 28
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.32142857142857145,
+     "cer_mean": 0.2857142857142857,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": null,
+     "ece": 0.28716850041213837,
+     "n_with_confidence": 21,
+     "calibration_flags": {
+      "False": 21
+     },
+     "exact_by_font": {}
+    },
+    "micr_line": {
+     "n": 28,
+     "states": {
+      "confident": 4,
+      "uncertain": 24
+     },
+     "detected_rate": 1.0,
+     "exact_match": 0.14285714285714285,
+     "cer_mean": 0.45357142857142846,
+     "coverage": 0.14285714285714285,
+     "accuracy_when_confident": 1.0,
+     "silent_error_rate": null,
+     "ece": 0.33104996681213383,
+     "n_with_confidence": 5,
+     "calibration_flags": {
+      "synthetic_only": 5
+     },
+     "exact_by_font": {}
+    }
+   },
+   "normalised": {
+    "amount_paise@amount_words": {
+     "n": 28,
+     "states": {
+      "confident": 6,
+      "not_detected": 22
+     },
+     "detected_rate": 0.21428571428571427,
+     "exact_match": 0.21428571428571427,
+     "cer_mean": null,
+     "coverage": 0.21428571428571427,
+     "accuracy_when_confident": 1.0,
+     "silent_error_rate": 0.0,
+     "ece": 0.1483378304047921,
+     "n_with_confidence": 6,
+     "calibration_flags": {
+      "synthetic_only": 6
+     },
+     "exact_by_font": {}
+    },
+    "amount_paise@amount_figures": {
+     "n": 28,
+     "states": {
+      "not_detected": 21,
+      "uncertain": 7
+     },
+     "detected_rate": 0.25,
+     "exact_match": 0.0,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": 0.5197756788058843,
+     "n_with_confidence": 7,
+     "calibration_flags": {
+      "False": 7
+     },
+     "exact_by_font": {}
+    },
+    "date_iso": {
+     "n": 27,
+     "states": {
+      "not_detected": 6,
+      "uncertain": 21
+     },
+     "detected_rate": 0.7777777777777778,
+     "exact_match": 0.3333333333333333,
+     "cer_mean": null,
+     "coverage": 0.0,
+     "accuracy_when_confident": null,
+     "silent_error_rate": 0.0,
+     "ece": 0.28716850041213837,
+     "n_with_confidence": 21,
+     "calibration_flags": {
+      "False": 21
+     },
+     "exact_by_font": {}
+    },
+    "cheque_number": {
+     "n": 28,
+     "states": {
+      "confident": 4,
+      "not_detected": 23,
+      "uncertain": 1
+     },
+     "detected_rate": 0.17857142857142858,
+     "exact_match": 0.17857142857142858,
+     "cer_mean": null,
+     "coverage": 0.14285714285714285,
+     "accuracy_when_confident": 1.0,
+     "silent_error_rate": 0.0,
+     "ece": 0.5310499668121338,
+     "n_with_confidence": 5,
+     "calibration_flags": {
+      "synthetic_only": 5
+     },
+     "exact_by_font": {}
+    }
+   },
+   "cheque_level": {
+    "silent_error_cheque_rate": 0.0,
+    "definition": "share of cheques with >=1 critical field marked confident but wrong"
+   }
+  }
+ },
+ "group_meta": {
+  "synthetic": {
+   "group": "synthetic",
+   "date_window": true,
+   "window_reference": "eval_clock",
+   "capture": "rendered synthetic images (config/synth.yaml); handwriting fonts held out per split"
+  },
+  "public": {
+   "group": "public",
+   "date_window": true,
+   "window_reference": "today",
+   "capture": null
+  },
+  "printout": {
+   "group": "printout",
+   "date_window": false,
+   "window_reference": "none",
+   "capture": "Adobe Scan for Android, auto-crop + enhancement, ~130–170 DPI, few writers",
+   "source": "data/printout/filled_cheques.pdf (one embedded JPEG per page, extracted without re-encoding)"
+  }
+ },
+ "notes": [
+  "printout group only - never averaged with synthetic"
+ ]
+}

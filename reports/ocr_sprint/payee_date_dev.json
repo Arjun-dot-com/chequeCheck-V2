@@ -1,0 +1,5877 @@
+{
+ "summary": {
+  "split": "dev",
+  "writers": [
+   "1"
+  ],
+  "n_images": 15,
+  "missing": [
+   {
+    "template_id": "tpl_02",
+    "reason": "no photo_file in labels.csv"
+   },
+   {
+    "template_id": "tpl_10",
+    "reason": "no photo_file in labels.csv"
+   }
+  ],
+  "sec_per_cheque": 8.54,
+  "fields": {
+   "payee": {
+    "pen/free": {
+     "n": 15,
+     "exact": 0.267,
+     "hit@k": 0.267,
+     "cer": 0.357,
+     "wer": 0.8,
+     "empty": 0,
+     "unparsed": 0
+    },
+    "pen/name": {
+     "n": 15,
+     "exact": 0.333,
+     "hit@k": 0.333,
+     "cer": 0.279,
+     "wer": 0.667,
+     "empty": 0,
+     "unparsed": 0
+    },
+    "raw/name": {
+     "n": 15,
+     "exact": 0.2,
+     "hit@k": 0.333,
+     "cer": 0.273,
+     "wer": 0.733,
+     "empty": 0,
+     "unparsed": 0
+    },
+    "clean/name": {
+     "n": 15,
+     "exact": 0.2,
+     "hit@k": 0.4,
+     "cer": 0.218,
+     "wer": 0.567,
+     "empty": 0,
+     "unparsed": 0
+    },
+    "pen-clean/name": {
+     "n": 15,
+     "exact": 0.267,
+     "hit@k": 0.333,
+     "cer": 0.276,
+     "wer": 0.633,
+     "empty": 0,
+     "unparsed": 0
+    },
+    "raw/free": {
+     "n": 15,
+     "exact": 0.2,
+     "hit@k": 0.333,
+     "cer": 0.323,
+     "wer": 0.767,
+     "empty": 0,
+     "unparsed": 0
+    },
+    "clean/free": {
+     "n": 15,
+     "exact": 0.133,
+     "hit@k": 0.4,
+     "cer": 0.261,
+     "wer": 0.667,
+     "empty": 0,
+     "unparsed": 0
+    }
+   },
+   "date": {
+    "line/free": {
+     "n": 15,
+     "exact": 0.067,
+     "hit@k": 0.067,
+     "cer": 1.083,
+     "wer": 2.133,
+     "empty": 0,
+     "unparsed": 12
+    },
+    "line/constrained": {
+     "n": 15,
+     "exact": 0.067,
+     "hit@k": 0.067,
+     "cer": 0.583,
+     "wer": 1.2,
+     "empty": 0,
+     "unparsed": 12
+    },
+    "pen-line/constrained": {
+     "n": 15,
+     "exact": 0.0,
+     "hit@k": 0.0,
+     "cer": 0.942,
+     "wer": 1.933,
+     "empty": 0,
+     "unparsed": 15
+    }
+   }
+  }
+ },
+ "items": {
+  "payee": {
+   "pen/free": [
+    {
+     "gt": "N. RAJESH",
+     "top1_text": "n. Rajesh",
+     "chosen_text": "n. Rajesh",
+     "chosen": "N. RAJESH",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "n. Rajesh",
+       0.7444399188733825,
+       "N. RAJESH"
+      ],
+      [
+       "n Rajesh",
+       0.6249049157952309,
+       "N RAJESH"
+      ],
+      [
+       "n majesh .",
+       0.5739303751806295,
+       "N MAJESH"
+      ],
+      [
+       "nrajesh .",
+       0.5664808578389962,
+       "NRAJESH"
+      ],
+      [
+       "n. Rajesh .",
+       0.5661683487168568,
+       "N. RAJESH"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SURESH",
+     "top1_text": "ny-spyegh .",
+     "chosen_text": "ny-spyegh .",
+     "chosen": "NY-SPYEGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.6666666666666666,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "ny-spyegh .",
+       0.5241794921172072,
+       "NY-SPYEGH"
+      ],
+      [
+       "ny-strength .",
+       0.49151821576009036,
+       "NY-STRENGTH"
+      ],
+      [
+       "ny-spreyh .",
+       0.4839416017518691,
+       "NY-SPREYH"
+      ],
+      [
+       "nys-strength .",
+       0.4826715742762394,
+       "NYS-STRENGTH"
+      ],
+      [
+       "ny-spreyh.",
+       0.4711512492946001,
+       "NY-SPREYH"
+      ]
+     ]
+    },
+    {
+     "gt": "V. CHITRA",
+     "top1_text": "WChetra .",
+     "chosen_text": "WChetra .",
+     "chosen": "WCHETRA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5555555555555556,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "WChetra .",
+       0.525331361434641,
+       "WCHETRA"
+      ],
+      [
+       "W.Chetra",
+       0.5205871668624038,
+       "W.CHETRA"
+      ],
+      [
+       "W. Chebra",
+       0.4606497811603374,
+       "W. CHEBRA"
+      ],
+      [
+       "W. Chebra .",
+       0.4542172447475647,
+       "W. CHEBRA"
+      ],
+      [
+       "WChetra",
+       0.4420443090368462,
+       "WCHETRA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. ARUNA",
+     "top1_text": "K. Arena",
+     "chosen_text": "K. Arena",
+     "chosen": "K. ARENA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Arena",
+       0.7779634891451764,
+       "K. ARENA"
+      ],
+      [
+       "K. Arena .",
+       0.69081193899001,
+       "K. ARENA"
+      ],
+      [
+       "K. Avena",
+       0.6265754110391485,
+       "K. AVENA"
+      ],
+      [
+       "K. Arcuna",
+       0.5181719341592644,
+       "K. ARCUNA"
+      ],
+      [
+       "K. Arizona",
+       0.4773369755042584,
+       "K. ARIZONA"
+      ]
+     ]
+    },
+    {
+     "gt": "V. SUVERCHALA",
+     "top1_text": "U. Souvernagh",
+     "chosen_text": "U. Souvernagh",
+     "chosen": "U. SOUVERNAGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.46153846153846156,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "U. Souvernagh",
+       0.5943307933858282,
+       "U. SOUVERNAGH"
+      ],
+      [
+       "U. Souvernals",
+       0.5528137034654405,
+       "U. SOUVERNALS"
+      ],
+      [
+       "U. Soucerning",
+       0.5447210989039516,
+       "U. SOUCERNING"
+      ],
+      [
+       "U. Souvernolds",
+       0.5353512140939405,
+       "U. SOUVERNOLDS"
+      ],
+      [
+       "U. Souvernald",
+       0.5298503426942265,
+       "U. SOUVERNALD"
+      ]
+     ]
+    },
+    {
+     "gt": "E. RENUKA",
+     "top1_text": "E. Renuka",
+     "chosen_text": "E. Renuka",
+     "chosen": "E. RENUKA",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "E. Renuka",
+       0.821398673767197,
+       "E. RENUKA"
+      ],
+      [
+       "E. Repuyka",
+       0.644344652508611,
+       "E. REPUYKA"
+      ],
+      [
+       "E. Renyka",
+       0.568185437895902,
+       "E. RENYKA"
+      ],
+      [
+       "E. Repurka",
+       0.5096769984460554,
+       "E. REPURKA"
+      ],
+      [
+       "E- Renuka",
+       0.5090370695001619,
+       "E- RENUKA"
+      ]
+     ]
+    },
+    {
+     "gt": "J. VASUDEV",
+     "top1_text": "I. Vasudev .",
+     "chosen_text": "I. Vasudev .",
+     "chosen": "I. VASUDEV",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "I. Vasudev .",
+       0.8085327570805768,
+       "I. VASUDEV"
+      ],
+      [
+       "I- Vasudev .",
+       0.7682265339079148,
+       "I- VASUDEV"
+      ],
+      [
+       "I - Vasudev .",
+       0.6410514348983217,
+       "I - VASUDEV"
+      ],
+      [
+       "I . Vasudev .",
+       0.6358313774574618,
+       "I . VASUDEV"
+      ],
+      [
+       "I- Yasudev .",
+       0.60581732969433,
+       "I- YASUDEV"
+      ]
+     ]
+    },
+    {
+     "gt": "G. VENUGOPAL",
+     "top1_text": "Gavengopal .",
+     "chosen_text": "Gavengopal .",
+     "chosen": "GAVENGOPAL",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Gavengopal .",
+       0.5518119356815558,
+       "GAVENGOPAL"
+      ],
+      [
+       "Gravenggopal .",
+       0.5027636081159134,
+       "GRAVENGGOPAL"
+      ],
+      [
+       "Gravenugal .",
+       0.4430638290336968,
+       "GRAVENUGAL"
+      ],
+      [
+       "Green appeal .",
+       0.35666925830695423,
+       "GREEN APPEAL"
+      ],
+      [
+       "Gavengopal",
+       0.28445001424858274,
+       "GAVENGOPAL"
+      ]
+     ]
+    },
+    {
+     "gt": "S. DAMAYANTHI",
+     "top1_text": "S. Damayanthi",
+     "chosen_text": "S. Damayanthi",
+     "chosen": "S. DAMAYANTHI",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "S. Damayanthi",
+       0.8582744100440198,
+       "S. DAMAYANTHI"
+      ],
+      [
+       "S- Damayanthi",
+       0.6175747282249158,
+       "S- DAMAYANTHI"
+      ],
+      [
+       "S. Damayarthi",
+       0.615940032530675,
+       "S. DAMAYARTHI"
+      ],
+      [
+       "S. Daydayanthi",
+       0.5805968063064532,
+       "S. DAYDAYANTHI"
+      ]
+     ]
+    },
+    {
+     "gt": "L. CHINMAYI",
+     "top1_text": "Le Chinangui",
+     "chosen_text": "Le Chinangui",
+     "chosen": "LE CHINANGUI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Le Chinangui",
+       0.6312668774384034,
+       "LE CHINANGUI"
+      ],
+      [
+       "Le Chinang yi",
+       0.6188652827119437,
+       "LE CHINANG YI"
+      ],
+      [
+       "Le Chinangyi",
+       0.5880137041897352,
+       "LE CHINANGYI"
+      ],
+      [
+       "Le Chinenayi",
+       0.5607462125858254,
+       "LE CHINENAYI"
+      ],
+      [
+       "Le Chimangui",
+       0.5296929005246851,
+       "LE CHIMANGUI"
+      ]
+     ]
+    },
+    {
+     "gt": "K. SANDEEP",
+     "top1_text": "K. Sandeep",
+     "chosen_text": "K. Sandeep",
+     "chosen": "K. SANDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Sandeep",
+       0.9362521349357376,
+       "K. SANDEEP"
+      ],
+      [
+       "K. Sandeep .",
+       0.5289551314701368,
+       "K. SANDEEP"
+      ],
+      [
+       "K- Sandeep",
+       0.4872259595742867,
+       "K- SANDEEP"
+      ],
+      [
+       "Ko. Sandeep",
+       0.47676441974207173,
+       "KO. SANDEEP"
+      ],
+      [
+       "K. SANDeep",
+       0.46591248297443943,
+       "K. SANDEEP"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KIRAN",
+     "top1_text": "M.I. Ki. van",
+     "chosen_text": "M.I. Ki. van",
+     "chosen": "M.I. KI. VAN",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.75,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "M.I. Ki. van",
+       0.5033131742510186,
+       "M.I. KI. VAN"
+      ],
+      [
+       "my- Kipan",
+       0.4778712235702906,
+       "MY- KIPAN"
+      ],
+      [
+       "MJ. Kipan",
+       0.46470109852737984,
+       "MJ. KIPAN"
+      ],
+      [
+       "my- Kiyan",
+       0.4481479502417782,
+       "MY- KIYAN"
+      ],
+      [
+       "my- Kipan .",
+       0.42860219129339394,
+       "MY- KIPAN"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KISHORE",
+     "top1_text": "mckishage .",
+     "chosen_text": "mckishage .",
+     "chosen": "MCKISHAGE",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "mckishage .",
+       0.5809188723034824,
+       "MCKISHAGE"
+      ],
+      [
+       "mckisphere .",
+       0.46688571716117505,
+       "MCKISPHERE"
+      ],
+      [
+       "mckishore .",
+       0.4527650766227692,
+       "MCKISHORE"
+      ],
+      [
+       "mckishare .",
+       0.40508146161016606,
+       "MCKISHARE"
+      ],
+      [
+       "mckishage",
+       0.36040787637002886,
+       "MCKISHAGE"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SHARANYA",
+     "top1_text": "ijk ... , shevanga",
+     "chosen_text": "ijk ... , shevanga",
+     "chosen": "IJK ... , SHEVANGA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.9090909090909091,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "ijk ... , shevanga",
+       0.48880094994132683,
+       "IJK ... , SHEVANGA"
+      ],
+      [
+       "IJL. \" Sharanga",
+       0.4538129743803217,
+       "IJL. \" SHARANGA"
+      ],
+      [
+       "IJI- \" Sharanga",
+       0.4473221185476911,
+       "IJI- \" SHARANGA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. NAVDEEP",
+     "top1_text": "\" X. Navydeep",
+     "chosen_text": "\" X. Navydeep",
+     "chosen": "\" X. NAVYDEEP",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.4,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "\" X. Navydeep",
+       0.62251060621391,
+       "\" X. NAVYDEEP"
+      ],
+      [
+       "\" X. \" Navydeep",
+       0.5791484057616613,
+       "\" X. \" NAVYDEEP"
+      ],
+      [
+       "\" X. Navydeep .",
+       0.5595670512479679,
+       "\" X. NAVYDEEP"
+      ],
+      [
+       "\" X. \" Nowdeep",
+       0.5287942045821811,
+       "\" X. \" NOWDEEP"
+      ],
+      [
+       "( X. Navydeep",
+       0.45376572160666556,
+       "( X. NAVYDEEP"
+      ]
+     ]
+    }
+   ],
+   "pen/name": [
+    {
+     "gt": "N. RAJESH",
+     "top1_text": "n. Rajesh",
+     "chosen_text": "n. Rajesh",
+     "chosen": "N. RAJESH",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "n. Rajesh",
+       0.7444399188733825,
+       "N. RAJESH"
+      ],
+      [
+       "n Rajesh",
+       0.6249049157952309,
+       "N RAJESH"
+      ],
+      [
+       "n majesh .",
+       0.5739303751806295,
+       "N MAJESH"
+      ],
+      [
+       "nrajesh .",
+       0.5664808578389962,
+       "NRAJESH"
+      ],
+      [
+       "n. Rajesh .",
+       0.5661683487168568,
+       "N. RAJESH"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SURESH",
+     "top1_text": "NY. Spregh .",
+     "chosen_text": "NY. Spregh .",
+     "chosen": "NY. SPREGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.4444444444444444,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "NY. Spregh .",
+       0.4879358008790718,
+       "NY. SPREGH"
+      ],
+      [
+       "njsburgh .",
+       0.44115180685699174,
+       "NJSBURGH"
+      ],
+      [
+       "NY.sburgh .",
+       0.433537110922507,
+       "NY.SBURGH"
+      ],
+      [
+       "n.y.sburgh .",
+       0.40479510971358834,
+       "N.Y.SBURGH"
+      ],
+      [
+       "n.y. strength .",
+       0.37821363950935644,
+       "N.Y. STRENGTH"
+      ]
+     ]
+    },
+    {
+     "gt": "V. CHITRA",
+     "top1_text": "WChetra .",
+     "chosen_text": "WChetra .",
+     "chosen": "WCHETRA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5555555555555556,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "WChetra .",
+       0.525331361434641,
+       "WCHETRA"
+      ],
+      [
+       "W.Chetra",
+       0.5205871668624038,
+       "W.CHETRA"
+      ],
+      [
+       "W. Chestera .",
+       0.47972608910631664,
+       "W. CHESTERA"
+      ],
+      [
+       "W. Chebra",
+       0.46064975370347166,
+       "W. CHEBRA"
+      ],
+      [
+       "W. Chebra .",
+       0.454217217674108,
+       "W. CHEBRA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. ARUNA",
+     "top1_text": "K. Arena",
+     "chosen_text": "K. Arena",
+     "chosen": "K. ARENA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Arena",
+       0.7779634891451764,
+       "K. ARENA"
+      ],
+      [
+       "K. Arena .",
+       0.69081193899001,
+       "K. ARENA"
+      ],
+      [
+       "K. Avena",
+       0.6265754110391485,
+       "K. AVENA"
+      ],
+      [
+       "K. Arcuna",
+       0.5181719341592644,
+       "K. ARCUNA"
+      ],
+      [
+       "K. Arizona",
+       0.4773369755042584,
+       "K. ARIZONA"
+      ]
+     ]
+    },
+    {
+     "gt": "V. SUVERCHALA",
+     "top1_text": "U. Souvernagh",
+     "chosen_text": "U. Souvernagh",
+     "chosen": "U. SOUVERNAGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.46153846153846156,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "U. Souvernagh",
+       0.5943307933858282,
+       "U. SOUVERNAGH"
+      ],
+      [
+       "U. Souvernals",
+       0.5528137034654405,
+       "U. SOUVERNALS"
+      ],
+      [
+       "U. Soucerning",
+       0.5447210989039516,
+       "U. SOUCERNING"
+      ],
+      [
+       "U. Souvernolds",
+       0.5353512140939405,
+       "U. SOUVERNOLDS"
+      ],
+      [
+       "U. Souvernald",
+       0.5298503426942265,
+       "U. SOUVERNALD"
+      ]
+     ]
+    },
+    {
+     "gt": "E. RENUKA",
+     "top1_text": "E. Renuka",
+     "chosen_text": "E. Renuka",
+     "chosen": "E. RENUKA",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "E. Renuka",
+       0.821398673767197,
+       "E. RENUKA"
+      ],
+      [
+       "E. Repuyka",
+       0.644344652508611,
+       "E. REPUYKA"
+      ],
+      [
+       "E. Renyka",
+       0.568185437895902,
+       "E. RENYKA"
+      ],
+      [
+       "E. Repurka",
+       0.5096769984460554,
+       "E. REPURKA"
+      ],
+      [
+       "E. Renuka .",
+       0.5015755919219183,
+       "E. RENUKA"
+      ]
+     ]
+    },
+    {
+     "gt": "J. VASUDEV",
+     "top1_text": "I. Vasudev .",
+     "chosen_text": "I. Vasudev .",
+     "chosen": "I. VASUDEV",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "I. Vasudev .",
+       0.8085327570805768,
+       "I. VASUDEV"
+      ],
+      [
+       "I . Vasudev .",
+       0.6358313774574618,
+       "I . VASUDEV"
+      ],
+      [
+       "I. Vasudev",
+       0.5999248967063789,
+       "I. VASUDEV"
+      ],
+      [
+       "I. Yasudev .",
+       0.5702550200302037,
+       "I. YASUDEV"
+      ],
+      [
+       "T. Vasudev .",
+       0.5695093628197717,
+       "T. VASUDEV"
+      ]
+     ]
+    },
+    {
+     "gt": "G. VENUGOPAL",
+     "top1_text": "Gavengopal .",
+     "chosen_text": "Gavengopal .",
+     "chosen": "GAVENGOPAL",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Gavengopal .",
+       0.5518119356815558,
+       "GAVENGOPAL"
+      ],
+      [
+       "Gravenggopal .",
+       0.5027636081159134,
+       "GRAVENGGOPAL"
+      ],
+      [
+       "Gravenugal .",
+       0.4430638290336968,
+       "GRAVENUGAL"
+      ],
+      [
+       "Green appeal .",
+       0.35666925830695423,
+       "GREEN APPEAL"
+      ],
+      [
+       "Gravenggopol .",
+       0.3510214237784047,
+       "GRAVENGGOPOL"
+      ]
+     ]
+    },
+    {
+     "gt": "S. DAMAYANTHI",
+     "top1_text": "S. Damayanthi",
+     "chosen_text": "S. Damayanthi",
+     "chosen": "S. DAMAYANTHI",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "S. Damayanthi",
+       0.8582744100440198,
+       "S. DAMAYANTHI"
+      ],
+      [
+       "S. Damayanthi .",
+       0.6164051400468598,
+       "S. DAMAYANTHI"
+      ],
+      [
+       "S. Damayarthi",
+       0.615940032530675,
+       "S. DAMAYARTHI"
+      ]
+     ]
+    },
+    {
+     "gt": "L. CHINMAYI",
+     "top1_text": "Le Chinangui",
+     "chosen_text": "Le Chinangui",
+     "chosen": "LE CHINANGUI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Le Chinangui",
+       0.6312668774384034,
+       "LE CHINANGUI"
+      ],
+      [
+       "Le Chinang yi",
+       0.6188652827119437,
+       "LE CHINANG YI"
+      ],
+      [
+       "Le Chinangyi",
+       0.5880137041897352,
+       "LE CHINANGYI"
+      ],
+      [
+       "Le Chinenayi",
+       0.5607462125858254,
+       "LE CHINENAYI"
+      ],
+      [
+       "Le Chimangui",
+       0.5296929005246851,
+       "LE CHIMANGUI"
+      ]
+     ]
+    },
+    {
+     "gt": "K. SANDEEP",
+     "top1_text": "K. Sandeep",
+     "chosen_text": "K. Sandeep",
+     "chosen": "K. SANDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Sandeep",
+       0.9362521349357376,
+       "K. SANDEEP"
+      ],
+      [
+       "Ko. Sandeep",
+       0.4767644765768229,
+       "KO. SANDEEP"
+      ],
+      [
+       "K. Sampdeep",
+       0.4024901458346412,
+       "K. SAMPDEEP"
+      ],
+      [
+       "K. Sandydeep",
+       0.3899197139929345,
+       "K. SANDYDEEP"
+      ],
+      [
+       "K. SANDEEP",
+       0.274379871812725,
+       "K. SANDEEP"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KIRAN",
+     "top1_text": "M.I. Ki. van",
+     "chosen_text": "M.I. Ki. van",
+     "chosen": "M.I. KI. VAN",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.75,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "M.I. Ki. van",
+       0.5033131742510186,
+       "M.I. KI. VAN"
+      ],
+      [
+       "MJ. Kipan",
+       0.46470109852737984,
+       "MJ. KIPAN"
+      ],
+      [
+       "my . Kipan",
+       0.4592550562298875,
+       "MY . KIPAN"
+      ],
+      [
+       "Mr.I. Kipran",
+       0.44836027840038956,
+       "MR.I. KIPRAN"
+      ],
+      [
+       "M.I. Ki.van",
+       0.4153374745548047,
+       "M.I. KI.VAN"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KISHORE",
+     "top1_text": "mckisphere .",
+     "chosen_text": "mckisphere .",
+     "chosen": "MCKISPHERE",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "mckisphere .",
+       0.46688571716117505,
+       "MCKISPHERE"
+      ],
+      [
+       "mckishage",
+       0.36040787637002886,
+       "MCKISHAGE"
+      ],
+      [
+       "mckishment",
+       0.3366381090160529,
+       "MCKISHMENT"
+      ],
+      [
+       "mokership",
+       0.296165232118543,
+       "MOKERSHIP"
+      ],
+      [
+       "makership",
+       0.2583971807150112,
+       "MAKERSHIP"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SHARANYA",
+     "top1_text": "IJL. Sharanga",
+     "chosen_text": "IJL. Sharanga",
+     "chosen": "IJL. SHARANGA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.36363636363636365,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "IJL. Sharanga",
+       0.42939136417031054,
+       "IJL. SHARANGA"
+      ],
+      [
+       "IJI. Sharanga",
+       0.31446379170367467,
+       "IJI. SHARANGA"
+      ],
+      [
+       "IJL. Sharanya",
+       0.2977793758315849,
+       "IJL. SHARANYA"
+      ],
+      [
+       "IJL. shortage",
+       0.2848429865507273,
+       "IJL. SHORTAGE"
+      ],
+      [
+       "IJL. shortage .",
+       0.2762054996142521,
+       "IJL. SHORTAGE"
+      ]
+     ]
+    },
+    {
+     "gt": "K. NAVDEEP",
+     "top1_text": "K. Navdeep",
+     "chosen_text": "K. Navdeep",
+     "chosen": "K. NAVDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Navdeep",
+       0.28594088883235025,
+       "K. NAVDEEP"
+      ],
+      [
+       "K. Navydeep",
+       0.2765806525694545,
+       "K. NAVYDEEP"
+      ],
+      [
+       "KC. Navydeep",
+       0.23862163227557012,
+       "KC. NAVYDEEP"
+      ],
+      [
+       "K. Navdeep .",
+       0.22922306782714186,
+       "K. NAVDEEP"
+      ],
+      [
+       "K. Navydeep .",
+       0.20998979105942683,
+       "K. NAVYDEEP"
+      ]
+     ]
+    }
+   ],
+   "raw/name": [
+    {
+     "gt": "N. RAJESH",
+     "top1_text": "n. Rajesh",
+     "chosen_text": "n. Rajesh",
+     "chosen": "N. RAJESH",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "n. Rajesh",
+       0.7444399188733825,
+       "N. RAJESH"
+      ],
+      [
+       "n Rajesh",
+       0.6249049157952309,
+       "N RAJESH"
+      ],
+      [
+       "n majesh .",
+       0.5739303751806295,
+       "N MAJESH"
+      ],
+      [
+       "nrajesh .",
+       0.5664808578389962,
+       "NRAJESH"
+      ],
+      [
+       "n. Rajesh .",
+       0.5661683487168568,
+       "N. RAJESH"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SURESH",
+     "top1_text": "nyspresh .",
+     "chosen_text": "nyspresh .",
+     "chosen": "NYSPRESH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.4444444444444444,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "nyspresh .",
+       0.516036847832463,
+       "NYSPRESH"
+      ],
+      [
+       "ny.spresh .",
+       0.428045737361262,
+       "NY.SPRESH"
+      ],
+      [
+       "nyscopegh",
+       0.3748220829462337,
+       "NYSCOPEGH"
+      ],
+      [
+       "nyscough .",
+       0.3478334639804608,
+       "NYSCOUGH"
+      ],
+      [
+       "nyspograph",
+       0.29998089963747476,
+       "NYSPOGRAPH"
+      ]
+     ]
+    },
+    {
+     "gt": "V. CHITRA",
+     "top1_text": "V. Chitra",
+     "chosen_text": "V. Chitra",
+     "chosen": "V. CHITRA",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "V. Chitra",
+       0.6321374003630706,
+       "V. CHITRA"
+      ],
+      [
+       "V. Chitra .",
+       0.5520969730373539,
+       "V. CHITRA"
+      ],
+      [
+       "V. Chitsra",
+       0.5396535255061472,
+       "V. CHITSRA"
+      ],
+      [
+       "V. Chitsa.",
+       0.5292334093282975,
+       "V. CHITSA"
+      ],
+      [
+       "V. Chitsa .",
+       0.52102915116558,
+       "V. CHITSA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. ARUNA",
+     "top1_text": "K. Arcuna",
+     "chosen_text": "K. Arcuna",
+     "chosen": "K. ARCUNA",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Arcuna",
+       0.9174738984258184,
+       "K. ARCUNA"
+      ],
+      [
+       "K. Aruna",
+       0.6620452476124822,
+       "K. ARUNA"
+      ],
+      [
+       "K. Arcina",
+       0.44234372246914816,
+       "K. ARCINA"
+      ],
+      [
+       "K Aruna",
+       0.40485577121758437,
+       "K ARUNA"
+      ],
+      [
+       "K. Avena",
+       0.38229332296593127,
+       "K. AVENA"
+      ]
+     ]
+    },
+    {
+     "gt": "V. SUVERCHALA",
+     "top1_text": "was overchags",
+     "chosen_text": "was overchags",
+     "chosen": "WAS OVERCHAGS",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5384615384615384,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "was overchags",
+       0.18072750398879636,
+       "WAS OVERCHAGS"
+      ],
+      [
+       "was overchalge",
+       0.15582210728723103,
+       "WAS OVERCHALGE"
+      ],
+      [
+       "was overchology",
+       0.1550286225730374,
+       "WAS OVERCHOLOGY"
+      ],
+      [
+       "was overcholds",
+       0.1436618229811163,
+       "WAS OVERCHOLDS"
+      ],
+      [
+       "was switching",
+       0.13143065640553486,
+       "WAS SWITCHING"
+      ]
+     ]
+    },
+    {
+     "gt": "E. RENUKA",
+     "top1_text": "E. Renceka",
+     "chosen_text": "E. Renceka",
+     "chosen": "E. RENCEKA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2222222222222222,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "E. Renceka",
+       0.6980240512223516,
+       "E. RENCEKA"
+      ],
+      [
+       "E. Repreka",
+       0.677774971286829,
+       "E. REPREKA"
+      ],
+      [
+       "E. Renueka",
+       0.6637932058137136,
+       "E. RENUEKA"
+      ],
+      [
+       "E. Repucka",
+       0.6344683617131472,
+       "E. REPUCKA"
+      ]
+     ]
+    },
+    {
+     "gt": "J. VASUDEV",
+     "top1_text": "I. Vasudev .",
+     "chosen_text": "I. Vasudev .",
+     "chosen": "I. VASUDEV",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "I. Vasudev .",
+       0.8285783381562831,
+       "I. VASUDEV"
+      ],
+      [
+       "I . Vasudev .",
+       0.619293950234447,
+       "I . VASUDEV"
+      ],
+      [
+       "Iwasudev .",
+       0.5797019210998494,
+       "IWASUDEV"
+      ],
+      [
+       "Iravasudev .",
+       0.5567813123280992,
+       "IRAVASUDEV"
+      ],
+      [
+       "I. Vasudevi",
+       0.5382898750334671,
+       "I. VASUDEVI"
+      ]
+     ]
+    },
+    {
+     "gt": "G. VENUGOPAL",
+     "top1_text": "Gavengopal .",
+     "chosen_text": "Gavengopal .",
+     "chosen": "GAVENGOPAL",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Gavengopal .",
+       0.5518119356815558,
+       "GAVENGOPAL"
+      ],
+      [
+       "Gravenggopal .",
+       0.5027636081159134,
+       "GRAVENGGOPAL"
+      ],
+      [
+       "Gravenugal .",
+       0.4430638290336968,
+       "GRAVENUGAL"
+      ],
+      [
+       "Green appeal .",
+       0.35666925830695423,
+       "GREEN APPEAL"
+      ],
+      [
+       "Gravenggopol .",
+       0.3510214237784047,
+       "GRAVENGGOPOL"
+      ]
+     ]
+    },
+    {
+     "gt": "S. DAMAYANTHI",
+     "top1_text": "S. Daydayanthi",
+     "chosen_text": "S. Daydayanthi",
+     "chosen": "S. DAYDAYANTHI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.15384615384615385,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "S. Daydayanthi",
+       0.7821333625317378,
+       "S. DAYDAYANTHI"
+      ],
+      [
+       "S. Daymayanthi",
+       0.6548134440105848,
+       "S. DAYMAYANTHI"
+      ],
+      [
+       "S. Daydayarthi",
+       0.5996134511765625,
+       "S. DAYDAYARTHI"
+      ]
+     ]
+    },
+    {
+     "gt": "L. CHINMAYI",
+     "top1_text": "Le Chinang yi",
+     "chosen_text": "Le Chinang yi",
+     "chosen": "LE CHINANG YI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Le Chinang yi",
+       0.5522478747452287,
+       "LE CHINANG YI"
+      ],
+      [
+       "Le Chimang yi",
+       0.520112137231906,
+       "LE CHIMANG YI"
+      ],
+      [
+       "Le Chinong yi",
+       0.5193917370408834,
+       "LE CHINONG YI"
+      ],
+      [
+       "Le Chinouayi",
+       0.4978879413078118,
+       "LE CHINOUAYI"
+      ],
+      [
+       "Le Chimong yi",
+       0.48979078616315175,
+       "LE CHIMONG YI"
+      ]
+     ]
+    },
+    {
+     "gt": "K. SANDEEP",
+     "top1_text": "K. Sandeep",
+     "chosen_text": "K. Sandeep",
+     "chosen": "K. SANDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Sandeep",
+       0.6047161605989109,
+       "K. SANDEEP"
+      ],
+      [
+       "Kisanderp",
+       0.44642359022267164,
+       "KISANDERP"
+      ],
+      [
+       "Kisaydeep",
+       0.44211026273527393,
+       "KISAYDEEP"
+      ],
+      [
+       "kisaydeep",
+       0.42746335421583426,
+       "KISAYDEEP"
+      ],
+      [
+       "kisanderp",
+       0.4264000217599507,
+       "KISANDERP"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KIRAN",
+     "top1_text": "yn. Kieran",
+     "chosen_text": "yn. Kieran",
+     "chosen": "YN. KIERAN",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.375,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "yn. Kieran",
+       0.519713027283147,
+       "YN. KIERAN"
+      ],
+      [
+       "my. Kieran",
+       0.40784610560011775,
+       "MY. KIERAN"
+      ],
+      [
+       "my . Kieran",
+       0.3660514438164346,
+       "MY . KIERAN"
+      ],
+      [
+       "my African",
+       0.3305335602430766,
+       "MY AFRICAN"
+      ],
+      [
+       "yn.kjivan",
+       0.3260261758031518,
+       "YN.KJIVAN"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KISHORE",
+     "top1_text": "mckisphere .",
+     "chosen_text": "mckisphere .",
+     "chosen": "MCKISPHERE",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "mckisphere .",
+       0.46003696748470674,
+       "MCKISPHERE"
+      ],
+      [
+       "makshire .",
+       0.4354834566240365,
+       "MAKSHIRE"
+      ],
+      [
+       "spokane .",
+       0.40975933854325614,
+       "SPOKANE"
+      ],
+      [
+       "mckishing .",
+       0.2954438996636998,
+       "MCKISHING"
+      ],
+      [
+       "mckishing",
+       0.2546719844673456,
+       "MCKISHING"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SHARANYA",
+     "top1_text": "plishgranga",
+     "chosen_text": "plishgranga",
+     "chosen": "PLISHGRANGA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "plishgranga",
+       0.2900364994685429,
+       "PLISHGRANGA"
+      ],
+      [
+       "plochananga",
+       0.2787517291457457,
+       "PLOCHANANGA"
+      ],
+      [
+       "plochanauga",
+       0.2607117605668708,
+       "PLOCHANAUGA"
+      ],
+      [
+       "phis homauga .",
+       0.24296515495446377,
+       "PHIS HOMAUGA"
+      ],
+      [
+       "phis homauga",
+       0.20576815284350444,
+       "PHIS HOMAUGA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. NAVDEEP",
+     "top1_text": "KNANDeep",
+     "chosen_text": "KNANDeep",
+     "chosen": "KNANDEEP",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.3,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "KNANDeep",
+       0.5003920233868022,
+       "KNANDEEP"
+      ],
+      [
+       "KNaudeep",
+       0.4515515396403964,
+       "KNAUDEEP"
+      ],
+      [
+       "K. Navdeep",
+       0.4415866987083837,
+       "K. NAVDEEP"
+      ],
+      [
+       "Knaudeep",
+       0.43924065288376235,
+       "KNAUDEEP"
+      ]
+     ]
+    }
+   ],
+   "clean/name": [
+    {
+     "gt": "N. RAJESH",
+     "top1_text": "nrajesh .",
+     "chosen_text": "nrajesh .",
+     "chosen": "NRAJESH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "nrajesh .",
+       0.8722279924778429,
+       "NRAJESH"
+      ],
+      [
+       "nrajesh",
+       0.7898535123310729,
+       "NRAJESH"
+      ],
+      [
+       "n Rajesh",
+       0.6210182173718103,
+       "N RAJESH"
+      ],
+      [
+       "n majesh .",
+       0.3844562480121275,
+       "N MAJESH"
+      ],
+      [
+       "nnajesh .",
+       0.37801907335290685,
+       "NNAJESH"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SURESH",
+     "top1_text": "n.spregh .",
+     "chosen_text": "n.spregh .",
+     "chosen": "N.SPREGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "n.spregh .",
+       0.563380605279451,
+       "N.SPREGH"
+      ],
+      [
+       "N.spregh .",
+       0.5573303922161558,
+       "N.SPREGH"
+      ],
+      [
+       "N. Squaregh .",
+       0.4520769752659285,
+       "N. SQUAREGH"
+      ],
+      [
+       "N.spregh",
+       0.4427162689804689,
+       "N.SPREGH"
+      ],
+      [
+       "n.spregh",
+       0.41248187402196385,
+       "N.SPREGH"
+      ]
+     ]
+    },
+    {
+     "gt": "V. CHITRA",
+     "top1_text": "V. Chitra",
+     "chosen_text": "V. Chitra",
+     "chosen": "V. CHITRA",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "V. Chitra",
+       0.6918853965396428,
+       "V. CHITRA"
+      ],
+      [
+       "v. Chitra",
+       0.6890320529690591,
+       "V. CHITRA"
+      ],
+      [
+       "VI. Chitra",
+       0.6338866398134191,
+       "VI. CHITRA"
+      ],
+      [
+       "vt. Chitra",
+       0.6227392306034845,
+       "VT. CHITRA"
+      ],
+      [
+       "V. Chitva",
+       0.3807615043340244,
+       "V. CHITVA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. ARUNA",
+     "top1_text": "K. Arcuna",
+     "chosen_text": "K. Arcuna",
+     "chosen": "K. ARCUNA",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Arcuna",
+       0.8979150635268591,
+       "K. ARCUNA"
+      ],
+      [
+       "Karcuna",
+       0.5599948976252075,
+       "KARCUNA"
+      ],
+      [
+       "K. Aruna",
+       0.525882745126034,
+       "K. ARUNA"
+      ],
+      [
+       "K.arcuna",
+       0.4585776184507761,
+       "K.ARCUNA"
+      ],
+      [
+       "K Aruna",
+       0.3731043337073105,
+       "K ARUNA"
+      ]
+     ]
+    },
+    {
+     "gt": "V. SUVERCHALA",
+     "top1_text": "V. Sovercholog",
+     "chosen_text": "V. Sovercholog",
+     "chosen": "V. SOVERCHOLOG",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3076923076923077,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "V. Sovercholog",
+       0.3470585601173972,
+       "V. SOVERCHOLOG"
+      ],
+      [
+       "U.S overchology",
+       0.34329554318858047,
+       "U.S OVERCHOLOGY"
+      ],
+      [
+       "U.S overcholog",
+       0.3345608940968042,
+       "U.S OVERCHOLOG"
+      ],
+      [
+       "U.S overchags",
+       0.33258251926946064,
+       "U.S OVERCHAGS"
+      ],
+      [
+       "V. Supercholog",
+       0.28751102984731874,
+       "V. SUPERCHOLOG"
+      ]
+     ]
+    },
+    {
+     "gt": "E. RENUKA",
+     "top1_text": "E. Renceka",
+     "chosen_text": "E. Renceka",
+     "chosen": "E. RENCEKA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2222222222222222,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "E. Renceka",
+       0.7565347745017512,
+       "E. RENCEKA"
+      ],
+      [
+       "E. Renueka",
+       0.738325139918432,
+       "E. RENUEKA"
+      ],
+      [
+       "E. Repreka",
+       0.6512701131729692,
+       "E. REPREKA"
+      ],
+      [
+       "E. Reneka",
+       0.6013031007885058,
+       "E. RENEKA"
+      ],
+      [
+       "E. Renewa",
+       0.5053257039794457,
+       "E. RENEWA"
+      ]
+     ]
+    },
+    {
+     "gt": "J. VASUDEV",
+     "top1_text": "I. Vasudev .",
+     "chosen_text": "I. Vasudev .",
+     "chosen": "I. VASUDEV",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "I. Vasudev .",
+       0.6405522484274503,
+       "I. VASUDEV"
+      ],
+      [
+       "I. Yasudev .",
+       0.6309494277740759,
+       "I. YASUDEV"
+      ],
+      [
+       "To Vasudev .",
+       0.5752290443590584,
+       "TO VASUDEV"
+      ],
+      [
+       "To Yasudev .",
+       0.5531952343746118,
+       "TO YASUDEV"
+      ],
+      [
+       "T. Yasudev .",
+       0.5405890430840626,
+       "T. YASUDEV"
+      ]
+     ]
+    },
+    {
+     "gt": "G. VENUGOPAL",
+     "top1_text": "govenagopal .",
+     "chosen_text": "govenagopal .",
+     "chosen": "GOVENAGOPAL",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "govenagopal .",
+       0.44353402049016877,
+       "GOVENAGOPAL"
+      ],
+      [
+       "govenugal .",
+       0.3786192753978856,
+       "GOVENUGAL"
+      ],
+      [
+       "Government General .",
+       0.33013091337923484,
+       "GOVERNMENT GENERAL"
+      ],
+      [
+       "government",
+       0.24035885942448226,
+       "GOVERNMENT"
+      ],
+      [
+       "Gavennagopal",
+       0.2341062996482009,
+       "GAVENNAGOPAL"
+      ]
+     ]
+    },
+    {
+     "gt": "S. DAMAYANTHI",
+     "top1_text": "S. Dannayanthi",
+     "chosen_text": "S. Dannayanthi",
+     "chosen": "S. DANNAYANTHI",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.15384615384615385,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "S. Dannayanthi",
+       0.8688371041820948,
+       "S. DANNAYANTHI"
+      ],
+      [
+       "S. Damayanthi",
+       0.7261421821257873,
+       "S. DAMAYANTHI"
+      ]
+     ]
+    },
+    {
+     "gt": "L. CHINMAYI",
+     "top1_text": "Le Chinangui",
+     "chosen_text": "Le Chinangui",
+     "chosen": "LE CHINANGUI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Le Chinangui",
+       0.5070779097315009,
+       "LE CHINANGUI"
+      ],
+      [
+       "Le Chinagui",
+       0.5059580721096611,
+       "LE CHINAGUI"
+      ],
+      [
+       "Le Chinouayi",
+       0.47821938832749405,
+       "LE CHINOUAYI"
+      ],
+      [
+       "Le Chinemayi",
+       0.475083150242141,
+       "LE CHINEMAYI"
+      ],
+      [
+       "Le Chinouagui",
+       0.46392580458053634,
+       "LE CHINOUAGUI"
+      ]
+     ]
+    },
+    {
+     "gt": "K. SANDEEP",
+     "top1_text": "K. Sandeep",
+     "chosen_text": "K. Sandeep",
+     "chosen": "K. SANDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Sandeep",
+       0.9328056171024791,
+       "K. SANDEEP"
+      ],
+      [
+       "k. Sandeep",
+       0.5799347854804449,
+       "K. SANDEEP"
+      ],
+      [
+       "ko. Sandeep",
+       0.4524131962870487,
+       "KO. SANDEEP"
+      ],
+      [
+       "ko Sandeep",
+       0.38226953464422503,
+       "KO SANDEEP"
+      ],
+      [
+       "Kisandeep",
+       0.32497570904332546,
+       "KISANDEEP"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KIRAN",
+     "top1_text": "m. Kieran",
+     "chosen_text": "m. Kieran",
+     "chosen": "M. KIERAN",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "m. Kieran",
+       0.5701539771652913,
+       "M. KIERAN"
+      ],
+      [
+       "MR. Kipan",
+       0.5666712900567679,
+       "MR. KIPAN"
+      ],
+      [
+       "M. Kiran",
+       0.5219535995921596,
+       "M. KIRAN"
+      ],
+      [
+       "m. Kiran",
+       0.4898790469895489,
+       "M. KIRAN"
+      ],
+      [
+       "M. Kijvan",
+       0.458765409714012,
+       "M. KIJVAN"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KISHORE",
+     "top1_text": "mckisphere .",
+     "chosen_text": "mckisphere .",
+     "chosen": "MCKISPHERE",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "mckisphere .",
+       0.6330972112233076,
+       "MCKISPHERE"
+      ],
+      [
+       "mckishore .",
+       0.5159683846367782,
+       "MCKISHORE"
+      ],
+      [
+       "makshire .",
+       0.46984807510733523,
+       "MAKSHIRE"
+      ],
+      [
+       "mckis hope .",
+       0.4284132130721525,
+       "MCKIS HOPE"
+      ],
+      [
+       "mckishment",
+       0.3384970864930561,
+       "MCKISHMENT"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SHARANYA",
+     "top1_text": "N. Shananga",
+     "chosen_text": "N. Shananga",
+     "chosen": "N. SHANANGA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.18181818181818182,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "N. Shananga",
+       0.5522661437262145,
+       "N. SHANANGA"
+      ],
+      [
+       "N. Shananya",
+       0.45156015238465147,
+       "N. SHANANYA"
+      ],
+      [
+       "N shavanga",
+       0.4160178073224457,
+       "N SHAVANGA"
+      ],
+      [
+       "Nshavanga",
+       0.4119429606602866,
+       "NSHAVANGA"
+      ],
+      [
+       "Nthananga",
+       0.3911136401075832,
+       "NTHANANGA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. NAVDEEP",
+     "top1_text": "K. Navdeep",
+     "chosen_text": "K. Navdeep",
+     "chosen": "K. NAVDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Navdeep",
+       0.5585042743787135,
+       "K. NAVDEEP"
+      ],
+      [
+       "KNauleep",
+       0.5314536952218604,
+       "KNAULEEP"
+      ],
+      [
+       "KNaupleep",
+       0.4534207659287806,
+       "KNAUPLEEP"
+      ],
+      [
+       "K. Navydeep",
+       0.42642325208827525,
+       "K. NAVYDEEP"
+      ],
+      [
+       "Knaykeep .",
+       0.41090001369700946,
+       "KNAYKEEP"
+      ]
+     ]
+    }
+   ],
+   "pen-clean/name": [
+    {
+     "gt": "N. RAJESH",
+     "top1_text": "nrajesh .",
+     "chosen_text": "nrajesh .",
+     "chosen": "NRAJESH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "nrajesh .",
+       0.8722279924778429,
+       "NRAJESH"
+      ],
+      [
+       "nrajesh",
+       0.7898535123310729,
+       "NRAJESH"
+      ],
+      [
+       "n Rajesh",
+       0.6210182173718103,
+       "N RAJESH"
+      ],
+      [
+       "n majesh .",
+       0.3844562480121275,
+       "N MAJESH"
+      ],
+      [
+       "nnajesh .",
+       0.37801907335290685,
+       "NNAJESH"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SURESH",
+     "top1_text": "NY.sburgh .",
+     "chosen_text": "NY.sburgh .",
+     "chosen": "NY.SBURGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5555555555555556,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "NY.sburgh .",
+       0.4368108055225275,
+       "NY.SBURGH"
+      ],
+      [
+       "NY. Szovezh",
+       0.43221705638002134,
+       "NY. SZOVEZH"
+      ],
+      [
+       "NY. Spreech",
+       0.34798052988135236,
+       "NY. SPREECH"
+      ],
+      [
+       "NY. Spough",
+       0.3365201463427168,
+       "NY. SPOUGH"
+      ],
+      [
+       "NY.sburgh",
+       0.3013978485475014,
+       "NY.SBURGH"
+      ]
+     ]
+    },
+    {
+     "gt": "V. CHITRA",
+     "top1_text": "V. Chebra",
+     "chosen_text": "V. Chebra",
+     "chosen": "V. CHEBRA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2222222222222222,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "V. Chebra",
+       0.6241422974002306,
+       "V. CHEBRA"
+      ],
+      [
+       "V. Chetra .",
+       0.6025849371694147,
+       "V. CHETRA"
+      ],
+      [
+       "V. Chetra",
+       0.546245160170347,
+       "V. CHETRA"
+      ],
+      [
+       "V. Chebra .",
+       0.5396769749251298,
+       "V. CHEBRA"
+      ],
+      [
+       "V. Chitsa",
+       0.5313624096353047,
+       "V. CHITSA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. ARUNA",
+     "top1_text": "K. Arcuna",
+     "chosen_text": "K. Arcuna",
+     "chosen": "K. ARCUNA",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Arcuna",
+       0.9054421751985451,
+       "K. ARCUNA"
+      ],
+      [
+       "K. Aruna",
+       0.6402079965452777,
+       "K. ARUNA"
+      ],
+      [
+       "K. Avena",
+       0.5581679192432843,
+       "K. AVENA"
+      ],
+      [
+       "K.Arena",
+       0.41888540307925626,
+       "K.ARENA"
+      ],
+      [
+       "K. Arena",
+       0.3816998323182631,
+       "K. ARENA"
+      ]
+     ]
+    },
+    {
+     "gt": "V. SUVERCHALA",
+     "top1_text": "U. Souvernagh",
+     "chosen_text": "U. Souvernagh",
+     "chosen": "U. SOUVERNAGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.46153846153846156,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "U. Souvernagh",
+       0.6209934174349433,
+       "U. SOUVERNAGH"
+      ],
+      [
+       "U. Souvernals",
+       0.5820796719054491,
+       "U. SOUVERNALS"
+      ],
+      [
+       "U. Souvernald",
+       0.5492774392321956,
+       "U. SOUVERNALD"
+      ],
+      [
+       "U. Souperchaug",
+       0.531385087033256,
+       "U. SOUPERCHAUG"
+      ],
+      [
+       "U. Souyerchaug",
+       0.5234016996207004,
+       "U. SOUYERCHAUG"
+      ]
+     ]
+    },
+    {
+     "gt": "E. RENUKA",
+     "top1_text": "E. Renuka",
+     "chosen_text": "E. Renuka",
+     "chosen": "E. RENUKA",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "E. Renuka",
+       0.8619664996406299,
+       "E. RENUKA"
+      ],
+      [
+       "E. Renueka",
+       0.7800490568347124,
+       "E. RENUEKA"
+      ],
+      [
+       "E. Renewa",
+       0.5512504180127137,
+       "E. RENEWA"
+      ],
+      [
+       "E. Roneka",
+       0.5198738553807545,
+       "E. RONEKA"
+      ],
+      [
+       "E. Renuka .",
+       0.4791386727680123,
+       "E. RENUKA"
+      ]
+     ]
+    },
+    {
+     "gt": "J. VASUDEV",
+     "top1_text": "T. Yasudev",
+     "chosen_text": "T. Yasudev",
+     "chosen": "T. YASUDEV",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "T. Yasudev",
+       0.8138383513761505,
+       "T. YASUDEV"
+      ],
+      [
+       "T. Vasudev",
+       0.5879383200258602,
+       "T. VASUDEV"
+      ],
+      [
+       "To Yasudev",
+       0.5862459694806971,
+       "TO YASUDEV"
+      ],
+      [
+       "I. Yasudev",
+       0.5738823478719799,
+       "I. YASUDEV"
+      ],
+      [
+       "To Vasudev",
+       0.4596332979247778,
+       "TO VASUDEV"
+      ]
+     ]
+    },
+    {
+     "gt": "G. VENUGOPAL",
+     "top1_text": "govenagopal .",
+     "chosen_text": "govenagopal .",
+     "chosen": "GOVENAGOPAL",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "govenagopal .",
+       0.44353402049016877,
+       "GOVENAGOPAL"
+      ],
+      [
+       "govenugal .",
+       0.3786192753978856,
+       "GOVENUGAL"
+      ],
+      [
+       "Government General .",
+       0.33013091337923484,
+       "GOVERNMENT GENERAL"
+      ],
+      [
+       "government",
+       0.24035885942448226,
+       "GOVERNMENT"
+      ],
+      [
+       "Gavennagopal",
+       0.2341062996482009,
+       "GAVENNAGOPAL"
+      ]
+     ]
+    },
+    {
+     "gt": "S. DAMAYANTHI",
+     "top1_text": "S. Damayanthi",
+     "chosen_text": "S. Damayanthi",
+     "chosen": "S. DAMAYANTHI",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "S. Damayanthi",
+       0.9079588674454047,
+       "S. DAMAYANTHI"
+      ],
+      [
+       "S. Damayanthi .",
+       0.6264741346903008,
+       "S. DAMAYANTHI"
+      ]
+     ]
+    },
+    {
+     "gt": "L. CHINMAYI",
+     "top1_text": "Le Chinangui",
+     "chosen_text": "Le Chinangui",
+     "chosen": "LE CHINANGUI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Le Chinangui",
+       0.6312668774384034,
+       "LE CHINANGUI"
+      ],
+      [
+       "Le Chinang yi",
+       0.6188652827119437,
+       "LE CHINANG YI"
+      ],
+      [
+       "Le Chinangyi",
+       0.5880137041897352,
+       "LE CHINANGYI"
+      ],
+      [
+       "Le Chinenayi",
+       0.5607462125858254,
+       "LE CHINENAYI"
+      ],
+      [
+       "Le Chimangui",
+       0.5296929005246851,
+       "LE CHIMANGUI"
+      ]
+     ]
+    },
+    {
+     "gt": "K. SANDEEP",
+     "top1_text": "K. Sandeep",
+     "chosen_text": "K. Sandeep",
+     "chosen": "K. SANDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Sandeep",
+       0.9631801964378747,
+       "K. SANDEEP"
+      ],
+      [
+       "K Sandeep",
+       0.5209770111578136,
+       "K SANDEEP"
+      ],
+      [
+       "k. Sandeep",
+       0.4135842490196936,
+       "K. SANDEEP"
+      ],
+      [
+       "Ko. Sandeep",
+       0.38805699346647854,
+       "KO. SANDEEP"
+      ],
+      [
+       "Ko Sandeep",
+       0.32516799439999144,
+       "KO SANDEEP"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KIRAN",
+     "top1_text": "M.K. van",
+     "chosen_text": "M.K. van",
+     "chosen": "M.K. VAN",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.375,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "M.K. van",
+       0.7408247911544399,
+       "M.K. VAN"
+      ],
+      [
+       "M. K. van",
+       0.663798725176234,
+       "M. K. VAN"
+      ],
+      [
+       "M.K. Van",
+       0.6399811411321701,
+       "M.K. VAN"
+      ],
+      [
+       "M. K. Van",
+       0.5354766327992563,
+       "M. K. VAN"
+      ],
+      [
+       "M. Kieran",
+       0.4886797641692099,
+       "M. KIERAN"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KISHORE",
+     "top1_text": "ppokane .",
+     "chosen_text": "ppokane .",
+     "chosen": "PPOKANE",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.9,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "ppokane .",
+       0.45155678801187504,
+       "PPOKANE"
+      ],
+      [
+       "spokane .",
+       0.4180215202425308,
+       "SPOKANE"
+      ],
+      [
+       "PP. Ki shape .",
+       0.39398039804900187,
+       "PP. KI SHAPE"
+      ],
+      [
+       "PP. Kishane",
+       0.3409472883244238,
+       "PP. KISHANE"
+      ],
+      [
+       "PP. Kishore",
+       0.3350145088601665,
+       "PP. KISHORE"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SHARANYA",
+     "top1_text": "N. Shananga",
+     "chosen_text": "N. Shananga",
+     "chosen": "N. SHANANGA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.18181818181818182,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "N. Shananga",
+       0.7000536196128015,
+       "N. SHANANGA"
+      ],
+      [
+       "N. Shananya",
+       0.6404279658565364,
+       "N. SHANANYA"
+      ],
+      [
+       "N. Shananya .",
+       0.35879095643116515,
+       "N. SHANANYA"
+      ],
+      [
+       "N. Shananga .",
+       0.35737776303523006,
+       "N. SHANANGA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. NAVDEEP",
+     "top1_text": "K. Navdeep",
+     "chosen_text": "K. Navdeep",
+     "chosen": "K. NAVDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Navdeep",
+       0.8453660177480369,
+       "K. NAVDEEP"
+      ],
+      [
+       "K. Navdeep .",
+       0.6579239998186895,
+       "K. NAVDEEP"
+      ],
+      [
+       "K. Navleep",
+       0.5160711751175496,
+       "K. NAVLEEP"
+      ],
+      [
+       "K. Navkeep .",
+       0.5120185146846274,
+       "K. NAVKEEP"
+      ],
+      [
+       "K. Navkeep",
+       0.396504423966282,
+       "K. NAVKEEP"
+      ]
+     ]
+    }
+   ],
+   "raw/free": [
+    {
+     "gt": "N. RAJESH",
+     "top1_text": "n. Rajesh",
+     "chosen_text": "n. Rajesh",
+     "chosen": "N. RAJESH",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "n. Rajesh",
+       0.7444399188733825,
+       "N. RAJESH"
+      ],
+      [
+       "n Rajesh",
+       0.6249049157952309,
+       "N RAJESH"
+      ],
+      [
+       "n majesh .",
+       0.5739303751806295,
+       "N MAJESH"
+      ],
+      [
+       "nrajesh .",
+       0.5664808578389962,
+       "NRAJESH"
+      ],
+      [
+       "n. Rajesh .",
+       0.5661683487168568,
+       "N. RAJESH"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SURESH",
+     "top1_text": "ny-spresh .",
+     "chosen_text": "ny-spresh .",
+     "chosen": "NY-SPRESH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.4444444444444444,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "ny-spresh .",
+       0.8006203222487633,
+       "NY-SPRESH"
+      ],
+      [
+       "ny-spyegh .",
+       0.6424517024011711,
+       "NY-SPYEGH"
+      ],
+      [
+       "ny-spreyh .",
+       0.5767943179058905,
+       "NY-SPREYH"
+      ],
+      [
+       "ny-strength .",
+       0.5453718519640826,
+       "NY-STRENGTH"
+      ],
+      [
+       "nyspresh .",
+       0.516036847832463,
+       "NYSPRESH"
+      ]
+     ]
+    },
+    {
+     "gt": "V. CHITRA",
+     "top1_text": "V. Chitra",
+     "chosen_text": "V. Chitra",
+     "chosen": "V. CHITRA",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "V. Chitra",
+       0.6321374003630706,
+       "V. CHITRA"
+      ],
+      [
+       "V. Chitra .",
+       0.5520969730373539,
+       "V. CHITRA"
+      ],
+      [
+       "V. Chitsra",
+       0.5396535255061472,
+       "V. CHITSRA"
+      ],
+      [
+       "V. Chitsa.",
+       0.5292334093282975,
+       "V. CHITSA"
+      ],
+      [
+       "V. Chitsa .",
+       0.52102915116558,
+       "V. CHITSA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. ARUNA",
+     "top1_text": "K. Arcuna",
+     "chosen_text": "K. Arcuna",
+     "chosen": "K. ARCUNA",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Arcuna",
+       0.9174738984258184,
+       "K. ARCUNA"
+      ],
+      [
+       "K. Aruna",
+       0.6620452476124822,
+       "K. ARUNA"
+      ],
+      [
+       "K. Arcina",
+       0.44234372246914816,
+       "K. ARCINA"
+      ],
+      [
+       "K_ Arcuna",
+       0.4082147315171622,
+       "K_ ARCUNA"
+      ],
+      [
+       "K Aruna",
+       0.40485577121758437,
+       "K ARUNA"
+      ]
+     ]
+    },
+    {
+     "gt": "V. SUVERCHALA",
+     "top1_text": "# so yesterday",
+     "chosen_text": "# so yesterday",
+     "chosen": "# SO YESTERDAY",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.8461538461538461,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "# so yesterday",
+       0.3978915791207882,
+       "# SO YESTERDAY"
+      ],
+      [
+       "# so very ever change",
+       0.394970959124845,
+       "# SO VERY EVER CHANGE"
+      ],
+      [
+       "# so , is your change",
+       0.35395628996591955,
+       "# SO , IS YOUR CHANGE"
+      ],
+      [
+       "# so very ever enough",
+       0.31984018668773995,
+       "# SO VERY EVER ENOUGH"
+      ],
+      [
+       "\" Sioux is over-charges",
+       0.310399034049882,
+       "\" SIOUX IS OVER-CHARGES"
+      ]
+     ]
+    },
+    {
+     "gt": "E. RENUKA",
+     "top1_text": "E. Renceka",
+     "chosen_text": "E. Renceka",
+     "chosen": "E. RENCEKA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2222222222222222,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "E. Renceka",
+       0.6980240512223516,
+       "E. RENCEKA"
+      ],
+      [
+       "E. Repreka",
+       0.677774971286829,
+       "E. REPREKA"
+      ],
+      [
+       "E. Renueka",
+       0.6637932058137136,
+       "E. RENUEKA"
+      ],
+      [
+       "E. Repucka",
+       0.6344683617131472,
+       "E. REPUCKA"
+      ]
+     ]
+    },
+    {
+     "gt": "J. VASUDEV",
+     "top1_text": "I. Vasudev .",
+     "chosen_text": "I. Vasudev .",
+     "chosen": "I. VASUDEV",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "I. Vasudev .",
+       0.8285783381562831,
+       "I. VASUDEV"
+      ],
+      [
+       "I- Vasudev .",
+       0.7711771613366128,
+       "I- VASUDEV"
+      ],
+      [
+       "I. Vasudevi .",
+       0.6412670690682111,
+       "I. VASUDEVI"
+      ],
+      [
+       "I- Vasudevi .",
+       0.6350302155806533,
+       "I- VASUDEVI"
+      ],
+      [
+       "I . Vasudev .",
+       0.619293950234447,
+       "I . VASUDEV"
+      ]
+     ]
+    },
+    {
+     "gt": "G. VENUGOPAL",
+     "top1_text": "Gavengopal .",
+     "chosen_text": "Gavengopal .",
+     "chosen": "GAVENGOPAL",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Gavengopal .",
+       0.5518119356815558,
+       "GAVENGOPAL"
+      ],
+      [
+       "Gravenggopal .",
+       0.5027636081159134,
+       "GRAVENGGOPAL"
+      ],
+      [
+       "Gravenugal .",
+       0.4430638290336968,
+       "GRAVENUGAL"
+      ],
+      [
+       "Green appeal .",
+       0.35666925830695423,
+       "GREEN APPEAL"
+      ],
+      [
+       "Gavengopal",
+       0.28445001424858274,
+       "GAVENGOPAL"
+      ]
+     ]
+    },
+    {
+     "gt": "S. DAMAYANTHI",
+     "top1_text": "S. Daydayanthi",
+     "chosen_text": "S. Daydayanthi",
+     "chosen": "S. DAYDAYANTHI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.15384615384615385,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "S. Daydayanthi",
+       0.7821333625317378,
+       "S. DAYDAYANTHI"
+      ],
+      [
+       "S. Daymayanthi",
+       0.6548134440105848,
+       "S. DAYMAYANTHI"
+      ],
+      [
+       "S. Daydayarthi",
+       0.5996134511765625,
+       "S. DAYDAYARTHI"
+      ]
+     ]
+    },
+    {
+     "gt": "L. CHINMAYI",
+     "top1_text": "Le Chinang yi",
+     "chosen_text": "Le Chinang yi",
+     "chosen": "LE CHINANG YI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Le Chinang yi",
+       0.5522478747452287,
+       "LE CHINANG YI"
+      ],
+      [
+       "Le Chimang yi",
+       0.520112137231906,
+       "LE CHIMANG YI"
+      ],
+      [
+       "Le Chinong yi",
+       0.5193917370408834,
+       "LE CHINONG YI"
+      ],
+      [
+       "Le Chinouayi",
+       0.4978879413078118,
+       "LE CHINOUAYI"
+      ],
+      [
+       "Le Chimong yi",
+       0.48979078616315175,
+       "LE CHIMONG YI"
+      ]
+     ]
+    },
+    {
+     "gt": "K. SANDEEP",
+     "top1_text": "K. Sandeep",
+     "chosen_text": "K. Sandeep",
+     "chosen": "K. SANDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Sandeep",
+       0.6047161605989109,
+       "K. SANDEEP"
+      ],
+      [
+       "kid , Sandeep",
+       0.49818099327300275,
+       "KID , SANDEEP"
+      ],
+      [
+       "Kisanderp",
+       0.44642359022267164,
+       "KISANDERP"
+      ],
+      [
+       "Kisaydeep",
+       0.44211026273527393,
+       "KISAYDEEP"
+      ],
+      [
+       "kisanderp",
+       0.4264000217599507,
+       "KISANDERP"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KIRAN",
+     "top1_text": "my-kjivan .",
+     "chosen_text": "my-kjivan .",
+     "chosen": "MY-KJIVAN",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.625,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "my-kjivan .",
+       0.5953422539439066,
+       "MY-KJIVAN"
+      ],
+      [
+       "my-kjivan",
+       0.564208761373863,
+       "MY-KJIVAN"
+      ],
+      [
+       "my-kipran",
+       0.5513931348056295,
+       "MY-KIPRAN"
+      ],
+      [
+       "yn. Kieran",
+       0.5197129963058376,
+       "YN. KIERAN"
+      ],
+      [
+       "my- Kieran",
+       0.4987366977045598,
+       "MY- KIERAN"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KISHORE",
+     "top1_text": "mckisphere .",
+     "chosen_text": "mckisphere .",
+     "chosen": "MCKISPHERE",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "mckisphere .",
+       0.46003696748470674,
+       "MCKISPHERE"
+      ],
+      [
+       "makshire .",
+       0.4354834566240365,
+       "MAKSHIRE"
+      ],
+      [
+       "spokane .",
+       0.40975933854325614,
+       "SPOKANE"
+      ],
+      [
+       "mckishing .",
+       0.2954438996636998,
+       "MCKISHING"
+      ],
+      [
+       "mckishing",
+       0.2546719844673456,
+       "MCKISHING"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SHARANYA",
+     "top1_text": "phis-shavanga",
+     "chosen_text": "phis-shavanga",
+     "chosen": "PHIS-SHAVANGA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.6363636363636364,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "phis-shavanga",
+       0.4624531820213755,
+       "PHIS-SHAVANGA"
+      ],
+      [
+       "plo-shavanga",
+       0.3409367210263442,
+       "PLO-SHAVANGA"
+      ],
+      [
+       "phis-shavanga .",
+       0.32196387768603374,
+       "PHIS-SHAVANGA"
+      ],
+      [
+       "plo-shgranga",
+       0.3023481678157723,
+       "PLO-SHGRANGA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. NAVDEEP",
+     "top1_text": "KNANDeep",
+     "chosen_text": "KNANDeep",
+     "chosen": "KNANDEEP",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.3,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "KNANDeep",
+       0.5003920532124919,
+       "KNANDEEP"
+      ],
+      [
+       "\" K. Navydeep",
+       0.4618254718361478,
+       "\" K. NAVYDEEP"
+      ],
+      [
+       "K. Navdeep",
+       0.4415866460671502,
+       "K. NAVDEEP"
+      ],
+      [
+       "KNANDeep .",
+       0.400287243156659,
+       "KNANDEEP"
+      ],
+      [
+       "K- Navdeep",
+       0.3915213495386791,
+       "K- NAVDEEP"
+      ]
+     ]
+    }
+   ],
+   "clean/free": [
+    {
+     "gt": "N. RAJESH",
+     "top1_text": "nrajesh .",
+     "chosen_text": "nrajesh .",
+     "chosen": "NRAJESH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "nrajesh .",
+       0.8722279924778429,
+       "NRAJESH"
+      ],
+      [
+       "nrajesh",
+       0.7898535123310729,
+       "NRAJESH"
+      ],
+      [
+       "n Rajesh",
+       0.6210182173718103,
+       "N RAJESH"
+      ],
+      [
+       "n majesh .",
+       0.3844562480121275,
+       "N MAJESH"
+      ],
+      [
+       "nnajesh .",
+       0.37801907335290685,
+       "NNAJESH"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SURESH",
+     "top1_text": "n.spregh .",
+     "chosen_text": "n.spregh .",
+     "chosen": "N.SPREGH",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "n.spregh .",
+       0.5633805716993512,
+       "N.SPREGH"
+      ],
+      [
+       "N.spregh .",
+       0.5573303922161558,
+       "N.SPREGH"
+      ],
+      [
+       "n-spregh .",
+       0.5301122815612415,
+       "N-SPREGH"
+      ],
+      [
+       "N-spregh .",
+       0.5268123196950013,
+       "N-SPREGH"
+      ],
+      [
+       "N.spregh",
+       0.4427162689804689,
+       "N.SPREGH"
+      ]
+     ]
+    },
+    {
+     "gt": "V. CHITRA",
+     "top1_text": "V. Chitra",
+     "chosen_text": "V. Chitra",
+     "chosen": "V. CHITRA",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "V. Chitra",
+       0.6918853965396428,
+       "V. CHITRA"
+      ],
+      [
+       "v. Chitra",
+       0.6890320529690591,
+       "V. CHITRA"
+      ],
+      [
+       "VI. Chitra",
+       0.6338866398134191,
+       "VI. CHITRA"
+      ],
+      [
+       "VI- Chitra",
+       0.6336731852473039,
+       "VI- CHITRA"
+      ],
+      [
+       "vt. Chitra",
+       0.6227392862807128,
+       "VT. CHITRA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. ARUNA",
+     "top1_text": "K. Arcuna",
+     "chosen_text": "K. Arcuna",
+     "chosen": "K. ARCUNA",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Arcuna",
+       0.8979150635268591,
+       "K. ARCUNA"
+      ],
+      [
+       "Karcuna",
+       0.5599948976252075,
+       "KARCUNA"
+      ],
+      [
+       "K_ Arcuna",
+       0.5592434226388866,
+       "K_ ARCUNA"
+      ],
+      [
+       "K. Aruna",
+       0.525882745126034,
+       "K. ARUNA"
+      ],
+      [
+       "K.arcuna",
+       0.4585776184507761,
+       "K.ARCUNA"
+      ]
+     ]
+    },
+    {
+     "gt": "V. SUVERCHALA",
+     "top1_text": "# so yesterday",
+     "chosen_text": "# so yesterday",
+     "chosen": "# SO YESTERDAY",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.8461538461538461,
+     "wer": 1.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "# so yesterday",
+       0.5248185929429812,
+       "# SO YESTERDAY"
+      ],
+      [
+       "\" Vesquercholog",
+       0.5112443532799597,
+       "\" VESQUERCHOLOG"
+      ],
+      [
+       "\" V. Sourcholog",
+       0.4427725580473053,
+       "\" V. SOURCHOLOG"
+      ],
+      [
+       "\" V. Sourchaug",
+       0.3928450576668415,
+       "\" V. SOURCHAUG"
+      ],
+      [
+       "your-superchology",
+       0.38932389791084426,
+       "YOUR-SUPERCHOLOGY"
+      ]
+     ]
+    },
+    {
+     "gt": "E. RENUKA",
+     "top1_text": "E. Renceka",
+     "chosen_text": "E. Renceka",
+     "chosen": "E. RENCEKA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2222222222222222,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "E. Renceka",
+       0.7565347745017512,
+       "E. RENCEKA"
+      ],
+      [
+       "E. Renueka",
+       0.738325139918432,
+       "E. RENUEKA"
+      ],
+      [
+       "E. Repreka",
+       0.6512701131729692,
+       "E. REPREKA"
+      ],
+      [
+       "E. Reneka",
+       0.6013031007885058,
+       "E. RENEKA"
+      ],
+      [
+       "E. Renewa",
+       0.5053257039794457,
+       "E. RENEWA"
+      ]
+     ]
+    },
+    {
+     "gt": "J. VASUDEV",
+     "top1_text": "I. Vasudev .",
+     "chosen_text": "I. Vasudev .",
+     "chosen": "I. VASUDEV",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.2,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "I. Vasudev .",
+       0.6405522484274503,
+       "I. VASUDEV"
+      ],
+      [
+       "I. Yasudev .",
+       0.6309494277740759,
+       "I. YASUDEV"
+      ],
+      [
+       "To Vasudev .",
+       0.5752290443590584,
+       "TO VASUDEV"
+      ],
+      [
+       "I- Yasudev .",
+       0.5748926910490753,
+       "I- YASUDEV"
+      ],
+      [
+       "To Yasudev .",
+       0.5531952343746118,
+       "TO YASUDEV"
+      ]
+     ]
+    },
+    {
+     "gt": "G. VENUGOPAL",
+     "top1_text": "govenagopal .",
+     "chosen_text": "govenagopal .",
+     "chosen": "GOVENAGOPAL",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.3333333333333333,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "govenagopal .",
+       0.44353402049016877,
+       "GOVENAGOPAL"
+      ],
+      [
+       "govenugal .",
+       0.3786192753978856,
+       "GOVENUGAL"
+      ],
+      [
+       "Government General .",
+       0.33013091337923484,
+       "GOVERNMENT GENERAL"
+      ],
+      [
+       "government",
+       0.24035885942448226,
+       "GOVERNMENT"
+      ],
+      [
+       "Gavennagopal",
+       0.2341062996482009,
+       "GAVENNAGOPAL"
+      ]
+     ]
+    },
+    {
+     "gt": "S. DAMAYANTHI",
+     "top1_text": "S. Dannayanthi",
+     "chosen_text": "S. Dannayanthi",
+     "chosen": "S. DANNAYANTHI",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.15384615384615385,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "S. Dannayanthi",
+       0.8688371041820948,
+       "S. DANNAYANTHI"
+      ],
+      [
+       "S. Damayanthi",
+       0.7261421821257873,
+       "S. DAMAYANTHI"
+      ],
+      [
+       "S- Dannayanthi",
+       0.6144895648196215,
+       "S- DANNAYANTHI"
+      ],
+      [
+       "S. Dannayanth ;",
+       0.47316387743363403,
+       "S. DANNAYANTH"
+      ]
+     ]
+    },
+    {
+     "gt": "L. CHINMAYI",
+     "top1_text": "Le Chinangui",
+     "chosen_text": "Le Chinangui",
+     "chosen": "LE CHINANGUI",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.45454545454545453,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "Le Chinangui",
+       0.5070779097315009,
+       "LE CHINANGUI"
+      ],
+      [
+       "Le Chinagui",
+       0.5059580721096611,
+       "LE CHINAGUI"
+      ],
+      [
+       "Le Chinouayi",
+       0.47821938832749405,
+       "LE CHINOUAYI"
+      ],
+      [
+       "Le Chinemayi",
+       0.475083150242141,
+       "LE CHINEMAYI"
+      ],
+      [
+       "Le Chinouagui",
+       0.46392580458053634,
+       "LE CHINOUAGUI"
+      ]
+     ]
+    },
+    {
+     "gt": "K. SANDEEP",
+     "top1_text": "K. Sandeep",
+     "chosen_text": "K. Sandeep",
+     "chosen": "K. SANDEEP",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K. Sandeep",
+       0.9328056171024791,
+       "K. SANDEEP"
+      ],
+      [
+       "k. Sandeep",
+       0.5799347854804449,
+       "K. SANDEEP"
+      ],
+      [
+       "K- Sandeep",
+       0.5264011655815056,
+       "K- SANDEEP"
+      ],
+      [
+       "K_ Sandeep",
+       0.48580934450370855,
+       "K_ SANDEEP"
+      ],
+      [
+       "Kisandeep",
+       0.32497570904332546,
+       "KISANDEEP"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KIRAN",
+     "top1_text": "m. Kieran",
+     "chosen_text": "m. Kieran",
+     "chosen": "M. KIERAN",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.125,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "m. Kieran",
+       0.5701539771652913,
+       "M. KIERAN"
+      ],
+      [
+       "MR. Kipan",
+       0.5666712900567679,
+       "MR. KIPAN"
+      ],
+      [
+       "M. Kiran",
+       0.5219535995921596,
+       "M. KIRAN"
+      ],
+      [
+       "m. Kiran",
+       0.4898790469895489,
+       "M. KIRAN"
+      ],
+      [
+       "M. Kijvan",
+       0.458765409714012,
+       "M. KIJVAN"
+      ]
+     ]
+    },
+    {
+     "gt": "M. KISHORE",
+     "top1_text": "mckisphere .",
+     "chosen_text": "mckisphere .",
+     "chosen": "MCKISPHERE",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "mckisphere .",
+       0.6330972112233076,
+       "MCKISPHERE"
+      ],
+      [
+       "mckishore .",
+       0.5159683846367782,
+       "MCKISHORE"
+      ],
+      [
+       "makshire .",
+       0.46984807510733523,
+       "MAKSHIRE"
+      ],
+      [
+       "mckis hope .",
+       0.4284132130721525,
+       "MCKIS HOPE"
+      ],
+      [
+       "mckishment",
+       0.3384970864930561,
+       "MCKISHMENT"
+      ]
+     ]
+    },
+    {
+     "gt": "N. SHARANYA",
+     "top1_text": "N. Shananga",
+     "chosen_text": "N. Shananga",
+     "chosen": "N. SHANANGA",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.18181818181818182,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "N. Shananga",
+       0.5522661437262145,
+       "N. SHANANGA"
+      ],
+      [
+       "N. Shananya",
+       0.45156015238465147,
+       "N. SHANANYA"
+      ],
+      [
+       "N shavanga",
+       0.4160178073224457,
+       "N SHAVANGA"
+      ],
+      [
+       "Nshavanga",
+       0.4119429606602866,
+       "NSHAVANGA"
+      ],
+      [
+       "Nthananga",
+       0.3911136401075832,
+       "NTHANANGA"
+      ]
+     ]
+    },
+    {
+     "gt": "K. NAVDEEP",
+     "top1_text": "K- Navdeep",
+     "chosen_text": "K- Navdeep",
+     "chosen": "K- NAVDEEP",
+     "exact": false,
+     "hit_k": true,
+     "cer": 0.1,
+     "wer": 0.5,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "K- Navdeep",
+       0.5656957946333037,
+       "K- NAVDEEP"
+      ],
+      [
+       "K. Navdeep",
+       0.5585042410892657,
+       "K. NAVDEEP"
+      ],
+      [
+       "KNauleep",
+       0.5314537268989701,
+       "KNAULEEP"
+      ],
+      [
+       "K. Navydeep",
+       0.42642325208827525,
+       "K. NAVYDEEP"
+      ],
+      [
+       "Knaykeep .",
+       0.41090001369700946,
+       "KNAYKEEP"
+      ]
+     ]
+    }
+   ]
+  },
+  "date": {
+   "line/free": [
+    {
+     "gt": "2005-12-30",
+     "top1_text": "4 Bigels",
+     "chosen_text": "4 Bigels",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "4 Bigels",
+       0.2235483449789897,
+       null
+      ],
+      [
+       "4 Bidble",
+       0.20464425121661792,
+       null
+      ],
+      [
+       "0 3 Black",
+       0.17768731751473762,
+       null
+      ],
+      [
+       "4 Biggs",
+       0.16903573933124919,
+       null
+      ],
+      [
+       "0 1 Black",
+       0.16885162261264916,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2019-09-11",
+     "top1_text": "11093019",
+     "chosen_text": "11092019",
+     "chosen": "2019-09-11",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "11093019",
+       0.6713886886231459,
+       null
+      ],
+      [
+       "11099019",
+       0.6708091397865463,
+       null
+      ],
+      [
+       "11092019",
+       0.6665760022145989,
+       "2019-09-11"
+      ],
+      [
+       "1 1092019",
+       0.4880322504344575,
+       "2019-09-11"
+      ]
+     ]
+    },
+    {
+     "gt": "2034-05-25",
+     "top1_text": "12th congressional election",
+     "chosen_text": "12th congressional election",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 3.25,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "12th congressional election",
+       0.402377623152698,
+       null
+      ],
+      [
+       "12th congressional district",
+       0.3427216956751023,
+       null
+      ],
+      [
+       "12th Statistical Society",
+       0.3367967818300795,
+       null
+      ],
+      [
+       "12th Statistical Sketch",
+       0.3341391605779408,
+       null
+      ],
+      [
+       "12th greatest solo block",
+       0.2817625757501828,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2050-01-29",
+     "top1_text": "29019050",
+     "chosen_text": "29019050",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.125,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "29019050",
+       0.8527034847158278,
+       null
+      ],
+      [
+       "2901905c.",
+       0.6001568699444165,
+       null
+      ],
+      [
+       "29019053",
+       0.5535966284315281,
+       null
+      ],
+      [
+       "2901205c.",
+       0.5404235459709961,
+       null
+      ],
+      [
+       "29019059",
+       0.5346451098999284,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2001-11-10",
+     "top1_text": "collabor",
+     "chosen_text": "collabor",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "collabor",
+       0.46580591180126163,
+       null
+      ],
+      [
+       "lobbock",
+       0.33946667831820354,
+       null
+      ],
+      [
+       "lollboat",
+       0.2984463849847311,
+       null
+      ],
+      [
+       "collabor .",
+       0.2747707564323757,
+       null
+      ],
+      [
+       "tollboat",
+       0.24049901348412703,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-03-14",
+     "top1_text": "1 4032042.",
+     "chosen_text": "1 4032042.",
+     "chosen": "2042-03-14",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.375,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "1 4032042.",
+       0.47818809185336913,
+       "2042-03-14"
+      ],
+      [
+       "1 4032042",
+       0.46606044017186393,
+       "2042-03-14"
+      ],
+      [
+       "1 403204 2",
+       0.44441287890285375,
+       "2042-03-14"
+      ],
+      [
+       "1 400,000",
+       0.40548340516602227,
+       null
+      ],
+      [
+       "1 4032042,",
+       0.4048729530566808,
+       "2042-03-14"
+      ]
+     ]
+    },
+    {
+     "gt": "2010-01-11",
+     "top1_text": "\" 1,01070",
+     "chosen_text": "\" 1,01070",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.625,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "\" 1,01070",
+       0.6093684890950591,
+       null
+      ],
+      [
+       "\" 1 0/ 2,000",
+       0.499823838757791,
+       null
+      ],
+      [
+       "\" 1 0/20. 0",
+       0.4942788690327481,
+       null
+      ],
+      [
+       "\" 1 0/2000",
+       0.4728512684895698,
+       null
+      ],
+      [
+       "\" 1 0/ 2 0TD",
+       0.4710598486380743,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2041-09-06",
+     "top1_text": "bibliography .",
+     "chosen_text": "bibliography .",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.625,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "bibliography .",
+       0.6271055489977253,
+       null
+      ],
+      [
+       "bibliography",
+       0.3909304492125733,
+       null
+      ],
+      [
+       "widespreadly",
+       0.3383263195781457,
+       null
+      ],
+      [
+       "bibliographical",
+       0.3368553647606085,
+       null
+      ],
+      [
+       "widespread",
+       0.28313589469192607,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-04-03",
+     "top1_text": "looked data .",
+     "chosen_text": "looked data .",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.5,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "looked data .",
+       0.3582593195523999,
+       null
+      ],
+      [
+       "looked Idaho .",
+       0.35770130687285223,
+       null
+      ],
+      [
+       "lobbled blind",
+       0.3450604108808318,
+       null
+      ],
+      [
+       "lobbled Idaho",
+       0.3055277341488551,
+       null
+      ],
+      [
+       "looked Idaho",
+       0.25696728680170483,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2022-10-16",
+     "top1_text": "\" Gundiore",
+     "chosen_text": "\" Gundiore",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.25,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "\" Gundiore",
+       0.29360092167095136,
+       null
+      ],
+      [
+       "\" Gundoza",
+       0.2501006319361934,
+       null
+      ],
+      [
+       "\" 6 hours .",
+       0.24828938373781598,
+       null
+      ],
+      [
+       "11 October .",
+       0.2467538214125099,
+       null
+      ],
+      [
+       "\" Gundozzi",
+       0.24026910630935633,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2015-10-03",
+     "top1_text": "081020th",
+     "chosen_text": "081020th",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.375,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "081020th",
+       0.8068744037751565,
+       null
+      ],
+      [
+       "031020th",
+       0.6543453304002587,
+       null
+      ],
+      [
+       "081020th.",
+       0.6141768546835656,
+       null
+      ],
+      [
+       "031020th.",
+       0.4876909523679539,
+       null
+      ],
+      [
+       "08 1020th",
+       0.4472665040802968,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2047-07-09",
+     "top1_text": "0' 9' 9' 9 1' 2/ 0 1/ 4 1",
+     "chosen_text": "0' 9' 9' 9 1' 2/ 0 1/ 4 1",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 2.5,
+     "wer": 10.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "0' 9' 9' 9 1' 2/ 0 1/ 4 1",
+       0.5240333552471745,
+       null
+      ],
+      [
+       "0' 9' 9' 9 1' 2/ 0 1/4 1",
+       0.5101646037071614,
+       null
+      ],
+      [
+       "0' 9' 9' 9 1' 2/ 0' 4 1",
+       0.5049670447502476,
+       null
+      ],
+      [
+       "0' 9' 9' 9 1' 2 1/ 0 1/ 4 1",
+       0.5030640875435299,
+       null
+      ],
+      [
+       "0' 9' 9' 9 1' 2/ 0 1/4 1 .",
+       0.5013449656104516,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2032-11-19",
+     "top1_text": "Lauder",
+     "chosen_text": "Lauder",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "Lauder",
+       0.24539309738361123,
+       null
+      ],
+      [
+       "Laundered",
+       0.24169250375419196,
+       null
+      ],
+      [
+       "LepIndex",
+       0.24064676523114048,
+       null
+      ],
+      [
+       "Lauder .",
+       0.2138851268832385,
+       null
+      ],
+      [
+       "Laundock",
+       0.19868038066543736,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-04-04",
+     "top1_text": "040420hr.",
+     "chosen_text": "04042047.",
+     "chosen": "2047-04-04",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.25,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "040420hr.",
+       0.5720486921305581,
+       null
+      ],
+      [
+       "040420h.",
+       0.5576230994532348,
+       null
+      ],
+      [
+       "04042017s",
+       0.5433521891390639,
+       null
+      ],
+      [
+       "040420477",
+       0.5037322959091887,
+       null
+      ],
+      [
+       "04042047.",
+       0.49491871122371955,
+       "2047-04-04"
+      ]
+     ]
+    },
+    {
+     "gt": "2060-02-02",
+     "top1_text": "10 October 2020",
+     "chosen_text": "10 October 2020",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.375,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "10 October 2020",
+       0.28406246030850646,
+       null
+      ],
+      [
+       "displaystylestylestyle",
+       0.26873395891185514,
+       null
+      ],
+      [
+       "displaystylestyle",
+       0.2488799218379435,
+       null
+      ],
+      [
+       "date to the establishment",
+       0.22150000152555657,
+       null
+      ],
+      [
+       "date to the National",
+       0.21367622928320604,
+       null
+      ]
+     ]
+    }
+   ],
+   "line/constrained": [
+    {
+     "gt": "2005-12-30",
+     "top1_text": "0-810003",
+     "chosen_text": "0-810003",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.75,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "0-810003",
+       0.044988091389543315,
+       null
+      ],
+      [
+       "0-810002",
+       0.04430624680268584,
+       null
+      ],
+      [
+       "0-81000512",
+       0.04324433964769036,
+       null
+      ],
+      [
+       "0-81000810",
+       0.04231712942416104,
+       null
+      ],
+      [
+       "0-81052",
+       0.03560443085080767,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2019-09-11",
+     "top1_text": "11093019",
+     "chosen_text": "11092019",
+     "chosen": "2019-09-11",
+     "exact": true,
+     "hit_k": true,
+     "cer": 0.0,
+     "wer": 0.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "11093019",
+       0.6713886886231459,
+       null
+      ],
+      [
+       "11099019",
+       0.6708091397865463,
+       null
+      ],
+      [
+       "11092019",
+       0.6665760022145989,
+       "2019-09-11"
+      ],
+      [
+       "11090019",
+       0.36750971314302616,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2034-05-25",
+     "top1_text": "12757052103/",
+     "chosen_text": "12757052103/",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.625,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "12757052103/",
+       0.04264936233962469,
+       null
+      ],
+      [
+       "127570.52/0-",
+       0.017018936708851937,
+       null
+      ],
+      [
+       "127570.21.0.",
+       0.01690072836315446,
+       null
+      ],
+      [
+       "127570.52/0.",
+       0.01440251218081153,
+       null
+      ],
+      [
+       "127570.21.0/",
+       0.013642033786754264,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2050-01-29",
+     "top1_text": "29019050",
+     "chosen_text": "29019050",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.125,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "29019050",
+       0.8527034847158278,
+       null
+      ],
+      [
+       "29019053",
+       0.5535966284315281,
+       null
+      ],
+      [
+       "29019059",
+       0.5346451098999284,
+       null
+      ],
+      [
+       "29019051",
+       0.5094401267768677,
+       null
+      ],
+      [
+       "29019056",
+       0.4578859233927226,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2001-11-10",
+     "top1_text": "1941-000",
+     "chosen_text": "1941-000",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1941-000",
+       0.07309042741093053,
+       null
+      ],
+      [
+       "10-1001",
+       0.07146306042343695,
+       null
+      ],
+      [
+       "1941-01",
+       0.05770253423862689,
+       null
+      ],
+      [
+       "10-0001",
+       0.05344616003410268,
+       null
+      ],
+      [
+       "10-00001",
+       0.050979608219489145,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-03-14",
+     "top1_text": "1/4.0004.2",
+     "chosen_text": "1/4.0004.2",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1/4.0004.2",
+       0.23446798276369066,
+       null
+      ],
+      [
+       "1/4.0005",
+       0.20813958515166037,
+       null
+      ],
+      [
+       "1/4.0004.25",
+       0.19356757807806987,
+       null
+      ],
+      [
+       "1/4.0004/2",
+       0.1917244972631838,
+       null
+      ],
+      [
+       "1/4.0004",
+       0.18856874537321391,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2010-01-11",
+     "top1_text": "41021070",
+     "chosen_text": "41021070",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "41021070",
+       0.04884214551688319,
+       null
+      ],
+      [
+       "41022070",
+       0.03647513208920382,
+       null
+      ],
+      [
+       "4102000",
+       0.029821233120302926,
+       null
+      ],
+      [
+       "4102120",
+       0.02533496623692754,
+       null
+      ],
+      [
+       "41021030",
+       0.025265730145477977,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2041-09-06",
+     "top1_text": "1066000",
+     "chosen_text": "1066000",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.75,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1066000",
+       0.044274873957658986,
+       null
+      ],
+      [
+       "1000.000",
+       0.042814225217757955,
+       null
+      ],
+      [
+       "1053000",
+       0.03926923128029502,
+       null
+      ],
+      [
+       "1068000",
+       0.034761765314867604,
+       null
+      ],
+      [
+       "1055000",
+       0.033953595503108544,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-04-03",
+     "top1_text": "10/3/0.0004.",
+     "chosen_text": "10/3/0.0004.",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "10/3/0.0004.",
+       0.19871844537840877,
+       null
+      ],
+      [
+       "10/3/0.0004/",
+       0.1555188614351743,
+       null
+      ],
+      [
+       "10/3/0.0004-",
+       0.14451331494125347,
+       null
+      ],
+      [
+       "10/3000642",
+       0.13879699383346752,
+       null
+      ],
+      [
+       "10/3/0.42",
+       0.13179446290239571,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2022-10-16",
+     "top1_text": "116100025",
+     "chosen_text": "116100025",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.375,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "116100025",
+       0.14282137507405318,
+       null
+      ],
+      [
+       "106100025",
+       0.14239669035717456,
+       null
+      ],
+      [
+       "116100022",
+       0.14184387171039023,
+       null
+      ],
+      [
+       "10610002.25",
+       0.08945832618506527,
+       null
+      ],
+      [
+       "10610002.21",
+       0.07762237000649462,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2015-10-03",
+     "top1_text": "08102025",
+     "chosen_text": "08102025",
+     "chosen": "2025-10-08",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.25,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "08102025",
+       0.36383319893801275,
+       "2025-10-08"
+      ],
+      [
+       "08102015",
+       0.3224931267945624,
+       "2015-10-08"
+      ],
+      [
+       "03102025",
+       0.2999817578909407,
+       "2025-10-03"
+      ],
+      [
+       "0810205",
+       0.27865415031912366,
+       null
+      ],
+      [
+       "081020.25",
+       0.2096164846884873,
+       "2025-10-08"
+      ]
+     ]
+    },
+    {
+     "gt": "2047-07-09",
+     "top1_text": "0.9101021000",
+     "chosen_text": "0.9101021000",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "0.9101021000",
+       0.1985942586389631,
+       null
+      ],
+      [
+       "0.910002541",
+       0.19455024610279453,
+       null
+      ],
+      [
+       "0.9100025",
+       0.17340688069318838,
+       null
+      ],
+      [
+       "0.9101021014",
+       0.15395338264214944,
+       null
+      ],
+      [
+       "0.9101021010",
+       0.13947351102144734,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2032-11-19",
+     "top1_text": "1961-000",
+     "chosen_text": "1961-000",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1961-000",
+       0.05452219017574202,
+       null
+      ],
+      [
+       "1961-1962",
+       0.054273061317513735,
+       null
+      ],
+      [
+       "1961-1952",
+       0.05360639530568063,
+       null
+      ],
+      [
+       "1961-1961",
+       0.04775923522992874,
+       null
+      ],
+      [
+       "1961-22",
+       0.046949132624826244,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-04-04",
+     "top1_text": "040420477",
+     "chosen_text": "04042047",
+     "chosen": "2047-04-04",
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.125,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": false,
+     "cands": [
+      [
+       "040420477",
+       0.5037323259339742,
+       null
+      ],
+      [
+       "040420473",
+       0.4044675644349957,
+       null
+      ],
+      [
+       "04042047",
+       0.3759829126491307,
+       "2047-04-04"
+      ],
+      [
+       "04042017",
+       0.3681929161052327,
+       "2017-04-04"
+      ],
+      [
+       "04042049",
+       0.3531727978040789,
+       "2049-04-04"
+      ]
+     ]
+    },
+    {
+     "gt": "2060-02-02",
+     "top1_text": "195219521952",
+     "chosen_text": "195219521952",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.25,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "195219521952",
+       0.19326251269237474,
+       null
+      ],
+      [
+       "19521952",
+       0.11866811100865353,
+       null
+      ],
+      [
+       "190219021904",
+       0.11398713115060669,
+       null
+      ],
+      [
+       "190219021942",
+       0.10417737149018391,
+       null
+      ],
+      [
+       "1902190219.6",
+       0.06194675371785479,
+       null
+      ]
+     ]
+    }
+   ],
+   "pen-line/constrained": [
+    {
+     "gt": "2005-12-30",
+     "top1_text": "0-810003",
+     "chosen_text": "0-810003",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.75,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "0-810003",
+       0.044988091389543315,
+       null
+      ],
+      [
+       "0-810002",
+       0.04430624680268584,
+       null
+      ],
+      [
+       "0-81000512",
+       0.04324433964769036,
+       null
+      ],
+      [
+       "0-81000810",
+       0.04231712942416104,
+       null
+      ],
+      [
+       "0-81052",
+       0.03560443085080767,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2019-09-11",
+     "top1_text": "-11.00091907",
+     "chosen_text": "-11.00091907",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "-11.00091907",
+       0.1237338368275145,
+       null
+      ],
+      [
+       "-11.00091957",
+       0.11790157404497416,
+       null
+      ],
+      [
+       "-11.00091917",
+       0.10602538538044269,
+       null
+      ],
+      [
+       "-11.000919.9",
+       0.062333269702065965,
+       null
+      ],
+      [
+       "-11.000919.1",
+       0.04923937511241444,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2034-05-25",
+     "top1_text": "1/3/4/2.0/7.",
+     "chosen_text": "1/3/4/2.0/7.",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.375,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1/3/4/2.0/7.",
+       0.1527704774730425,
+       null
+      ],
+      [
+       "1/3/4/2.0374",
+       0.13376763664623886,
+       null
+      ],
+      [
+       "1/3/4/4.4.2.",
+       0.13355813832602953,
+       null
+      ],
+      [
+       "1/3/4/2.0/2",
+       0.13274690266364222,
+       null
+      ],
+      [
+       "1/3/4/4/2.0-",
+       0.1073646570244896,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2050-01-29",
+     "top1_text": "127910002575",
+     "chosen_text": "127910002575",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "127910002575",
+       0.10437141116624558,
+       null
+      ],
+      [
+       "127910002570",
+       0.0927441977709965,
+       null
+      ],
+      [
+       "12791.000571",
+       0.0872049544149847,
+       null
+      ],
+      [
+       "12791000575.",
+       0.08624769401089136,
+       null
+      ],
+      [
+       "12791000571",
+       0.0853241699739495,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2001-11-10",
+     "top1_text": "1941-000",
+     "chosen_text": "1941-000",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1941-000",
+       0.07309042741093053,
+       null
+      ],
+      [
+       "10-1001",
+       0.07146306042343695,
+       null
+      ],
+      [
+       "1941-01",
+       0.05770253423862689,
+       null
+      ],
+      [
+       "10-0001",
+       0.05344616003410268,
+       null
+      ],
+      [
+       "10-00001",
+       0.050979608219489145,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-03-14",
+     "top1_text": "11.4.0030330",
+     "chosen_text": "11.4.0030330",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.125,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "11.4.0030330",
+       0.31435195037346997,
+       null
+      ],
+      [
+       "11.4.00303",
+       0.2934341242721038,
+       null
+      ],
+      [
+       "11.4.0.3.20.",
+       0.2257154080820138,
+       null
+      ],
+      [
+       "11.4.0.3.20-",
+       0.156058119662915,
+       null
+      ],
+      [
+       "11.4.0.3.2/3",
+       0.13441996048116706,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2010-01-11",
+     "top1_text": "1/3000.00025",
+     "chosen_text": "1/3000.00025",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.125,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1/3000.00025",
+       0.06415827102566302,
+       null
+      ],
+      [
+       "1/3000.10.10",
+       0.04436364338582292,
+       null
+      ],
+      [
+       "6.1110.1.10.",
+       0.03907414392110943,
+       null
+      ],
+      [
+       "1/30005000",
+       0.03849610029951978,
+       null
+      ],
+      [
+       "6.1110.1.10/",
+       0.03468756889319994,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2041-09-06",
+     "top1_text": "1066000",
+     "chosen_text": "1066000",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.75,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1066000",
+       0.044274873957658986,
+       null
+      ],
+      [
+       "1000.000",
+       0.042814225217757955,
+       null
+      ],
+      [
+       "1053000",
+       0.03926923128029502,
+       null
+      ],
+      [
+       "1068000",
+       0.034761765314867604,
+       null
+      ],
+      [
+       "1055000",
+       0.033953595503108544,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-04-03",
+     "top1_text": "10/3/0/4.0/4",
+     "chosen_text": "10/3/0/4.0/4",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.0,
+     "wer": 2.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "10/3/0/4.0/4",
+       0.20304963954926172,
+       null
+      ],
+      [
+       "10/3/0/4.0.4",
+       0.13579595917705156,
+       null
+      ],
+      [
+       "10/3/0/4.0.1",
+       0.13470138161234405,
+       null
+      ],
+      [
+       "10/3/0/4.2/2",
+       0.12937009364877955,
+       null
+      ],
+      [
+       "10/3/0/4.0.2",
+       0.11318798986347593,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2022-10-16",
+     "top1_text": "116100025",
+     "chosen_text": "116100025",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.375,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "116100025",
+       0.14282137507405318,
+       null
+      ],
+      [
+       "106100025",
+       0.14239669035717456,
+       null
+      ],
+      [
+       "116100022",
+       0.14184387171039023,
+       null
+      ],
+      [
+       "10610002.25",
+       0.08945832618506527,
+       null
+      ],
+      [
+       "10610002.21",
+       0.07762237000649462,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2015-10-03",
+     "top1_text": "10/8.10.011.",
+     "chosen_text": "10/8.10.011.",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.125,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "10/8.10.011.",
+       0.258635461971581,
+       null
+      ],
+      [
+       "10/8.102591.",
+       0.23944998950343546,
+       null
+      ],
+      [
+       "10/8.102911.",
+       0.223335440655154,
+       null
+      ],
+      [
+       "10/8.102011.",
+       0.22215205037674382,
+       null
+      ],
+      [
+       "10/8.10.000.",
+       0.21184129130804738,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2047-07-09",
+     "top1_text": "10910.1.120.",
+     "chosen_text": "10910.1.120.",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.25,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "10910.1.120.",
+       0.2700159315904339,
+       null
+      ],
+      [
+       "10910.1.20.4",
+       0.23781595641467604,
+       null
+      ],
+      [
+       "1091.0.1.2.0",
+       0.08896387343956054,
+       null
+      ],
+      [
+       "1091.0.1.2/0",
+       0.0850389727899881,
+       null
+      ],
+      [
+       "1091.0.1.2.9",
+       0.07524171476143934,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2032-11-19",
+     "top1_text": "1961-000",
+     "chosen_text": "1961-000",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 0.5,
+     "wer": 1.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "1961-000",
+       0.05452219017574202,
+       null
+      ],
+      [
+       "1961-1962",
+       0.054273061317513735,
+       null
+      ],
+      [
+       "1961-1952",
+       0.05360639530568063,
+       null
+      ],
+      [
+       "1961-1961",
+       0.04775923522992874,
+       null
+      ],
+      [
+       "1961-22",
+       0.046949132624826244,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2040-04-04",
+     "top1_text": "10/4/4/4.2.0",
+     "chosen_text": "10/4/4/4.2.0",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.125,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "10/4/4/4.2.0",
+       0.21256621695340977,
+       null
+      ],
+      [
+       "10/4/4/2.0.4",
+       0.2039043835532111,
+       null
+      ],
+      [
+       "10/4/4/2.0.7",
+       0.20213702283699625,
+       null
+      ],
+      [
+       "10/4/4.4.2.0",
+       0.2011633422484622,
+       null
+      ],
+      [
+       "10/4/4.4/2.0",
+       0.19814918448538196,
+       null
+      ]
+     ]
+    },
+    {
+     "gt": "2060-02-02",
+     "top1_text": "10/2/0.2.720",
+     "chosen_text": "10/2/0.2.720",
+     "chosen": null,
+     "exact": false,
+     "hit_k": false,
+     "cer": 1.125,
+     "wer": 3.0,
+     "empty": false,
+     "unparsed": true,
+     "cands": [
+      [
+       "10/2/0.2.720",
+       0.2660072106072334,
+       null
+      ],
+      [
+       "10/2/0.2.72.",
+       0.2576001438269808,
+       null
+      ],
+      [
+       "10/2/0.2727.",
+       0.2487385308526847,
+       null
+      ],
+      [
+       "10/2/0.2.2.8",
+       0.15559639353907756,
+       null
+      ],
+      [
+       "10/2/0.2.2.0",
+       0.14621077880357766,
+       null
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
