@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/auth/:path*", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/auth/:path*" },
+    { "source": "/cheques", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/cheques" },
     { "source": "/cheques/:path*", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/cheques/:path*" },
     { "source": "/review-queue", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/review-queue" },
     { "source": "/checker-queue", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/checker-queue" },
