@@ -1,0 +1,417 @@
+{
+ "label": "baseline",
+ "meta": {
+  "label": "baseline HEAD 876aaa2",
+  "code_root": "git worktree of commit 876aaa2 (weights linked from this repository)",
+  "n": 183,
+  "load_s": 23.1,
+  "gpu": {
+   "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+   "peak_allocated_mb": 1613.5,
+   "peak_reserved_mb": 2156.0
+  },
+  "peak_rss_mb": 2113.8,
+  "today": "2026-12-02",
+  "format_identifier": false,
+  "fallback_profiles": false,
+  "format_aware_rules": false,
+  "rules_version": "rules-1.2.0"
+ },
+ "datasets": {
+  "cts2010_synthetic": {
+   "n": 120,
+   "failures": 0,
+   "sec_per_cheque": {
+    "mean": 3.9,
+    "p95": 5.89
+   },
+   "decisions": {
+    "NEEDS_REVIEW": 120
+   },
+   "amount_agreement": {
+    "n": 120,
+    "both_correct_and_agree": 49,
+    "agree_but_wrong": 0
+   },
+   "fields": {
+    "payee": {
+     "n": 120,
+     "label_source": {
+      "generator": 120
+     },
+     "exact": 84,
+     "confident": 11,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 120,
+     "n_tokens": 120,
+     "exact_rate": 0.7,
+     "cer": 0.046,
+     "wer": 0.181,
+     "payee_token_recall": 0.883
+    },
+    "amount_words": {
+     "n": 120,
+     "label_source": {
+      "generator": 120
+     },
+     "exact": 94,
+     "confident": 82,
+     "confident_wrong": 2,
+     "not_detected": 0,
+     "n_text": 120,
+     "n_tokens": 0,
+     "exact_rate": 0.783,
+     "cer": 0.196,
+     "wer": 0.43,
+     "payee_token_recall": null
+    },
+    "amount_figures": {
+     "n": 120,
+     "label_source": {
+      "generator": 120
+     },
+     "exact": 51,
+     "confident": 43,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 120,
+     "n_tokens": 0,
+     "exact_rate": 0.425,
+     "cer": 0.329,
+     "wer": 1.358,
+     "payee_token_recall": null
+    },
+    "date": {
+     "n": 120,
+     "label_source": {
+      "generator": 120
+     },
+     "exact": 116,
+     "confident": 0,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 120,
+     "n_tokens": 0,
+     "exact_rate": 0.967,
+     "cer": 0.026,
+     "wer": 0.083,
+     "payee_token_recall": null
+    },
+    "ifsc": {
+     "n": 120,
+     "label_source": {
+      "generator": 120
+     },
+     "exact": 116,
+     "confident": 103,
+     "confident_wrong": 2,
+     "not_detected": 0,
+     "n_text": 120,
+     "n_tokens": 0,
+     "exact_rate": 0.967,
+     "cer": 0.003,
+     "wer": 0.033,
+     "payee_token_recall": null
+    },
+    "account_number": {
+     "n": 120,
+     "label_source": {
+      "generator": 120
+     },
+     "exact": 119,
+     "confident": 118,
+     "confident_wrong": 1,
+     "not_detected": 0,
+     "n_text": 120,
+     "n_tokens": 0,
+     "exact_rate": 0.992,
+     "cer": 0.001,
+     "wer": 0.008,
+     "payee_token_recall": null
+    },
+    "micr_line": {
+     "n": 120,
+     "label_source": {
+      "generator": 120
+     },
+     "exact": 95,
+     "confident": 90,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 120,
+     "n_tokens": 0,
+     "metric": "cheque number from the MICR line",
+     "exact_rate": 0.792,
+     "cer": 0.063,
+     "wer": 0.163,
+     "payee_token_recall": null
+    }
+   },
+   "approved_with_wrong_critical_value": 0
+  },
+  "cts2010_printout": {
+   "n": 13,
+   "failures": 0,
+   "sec_per_cheque": {
+    "mean": 3.96,
+    "p95": 4.44
+   },
+   "decisions": {
+    "NEEDS_REVIEW": 13
+   },
+   "amount_agreement": {
+    "n": 13,
+    "both_correct_and_agree": 0,
+    "agree_but_wrong": 0
+   },
+   "fields": {
+    "payee": {
+     "n": 13,
+     "label_source": {
+      "source_metadata": 13
+     },
+     "exact": 1,
+     "confident": 0,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 13,
+     "n_tokens": 13,
+     "exact_rate": 0.077,
+     "cer": 0.469,
+     "wer": 0.808,
+     "payee_token_recall": 0.154
+    },
+    "amount_words": {
+     "n": 13,
+     "label_source": {
+      "source_metadata": 13
+     },
+     "exact": 5,
+     "confident": 3,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 13,
+     "n_tokens": 0,
+     "exact_rate": 0.385,
+     "cer": 0.265,
+     "wer": 0.451,
+     "payee_token_recall": null
+    },
+    "amount_figures": {
+     "n": 13,
+     "label_source": {
+      "source_metadata": 13
+     },
+     "exact": 2,
+     "confident": 0,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 13,
+     "n_tokens": 0,
+     "exact_rate": 0.154,
+     "cer": 0.549,
+     "wer": 1.692,
+     "payee_token_recall": null
+    },
+    "date": {
+     "n": 12,
+     "label_source": {
+      "source_metadata": 13
+     },
+     "exact": 5,
+     "confident": 0,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 13,
+     "n_tokens": 0,
+     "exact_rate": 0.417,
+     "cer": 0.298,
+     "wer": 0.846,
+     "payee_token_recall": null
+    },
+    "ifsc": {
+     "n": 13,
+     "label_source": {
+      "source_metadata": 13
+     },
+     "exact": 9,
+     "confident": 5,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 13,
+     "n_tokens": 0,
+     "exact_rate": 0.692,
+     "cer": 0.112,
+     "wer": 0.385,
+     "payee_token_recall": null
+    },
+    "account_number": {
+     "n": 13,
+     "label_source": {
+      "source_metadata": 13
+     },
+     "exact": 13,
+     "confident": 13,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 13,
+     "n_tokens": 0,
+     "exact_rate": 1.0,
+     "cer": 0.0,
+     "wer": 0.0,
+     "payee_token_recall": null
+    },
+    "micr_line": {
+     "n": 13,
+     "label_source": {
+      "source_metadata": 13
+     },
+     "exact": 2,
+     "confident": 2,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 13,
+     "n_tokens": 0,
+     "metric": "cheque number from the MICR line",
+     "exact_rate": 0.154,
+     "cer": 0.456,
+     "wer": 0.962,
+     "payee_token_recall": null
+    }
+   },
+   "approved_with_wrong_critical_value": 0
+  },
+  "idrbt": {
+   "n": 50,
+   "failures": 0,
+   "sec_per_cheque": {
+    "mean": 8.19,
+    "p95": 14.75
+   },
+   "decisions": {
+    "NEEDS_REVIEW": 50
+   },
+   "amount_agreement": {
+    "n": 45,
+    "both_correct_and_agree": 3,
+    "agree_but_wrong": 0
+   },
+   "fields": {
+    "payee": {
+     "n": 0,
+     "label_source": {
+      "source_metadata": 50
+     },
+     "exact": 0,
+     "confident": 0,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 0,
+     "n_tokens": 50,
+     "exact_rate": null,
+     "cer": null,
+     "wer": null,
+     "payee_token_recall": 0.155
+    },
+    "amount_words": {
+     "n": 45,
+     "label_source": {
+      "derived_rule": 50
+     },
+     "exact": 4,
+     "confident": 4,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 0,
+     "n_tokens": 0,
+     "exact_rate": 0.089,
+     "cer": null,
+     "wer": null,
+     "payee_token_recall": null
+    },
+    "amount_figures": {
+     "n": 45,
+     "label_source": {
+      "derived_rule": 50
+     },
+     "exact": 12,
+     "confident": 3,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 0,
+     "n_tokens": 0,
+     "exact_rate": 0.267,
+     "cer": null,
+     "wer": null,
+     "payee_token_recall": null
+    },
+    "ifsc": {
+     "n": 50,
+     "label_source": {
+      "assistant_transcribed": 50
+     },
+     "exact": 43,
+     "confident": 37,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 0,
+     "n_tokens": 0,
+     "exact_rate": 0.86,
+     "cer": null,
+     "wer": null,
+     "payee_token_recall": null
+    },
+    "account_number": {
+     "n": 50,
+     "label_source": {
+      "assistant_transcribed": 50
+     },
+     "exact": 44,
+     "confident": 44,
+     "confident_wrong": 0,
+     "not_detected": 0,
+     "n_text": 0,
+     "n_tokens": 0,
+     "exact_rate": 0.88,
+     "cer": null,
+     "wer": null,
+     "payee_token_recall": null
+    },
+    "micr_line": {
+     "n": 50,
+     "label_source": {
+      "source_metadata": 50
+     },
+     "exact": 14,
+     "confident": 14,
+     "confident_wrong": 0,
+     "not_detected": 3,
+     "n_text": 0,
+     "n_tokens": 0,
+     "metric": "cheque number from the MICR line",
+     "exact_rate": 0.28,
+     "cer": null,
+     "wer": null,
+     "payee_token_recall": null
+    }
+   },
+   "approved_with_wrong_critical_value": 0
+  }
+ },
+ "unevaluated": {
+  "idrbt": {
+   "date": "no transcription in the source metadata (annotation workflow exists; no human labels yet)",
+   "payee exact match": "only per-writer text exists, not the combined payee as written; token recall reported instead",
+   "amount CER/WER": "the combined words text is derived by rule, not transcribed as written",
+   "ifsc / account_number": "scored, but against ASSISTANT transcriptions (one per bank), not human labels",
+   "field detection": "no human bounding boxes"
+  },
+  "cts2010_printout": {
+   "field detection": "no bounding boxes"
+  },
+  "all": {
+   "signature verification": "presenting mode only in this evaluation; no signatory labels for IDRBT/printouts"
+  }
+ }
+}

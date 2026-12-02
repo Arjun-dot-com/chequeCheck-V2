@@ -1,0 +1,783 @@
+{
+ "schema_version": "canonical-cheque-1.0.0",
+ "cheque_id": "example-cts2010_synthetic",
+ "run": 0,
+ "format": "cts2010_synthetic",
+ "format_status": "identified",
+ "mode": "presenting",
+ "image": {
+  "sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+  "width": 1651,
+  "height": 797
+ },
+ "fields": {
+  "bank_name": {
+   "name": "bank_name",
+   "status": "uncertain",
+   "raw_text": "MALABAR PEARL BANK GANDHI NAGAR BRANCH, BMUBANESWAR, ODISHA",
+   "value": "MALABAR PEARL BANK",
+   "box": [
+    168.33,
+    83.56,
+    558.26,
+    149.63
+   ],
+   "confidence": 0.8961394449596701,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no calibrated threshold for bank_block (calibration=synthetic_only)",
+    "first line of the bank block = bank name; remaining lines = branch/address"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "f556264c604adf1ef8deb21a98fcd1cb7d3c07c25d2dafbe2591eff809451474",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.92871,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-printed@93450be3f1ed"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "line_split",
+     "bank_block.parse_candidates"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "bank_block"
+    ]
+   }
+  },
+  "bank_branch": {
+   "name": "bank_branch",
+   "status": "uncertain",
+   "raw_text": "MALABAR PEARL BANK GANDHI NAGAR BRANCH, BMUBANESWAR, ODISHA",
+   "value": "GANDHI NAGAR BRANCH, BMUBANESWAR, ODISHA",
+   "box": [
+    168.33,
+    83.56,
+    558.26,
+    149.63
+   ],
+   "confidence": 0.8961394449596701,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no calibrated threshold for bank_block (calibration=synthetic_only)",
+    "first line of the bank block = bank name; remaining lines = branch/address"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "f556264c604adf1ef8deb21a98fcd1cb7d3c07c25d2dafbe2591eff809451474",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.92871,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-printed@93450be3f1ed"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "line_split",
+     "bank_block.parse_candidates"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "bank_block"
+    ]
+   }
+  },
+  "ifsc": {
+   "name": "ifsc",
+   "status": "confident",
+   "raw_text": "XMPB0715294",
+   "value": "XMPB0715294",
+   "box": [
+    224.53,
+    156.96,
+    355.45,
+    173.39
+   ],
+   "confidence": 0.9879347365132684,
+   "calibration": "synthetic_only",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "confidence 0.988 >= threshold 0.897 (synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "3b53452973afbebcdca2b7f73ca4fbf313f4920e0d7cf5c1ce08f3270d9e0992",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.89041,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-printed@93450be3f1ed"
+    ],
+    "chosen_candidate_source": "unconstrained",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "ifsc.parse_candidates"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "account_number": {
+   "name": "account_number",
+   "status": "confident",
+   "raw_text": "2883534674766",
+   "value": "2883534674766",
+   "box": [
+    190.9,
+    440.55,
+    387.91,
+    463.57
+   ],
+   "confidence": 0.9991206117961686,
+   "calibration": "synthetic_only",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "confidence 0.999 >= threshold 0.798 (synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "ee2899343ff1fb3e306d845ad03a130fd5fe265e51787a134f269832da8d24b5",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.95016,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-printed@93450be3f1ed"
+    ],
+    "chosen_candidate_source": "unconstrained",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "account_number.parse_candidates"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "cheque_number": {
+   "name": "cheque_number",
+   "status": "confident",
+   "raw_text": "⑆805752⑆ ⑈751706897⑈ 674766 31",
+   "value": "805752",
+   "box": [
+    376.65,
+    679.99,
+    1130.3,
+    719.52
+   ],
+   "confidence": 0.7932055592536926,
+   "calibration": "synthetic_only",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "optical read of E-13B glyph shapes; magnetic ink is NOT verified",
+    "confidence 0.793 >= threshold 0.462 (synthetic_only)",
+    "derived from the MICR line (cheque_number); optical read, magnetic ink not verified"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "a69ed12f10a8eb9f3cdbc1101fad065295303539290b049e37ca7cb6c36fa042",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.90781,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "e13b-template-ncc:GnuMICR.otf"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "micr.optical_segment_classify"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "micr_line"
+    ]
+   }
+  },
+  "micr_line": {
+   "name": "micr_line",
+   "status": "confident",
+   "raw_text": "⑆805752⑆ ⑈751706897⑈ 674766 31",
+   "value": {
+    "layout": "synthetic_v1",
+    "cheque_number": "805752",
+    "micr_code": "751706897",
+    "city_code": "751",
+    "bank_code": "706",
+    "branch_code": "897",
+    "account_short": "674766",
+    "txn_code": "31"
+   },
+   "box": [
+    376.65,
+    679.99,
+    1130.3,
+    719.52
+   ],
+   "confidence": 0.7932055592536926,
+   "calibration": "synthetic_only",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "optical read of E-13B glyph shapes; magnetic ink is NOT verified",
+    "confidence 0.793 >= threshold 0.462 (synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "a69ed12f10a8eb9f3cdbc1101fad065295303539290b049e37ca7cb6c36fa042",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.90781,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "e13b-template-ncc:GnuMICR.otf"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "micr.optical_segment_classify"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "micr_code": {
+   "name": "micr_code",
+   "status": "confident",
+   "raw_text": "⑆805752⑆ ⑈751706897⑈ 674766 31",
+   "value": "751706897",
+   "box": [
+    376.65,
+    679.99,
+    1130.3,
+    719.52
+   ],
+   "confidence": 0.7932055592536926,
+   "calibration": "synthetic_only",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "optical read of E-13B glyph shapes; magnetic ink is NOT verified",
+    "confidence 0.793 >= threshold 0.462 (synthetic_only)",
+    "derived from the MICR line (micr_code); optical read, magnetic ink not verified"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "a69ed12f10a8eb9f3cdbc1101fad065295303539290b049e37ca7cb6c36fa042",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.90781,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "e13b-template-ncc:GnuMICR.otf"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "micr.optical_segment_classify"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "micr_line"
+    ]
+   }
+  },
+  "payee": {
+   "name": "payee",
+   "status": "uncertain",
+   "raw_text": "Prakash Bose",
+   "value": "PRAKASH BOSE",
+   "box": [
+    160.57,
+    199.41,
+    417.96,
+    244.96
+   ],
+   "confidence": 0.9326710897990903,
+   "calibration": "synthetic_only",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "confidence 0.933 < threshold 0.977 (synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "af60c16a1fdebb66e9da60d382659af8bcea8fd8e13254a62ee824315b02c77a",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.9142,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06"
+    ],
+    "chosen_candidate_source": "unconstrained",
+    "normalisation": [
+     {
+      "step": "payee.normalise",
+      "rule": "collapse spaces, strip edge punctuation, upper-case"
+     }
+    ],
+    "steps": [
+     "preprocess",
+     "detect",
+     "payee.normalise",
+     "payee.secondary_paths"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "amount_words": {
+   "name": "amount_words",
+   "status": "uncertain",
+   "raw_text": "sIX HUNDRED AND FIFTY FOUR ONLY",
+   "value": 65400,
+   "box": [
+    97.69,
+    257.8,
+    1104.16,
+    410.41
+   ],
+   "confidence": 0.08340028958870008,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no candidate parsed; top-1 error: unknown token 'o' (no vocabulary word within edit distance 0)",
+    "no usable value",
+    "value from secondary path 'words:clean+vocab_constrained'; primary reading was \"spoos - RUPEES SEVEN O.AL TENTHOUSAN' THREE Hunshes and Fifty four ones of 1 000\" -> None (uncalibrated: kept uncertain)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "4fcb27095c70a8341a5d51ba60afdaa6d9694b3529099fee864ddde5422044df",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.89558,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06"
+    ],
+    "chosen_candidate_source": "words:clean+vocab_constrained",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "line_split",
+     "amount_words.parse_candidates",
+     "amount_words.secondary_paths",
+     "amount_words.value_from_secondary"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "amount_figures": {
+   "name": "amount_figures",
+   "status": "uncertain",
+   "raw_text": "710354",
+   "value": 71035400,
+   "box": [
+    1273.05,
+    279.64,
+    1453.68,
+    333.14
+   ],
+   "confidence": 0.4382731357769281,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "other candidates parse to different amounts: [71055400]",
+    "no calibrated threshold for amount_figures (calibration=synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "06f8723a9cadfe71bb506cc34153fd62d506ee891fa015de67d0676f247d98ad",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.90821,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06"
+    ],
+    "chosen_candidate_source": "figures:digits_only",
+    "normalisation": [
+     {
+      "step": "amount_figures.select",
+      "chosen_rank": 0,
+      "normalisation": [
+       "strip currency/terminators/spaces: '710,3541-' -> '710,3541'",
+       "slash look-alike terminator stripped: '710,3541-' -> '710,354'"
+      ]
+     }
+    ],
+    "steps": [
+     "preprocess",
+     "detect",
+     "amount_figures.parse_candidates",
+     "amount_figures.select",
+     "amount_figures.secondary_paths"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "amount_paise": {
+   "name": "amount_paise",
+   "status": "uncertain",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "amount in words (65400) differs from amount in figures (71035400): no value chosen (rule EX-01 decides)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": [
+     "amount_words",
+     "amount_figures"
+    ]
+   }
+  },
+  "date": {
+   "name": "date",
+   "status": "uncertain",
+   "raw_text": "11032026",
+   "value": "2026-03-11",
+   "box": [
+    1190.26,
+    74.77,
+    1573.0,
+    137.44
+   ],
+   "confidence": 0.7052349664139903,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no calibrated threshold for date (calibration=synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "10bfad4e17ebfce900dd08d35eff42e60a5097e7f0e9e5a2f6a3b4cc7c1c11d2",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.95596,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06",
+     "date_digit_cnn:digits_20261125_231155"
+    ],
+    "chosen_candidate_source": "digit_cnn",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "remove_box_lines",
+     "date_boxes",
+     "date.window",
+     "digit_cnn"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "signatory_name": {
+   "name": "signatory_name",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": null,
+   "reasons": [
+    "no reader for the printed signatory name yet"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "signature_image": {
+   "name": "signature_image",
+   "status": "uncertain",
+   "raw_text": null,
+   "value": {
+    "crop_sha256": "4006b23c00bfe1be7758934649eeca6956667bcf4ea994c4ef11a99b081325ed",
+    "crop_path": "C:/Users/arjun/Desktop/pyTutirial/OPENCV/chequeCheckV2/data/store/4006b23c00bfe1be7758934649eeca6956667bcf4ea994c4ef11a99b081325ed.png"
+   },
+   "box": [
+    1102.54,
+    459.0,
+    1578.67,
+    548.57
+   ],
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "signature region located; it is assessed by the signature check, not read as text",
+    "signature REGION located (image crop); localisation has no calibrated threshold; similarity is assessed by SG-01, never authenticity"
+   ],
+   "provenance": {
+    "image_sha256": "6c6e1af558b55764b2e3f14abf2d11c84f7071dba3a1514bfba85a739fdf0e3c",
+    "crop_sha256": "4006b23c00bfe1be7758934649eeca6956667bcf4ea994c4ef11a99b081325ed",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.8788,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "crossing_status": {
+   "name": "crossing_status",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": null,
+   "reasons": [
+    "no crossing-line detector yet (rule RL-04 reports not_checked)"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "bearer_status": {
+   "name": "bearer_status",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": null,
+   "reasons": [
+    "no bearer-strike detector yet (rule RL-04 reports not_checked)"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "alteration_regions": {
+   "name": "alteration_regions",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "cts2010_synthetic",
+   "extracted_at": null,
+   "reasons": [
+    "no alteration/tampering detector yet (rule RL-03 reports not_checked)"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  }
+ }
+}

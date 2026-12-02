@@ -25,6 +25,13 @@ export default function SystemPage({ s }: { s: Session }) {
         actions={<Button variant="secondary" icon={RefreshCw} onClick={() => { health.reload(); latest.reload(); }} loading={health.loading && !!health.data}>Refresh</Button>} />
       <ReadOnlyBanner what="system status and model versions" />
       <div className="grid gap-6 lg:grid-cols-2">
+        {health.data?.storage && health.data.storage.persistent !== true && (
+          <InlineAlert tone={health.data.storage.persistent === false ? "danger" : "warning"} className="lg:col-span-2" title="Data storage">
+            {health.data.storage.note}. {health.data.storage.persistent === false
+              ? "Enable persistent storage for the backend (Hugging Face Space: persistent storage, mounted at /data) before relying on the audit trail."
+              : "Set CHEQUECHECK_STORAGE on the server once storage persistence is confirmed."}
+          </InlineAlert>
+        )}
         <Card title="Component readiness" icon={Cpu} subtitle="GET /health" actions={health.data && <ChainBadge ok={health.data.audit_chain.ok} detail={health.data.audit_chain.detail} />}>
           {health.loading && !health.data ? <Skeleton className="h-48" /> : health.error ? <InlineAlert tone="danger">{health.error}</InlineAlert> : (
             <ul className="divide-y divide-line-soft">

@@ -23,6 +23,7 @@ const ChequeAuditPage = lazy(() => import("./pages/ChequeAuditPage"));
 const SystemPage = lazy(() => import("./pages/SystemPage"));
 const AccountsPage = lazy(() => import("./pages/AccountsPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const UsersPage = lazy(() => import("./pages/UsersPage"));
 
 type Resolved = { key: string; crumbs: { label: string; to?: string }[]; allowed: boolean; node: ReactNode };
 
@@ -46,6 +47,7 @@ function resolve(route: Route, s: Session): Resolved {
         : { key: "/audit", crumbs: [home, { label: "Audit log" }], allowed: can.audit(r), node: <AuditLogPage /> };
     case "system": return { key: "/system", crumbs: [home, { label: PAGE_TITLE["/system"] }], allowed: r === "bank_admin" || r === "auditor", node: <SystemPage s={s} /> };
     case "accounts": return { key: "/accounts", crumbs: [home, { label: PAGE_TITLE["/accounts"] }], allowed: can.admin(r), node: <AccountsPage /> };
+    case "users": return { key: "/users", crumbs: [home, { label: PAGE_TITLE["/users"] }], allowed: can.usersRead(r), node: <UsersPage s={s} /> };
     case "settings": return { key: "/settings", crumbs: [home, { label: PAGE_TITLE["/settings"] }], allowed: true, node: <SettingsPage s={s} /> };
     default: return { key: "404", crumbs: [home, { label: "Not found" }], allowed: true, node: <NotFound /> };
   }

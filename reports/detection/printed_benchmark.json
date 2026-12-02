@@ -1,0 +1,58 @@
+{
+ "trocr": {
+  "cts2010_synthetic:ifsc": {
+   "n": 150,
+   "parsed_exact": 147,
+   "contains": 147,
+   "cer": 0.002
+  },
+  "cts2010_synthetic:account_number": {
+   "n": 150,
+   "parsed_exact": 150,
+   "contains": 150,
+   "cer": 0.0
+  },
+  "idrbt:ifsc": {
+   "n": 112,
+   "parsed_exact": 101,
+   "contains": 101,
+   "cer": 0.653
+  },
+  "idrbt:account_number": {
+   "n": 112,
+   "parsed_exact": 100,
+   "contains": 103,
+   "cer": 0.04
+  },
+  "_sec_per_crop": 0.225,
+  "_reader": "microsoft/trocr-base-printed@93450be3f1ed"
+ },
+ "paddle": {
+  "cts2010_synthetic:ifsc": {
+   "n": 150,
+   "parsed_exact": 150,
+   "contains": 149,
+   "cer": 0.001
+  },
+  "cts2010_synthetic:account_number": {
+   "n": 150,
+   "parsed_exact": 150,
+   "contains": 150,
+   "cer": 0.0
+  },
+  "idrbt:ifsc": {
+   "n": 112,
+   "parsed_exact": 107,
+   "contains": 107,
+   "cer": 0.66
+  },
+  "idrbt:account_number": {
+   "n": 112,
+   "parsed_exact": 97,
+   "contains": 97,
+   "cer": 0.052
+  },
+  "_sec_per_crop": 0.174,
+  "_reader": "paddleocr 2.10.0 (PP-OCR en, rec only, CPU)"
+ }
+}

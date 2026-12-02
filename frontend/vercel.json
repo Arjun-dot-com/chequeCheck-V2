@@ -1,13 +1,60 @@
 {
   "rewrites": [
-    { "source": "/auth/:path*", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/auth/:path*" },
-    { "source": "/cheques", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/cheques" },
-    { "source": "/cheques/:path*", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/cheques/:path*" },
-    { "source": "/review-queue", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/review-queue" },
-    { "source": "/checker-queue", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/checker-queue" },
-    { "source": "/health", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/health" },
-    { "source": "/healthz", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/healthz" },
-    { "source": "/audit", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/audit" },
-    { "source": "/scan", "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/scan" }
+    {
+      "source": "/auth/:path*",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/auth/:path*"
+    },
+    {
+      "source": "/cheques",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/cheques"
+    },
+    {
+      "source": "/cheques/:path*",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/cheques/:path*"
+    },
+    {
+      "source": "/review-queue",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/review-queue"
+    },
+    {
+      "source": "/checker-queue",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/checker-queue"
+    },
+    {
+      "source": "/health",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/health"
+    },
+    {
+      "source": "/healthz",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/healthz"
+    },
+    {
+      "source": "/audit",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/audit"
+    },
+    {
+      "source": "/scan",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/scan"
+    },
+    {
+      "source": "/me",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/me"
+    },
+    {
+      "source": "/me/:path*",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/me/:path*"
+    },
+    {
+      "source": "/users",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/users"
+    },
+    {
+      "source": "/users/:path*",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/users/:path*"
+    },
+    {
+      "source": "/activity",
+      "destination": "https://arjun-vijayakumar-chequecheck-v2-api.hf.space/activity"
+    }
   ]
 }

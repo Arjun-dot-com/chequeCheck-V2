@@ -1,0 +1,16 @@
+# IDRBT real-bank leaves (Axis, Canara, ICICI, Syndicate) - TEMPLATE FALLBACK regions (Phase 3).
+# Only the regions that were seen to fit all four banks when the CTS-2010 profile was drawn on IDRBT leaves
+# (reports/idrbt/cts2010_template_on_idrbt.jpg) are kept. IFSC, account number, signature and bank block sit in
+# bank-specific places on real leaves, so there is NO fallback for them: if the detector does not find them they stay
+# not_detected (a wrong crop would be worse than no crop). Fallback crops are never confident.
+# Coordinates are copied from cts2010.yaml (same 202 x 92 mm leaf); per-bank profiles are Phase 5 work.
+version: "profile-idrbt-1.0.0"
+leaf_mm: [202.0, 92.0]
+regions:
+  payee:          [0.069, 0.190, 0.851, 0.293]
+  amount_words:   [0.025, 0.293, 0.723, 0.489]
+  amount_figures: [0.743, 0.321, 0.973, 0.440]
+  date:           [0.728, 0.065, 0.975, 0.163]
+  micr_line:      [0.188, 0.870, 0.743, 0.962]
+min_anchor_detections: 2
+page_contour_min_area_frac: 0.25

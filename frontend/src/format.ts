@@ -137,6 +137,7 @@ export const RULE_NAME: Record<string, string> = {
   "AC-06": "Not presented before (duplicate)",
   "SG-01": "Signature similarity to reference",
   "TM-02": "Behaviour vs account history",
+  "FM-01": "Cheque format identified",
 };
 export const ruleName = (id: string) => RULE_NAME[id] ?? (id.startsWith("field:") ? `${FIELD_LABEL[id.slice(6)] ?? id.slice(6)} needs confirmation` : id === "risk:high" ? "High (uncalibrated) risk band" : id === "all-checks" ? "All required checks passed" : id);
 
@@ -147,6 +148,7 @@ export const CHECK_GROUPS: { key: string; name: string; match: (id: string) => b
   { key: "ac", name: "Account checks", match: (id) => id.startsWith("AC") },
   { key: "sg", name: "Signature checks", match: (id) => id.startsWith("SG") },
   { key: "tm", name: "Tampering & behaviour", match: (id) => id.startsWith("TM") },
+  { key: "fm", name: "Cheque format", match: (id) => id.startsWith("FM") },
 ];
 
 /** Plain-language explanation of a check result, keeping the backend reason visible alongside. */
@@ -164,6 +166,7 @@ export function explainCheck(rule: string, outcome: Outcome): string | null {
     "AC-04": "Recorded balance may not cover the amount.",
     "AC-05": "Details do not match the Positive Pay registration.",
     "AC-06": "This cheque appears to have been presented before.",
+    "FM-01": "The cheque's layout did not match a known format, or a manual choice contradicts the automatic result.",
     "SG-01": "Signature similarity to the reference specimen is below the acceptance threshold. Similarity is not proof of authenticity.",
   };
   return failing && map[rule] ? map[rule] + human : null;
@@ -279,3 +282,11 @@ export function formatBytes(bytes: number) {
 export function titleCase(s: string) {
   return s.replace(/[_.]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
+
+/* ── Cheque formats (Phase 3) ────────────────────────────────────── */
+export const FORMAT_LABEL: Record<string, string> = {
+  cts2010_synthetic: "CTS-2010 (project layouts)", idrbt: "IDRBT real-bank leaf", unknown: "Unknown format",
+};
+export const FORMAT_STATUS_LABEL: Record<string, string> = {
+  identified: "identified automatically", manual: "chosen manually", unknown: "not identified", unavailable: "identifier unavailable",
+};

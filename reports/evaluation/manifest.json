@@ -1,0 +1,917 @@
+[
+ {
+  "sample_id": "cts2010_synthetic/test_00000",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00000.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00001",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00001.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00002",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00002.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00003",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00003.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00004",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00004.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00005",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00005.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00006",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00006.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00007",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00007.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00008",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00008.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00009",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00009.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00010",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00010.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00011",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00011.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00012",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00012.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00013",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00013.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00014",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00014.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00015",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00015.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00016",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00016.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00017",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00017.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00018",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00018.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00019",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00019.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00020",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00020.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00021",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00021.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00022",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00022.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00023",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00023.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00024",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00024.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00025",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00025.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00026",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00026.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00027",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00027.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00028",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00028.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00029",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00029.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00030",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00030.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00031",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00031.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00032",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00032.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00033",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00033.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00034",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00034.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00035",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00035.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00036",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00036.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00037",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00037.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00038",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00038.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00039",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00039.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00040",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00040.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00041",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00041.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00042",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00042.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00043",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00043.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00044",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00044.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00045",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00045.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00046",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00046.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00047",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00047.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00048",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00048.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00049",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00049.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00050",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00050.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00051",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00051.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00052",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00052.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00053",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00053.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00054",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00054.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00055",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00055.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00056",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00056.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00057",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00057.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00058",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00058.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00059",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00059.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00060",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00060.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00061",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00061.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00062",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00062.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00063",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00063.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00064",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00064.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00065",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00065.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00066",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00066.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00067",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00067.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00068",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00068.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00069",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00069.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00070",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00070.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00071",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00071.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00072",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00072.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00073",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00073.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00074",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00074.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00075",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00075.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00076",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00076.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00077",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00077.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00078",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00078.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00079",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00079.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00080",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00080.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00081",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00081.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00082",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00082.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00083",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00083.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00084",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00084.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00085",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00085.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00086",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00086.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00087",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00087.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00088",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00088.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00089",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00089.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00090",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00090.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00091",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00091.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00092",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00092.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00093",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00093.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00094",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00094.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00095",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00095.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00096",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00096.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00097",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00097.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00098",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00098.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00099",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00099.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00100",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00100.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00101",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00101.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00102",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00102.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00103",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00103.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00104",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00104.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00105",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00105.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00106",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00106.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00107",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00107.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00108",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00108.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00109",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00109.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00110",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00110.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00111",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00111.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00112",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00112.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00113",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00113.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00114",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00114.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00115",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00115.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00116",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00116.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00117",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00117.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00118",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00118.jpg"
+ },
+ {
+  "sample_id": "cts2010_synthetic/test_00119",
+  "dataset": "cts2010_synthetic",
+  "image_path": "data/synth/v1/test/images/test_00119.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_01",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_16.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_06",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_25.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_08",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_24.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_09",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_21.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_13",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_19.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_14",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_01.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_15",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_13.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_16",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_28.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_17",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_12.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_20",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_26.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_25",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_02.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_26",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_08.jpg"
+ },
+ {
+  "sample_id": "cts2010_printout/tpl_29",
+  "dataset": "cts2010_printout",
+  "image_path": "data/printout/photos/page_05.jpg"
+ },
+ {
+  "sample_id": "idrbt/Cheque 083657.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 083657.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 100831.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 100831.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 100832.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 100832.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 120613.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 120613.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 120614.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 120614.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309061.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309061.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309067.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309067.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309068.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309068.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309074.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309074.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309075.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309075.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309082.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309082.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309089.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309089.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309090.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309090.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309091.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309091.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309092.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309092.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309093.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309093.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309094.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309094.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309095.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309095.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309096.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309096.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309097.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309097.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309098.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309098.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309099.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309099.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309100.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309100.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309101.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309101.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309102.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309102.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309103.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309103.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309104.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309104.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309105.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309105.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309106.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309106.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309107.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309107.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309108.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309108.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309109.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309109.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309110.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309110.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309111.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309111.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309112.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309112.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309113.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309113.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309114.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309114.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309115.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309115.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309116.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309116.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309117.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309117.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309118.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309118.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309125.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309125.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309126.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309126.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309127.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309127.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309128.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309128.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309129.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309129.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309130.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309130.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309139.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309139.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309153.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309153.tif"
+ },
+ {
+  "sample_id": "idrbt/Cheque 309160.tif",
+  "dataset": "idrbt",
+  "image_path": "datasets/idrbt/images/Cheque 309160.tif"
+ }
+]

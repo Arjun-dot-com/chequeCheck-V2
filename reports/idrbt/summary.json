@@ -1,0 +1,146 @@
+{
+ "extraction": {
+  "zip": "C:\\Users\\arjun\\Desktop\\pyTutirial\\OPENCV\\chequeCheckV2\\datasets\\idrbt\\raw\\idrbt_dataset.zip",
+  "skipped": true
+ },
+ "zip_entries": 0,
+ "images": 112,
+ "readable": 112,
+ "unreadable": [],
+ "formats": {
+  "TIFF": 112
+ },
+ "modes": {
+  "RGB": 112
+ },
+ "dpi": {
+  "300.0": 112
+ },
+ "compression": {
+  "raw": 112
+ },
+ "orientation": {
+  "landscape": 112
+ },
+ "width_px": {
+  "min": 2365,
+  "median": 2365.0,
+  "max": 2387
+ },
+ "height_px": {
+  "min": 1065,
+  "median": 1079.0,
+  "max": 1100
+ },
+ "width_mm": {
+  "min": 200.2,
+  "median": 200.2,
+  "max": 202.1
+ },
+ "height_mm": {
+  "min": 90.2,
+  "median": 91.4,
+  "max": 93.1
+ },
+ "sharpness_laplacian_var": {
+  "min": 393.2,
+  "median": 1911.3000000000002,
+  "max": 2254.8
+ },
+ "mean_brightness": {
+  "min": 208.0,
+  "median": 228.0,
+  "max": 230.6
+ },
+ "banks": {
+  "AXIS BANK": 87,
+  "ICICI BANK": 8,
+  "SYNDICATE BANK": 7,
+  "CANARA BANK": 10
+ },
+ "label_rows": 112,
+ "images_without_label_row": [],
+ "label_rows_without_image": [],
+ "duplicates": {
+  "exact_duplicates": [],
+  "near_duplicate_pairs": []
+ },
+ "annotation_types": {
+  "image_level_metadata": {
+   "available": true,
+   "fields": [
+    "bank",
+    "writer ids",
+    "pen ids",
+    "ink colour (via pens.csv)"
+   ],
+   "count": 112
+  },
+  "field_bounding_boxes": {
+   "available": false,
+   "count": 0
+  },
+  "handwritten_transcriptions": {
+   "available": true,
+   "fields": [
+    "payee (2 parts)",
+    "amount in words (2 parts)",
+    "amount in figures (2 parts)"
+   ],
+   "count": 112,
+   "note": "per writer, NOT per field position; no date transcription"
+  },
+  "printed_field_transcriptions": {
+   "available": false,
+   "count": 0,
+   "note": "cheque number is available from the file name (it equals the MICR serial); IFSC/account/bank address are not labelled"
+  },
+  "signature_annotations": {
+   "available": false,
+   "count": 0
+  },
+  "pen_ink_annotations": {
+   "available": true,
+   "count": 112,
+   "fields": [
+    "pen1_id",
+    "pen2_id",
+    "ink colour"
+   ],
+   "note": "per writer (which pen wrote which text), not per pixel/region"
+  },
+  "date_labels": {
+   "available": false,
+   "count": 0
+  }
+ },
+ "label_notes": {
+  "main_sheet": "cheque data",
+  "pen_sheet_rows": 14,
+  "label_rows": 112,
+  "derivation_rule": "final amount = writer-2 text PREPENDED to writer-1 text (words and figures); payee order is NOT derived (observed both prefix and suffix, sometimes without a space)"
+ },
+ "label_qa": {
+  "derived_amount_consistent": 97,
+  "needs_manual_verification": 15,
+  "rows_with_flags": 15,
+  "same_ink_colour_pairs": 112,
+  "flag_counts": {
+   "writer-1 words": 2,
+   "combined words": 5,
+   "combined words do not parse": 6,
+   "writer-2 text has 1 part(s), expected 3": 4,
+   "writer-1 words do not parse": 1
+  }
+ },
+ "pens": 14,
+ "ink_colours": {
+  "blue": 7,
+  "black": 7
+ },
+ "visuals": [
+  "samples_by_bank.jpg",
+  "cts2010_template_on_idrbt.jpg",
+  "idrbt_vs_cts2010.jpg"
+ ]
+}

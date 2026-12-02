@@ -1,0 +1,85 @@
+{
+ "case": "recapture_blur",
+ "title": "Image too blurred: recapture before any decision",
+ "format": "idrbt",
+ "mode": "presenting",
+ "rules_version": "rules-1.4.0",
+ "decision": {
+  "outcome": "RECAPTURE",
+  "step": 1,
+  "deciding_rule": "IQ-01",
+  "reasons": [
+   "recapture needed: blur: Laplacian variance 6.0 < 20.0"
+  ],
+  "return_reasons": [],
+  "release_date": null
+ },
+ "risk": {
+  "band": "low",
+  "reasons": [
+   "no risk inputs applicable in this mode"
+  ],
+  "calibrated": false,
+  "inputs": [
+   "SG-01",
+   "AC-05",
+   "TM-02"
+  ]
+ },
+ "explanation": {
+  "format": {
+   "format": "idrbt",
+   "status": "identified",
+   "layout": "idrbt/axis",
+   "selection": "automatic"
+  },
+  "checks_by_scope": {
+   "universal": [
+    {
+     "rule_id": "IQ-01",
+     "outcome": "fail_verified",
+     "outcome_meaning": "failed (verified: every input field confident)",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "recapture needed: blur: Laplacian variance 6.0 < 20.0",
+     "evidence": {
+      "metrics": {
+       "width_px": 1600,
+       "height_px": 760,
+       "laplacian_var": 6.0,
+       "glare_frac": 0.01,
+       "skew_deg": 0.4
+      }
+     },
+     "source_fields": {}
+    }
+   ],
+   "cts2010": [],
+   "idrbt": []
+  },
+  "decision": {
+   "outcome": "RECAPTURE",
+   "step": 1,
+   "step_meaning": "image quality failure -> recapture",
+   "deciding_rule": "IQ-01",
+   "return_reasons": [],
+   "release_date": null,
+   "triggers": [
+    {
+     "key": "recapture needed",
+     "why": "blur: Laplacian variance 6.0 < 20.0"
+    }
+   ]
+  },
+  "summary": {
+   "not_checked_required": [],
+   "not_checked_optional": [],
+   "not_applicable": [],
+   "failed": [
+    "IQ-01"
+   ]
+  }
+ }
+}

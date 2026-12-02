@@ -1,16 +1,38 @@
-import { Activity, CheckCircle2, ClipboardEdit, Gavel, GitCompare, Link2, Link2Off, ShieldAlert, Undo2, Upload, type LucideIcon } from "lucide-react";
+import {
+  Activity, CheckCircle2, ClipboardEdit, Download, Gavel, GitCompare, KeyRound, Layers, Link2, Link2Off, LogIn, MessageSquare, PencilLine,
+  Play, ShieldAlert, Undo2, Upload, UserCog, UserPlus, type LucideIcon,
+} from "lucide-react";
 import { Badge, CopyButton } from "../common/primitives";
 
 export const ACTION_META: Record<string, { label: string; icon: LucideIcon }> = {
-  "cheque.received": { label: "Cheque received", icon: Upload },
+  "cheque.received": { label: "Uploaded cheque", icon: Upload },
   "cheque.stage": { label: "Stage advanced", icon: Activity },
   "cheque.decision": { label: "System decision", icon: Gavel },
   "cheque.replay": { label: "Re-run & compare", icon: GitCompare },
-  "cheque.final_outcome": { label: "Final outcome", icon: CheckCircle2 },
-  "review.propose": { label: "Receiver proposal", icon: ClipboardEdit },
+  "cheque.replay_requested": { label: "Requested re-run & compare", icon: GitCompare },
+  "cheque.final_outcome": { label: "Final decision", icon: CheckCircle2 },
+  "cheque.format_selected": { label: "Chose format at upload", icon: Layers },
+  "cheque.format_identified": { label: "Format identified", icon: Layers },
+  "cheque.format_override": { label: "Changed cheque format", icon: Layers },
+  "cheque.base_run_set": { label: "Re-processed after format change", icon: Activity },
+  "review.start": { label: "Started review", icon: Play },
+  "field.corrected": { label: "Corrected field", icon: PencilLine },
+  "review.remark": { label: "Added review remark", icon: MessageSquare },
+  "review.propose": { label: "Reviewed (proposal)", icon: ClipboardEdit },
   "review.proposal_blocked": { label: "Proposal blocked", icon: ShieldAlert },
-  "review.check_approve": { label: "Checker approved", icon: CheckCircle2 },
-  "review.check_reject": { label: "Returned to receiver", icon: Undo2 },
+  "review.check_approve": { label: "Checker verification: approved", icon: CheckCircle2 },
+  "review.check_reject": { label: "Checker verification: returned", icon: Undo2 },
+  "report.exported": { label: "Exported report", icon: Download },
+  "user.created": { label: "Created user", icon: UserPlus },
+  "user.role_changed": { label: "Changed user role", icon: UserCog },
+  "user.status_changed": { label: "Changed user status", icon: UserCog },
+  "user.profile_updated": { label: "Updated user profile", icon: UserCog },
+  "user.password_reset": { label: "Reset user password", icon: KeyRound },
+  "user.password_changed": { label: "Changed own password", icon: KeyRound },
+  "user.login": { label: "Signed in", icon: LogIn },
+  "user.login_failed": { label: "Failed sign-in", icon: ShieldAlert },
+  "user.login_refused": { label: "Sign-in refused", icon: ShieldAlert },
+  "user.seeded_shared_account": { label: "Shared role account created", icon: UserPlus },
 };
 export const actionLabel = (a: string) => ACTION_META[a]?.label ?? a;
 export const actionIcon = (a: string) => ACTION_META[a]?.icon ?? Activity;

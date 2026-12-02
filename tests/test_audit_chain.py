@@ -4,9 +4,35 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 
 from core.db import AuditLog, audit, get_engine, store_blob, verify_chain
+
+
+def _attacker_drops_triggers(engine) -> None:  # noqa: ANN001
+    """Simulates someone with raw database access: the triggers are gone, only the hash chain remains."""
+    with engine.begin() as conn:
+        conn.execute(text("DROP TRIGGER IF EXISTS auditlog_no_update"))
+        conn.execute(text("DROP TRIGGER IF EXISTS auditlog_no_delete"))
+
+
+def test_update_and_delete_refused_by_database(tmp_path: Path) -> None:
+    engine = _fill(tmp_path)
+    with Session(engine) as s:
+        row = s.exec(select(AuditLog).where(AuditLog.id == 3)).one()
+        row.payload = row.payload.replace("DECIDED", "APPROVED")
+        s.add(row)
+        with pytest.raises(IntegrityError, match="append-only"):
+            s.commit()
+    with Session(engine) as s:
+        s.delete(s.exec(select(AuditLog).where(AuditLog.id == 2)).one())
+        with pytest.raises(IntegrityError, match="append-only"):
+            s.commit()
+    with Session(engine) as s:
+        assert verify_chain(s)[0]
 
 
 def _fill(tmp_path: Path):  # noqa: ANN202
@@ -29,6 +55,7 @@ def test_chain_verifies(tmp_path: Path) -> None:
 
 def test_payload_tamper_detected(tmp_path: Path) -> None:
     engine = _fill(tmp_path)
+    _attacker_drops_triggers(engine)
     with Session(engine) as s:
         row = s.exec(select(AuditLog).where(AuditLog.id == 3)).one()
         row.payload = row.payload.replace("DECIDED", "APPROVED")
@@ -40,6 +67,7 @@ def test_payload_tamper_detected(tmp_path: Path) -> None:
 
 def test_delete_and_rehash_detected(tmp_path: Path) -> None:
     engine = _fill(tmp_path)
+    _attacker_drops_triggers(engine)
     with Session(engine) as s:
         s.delete(s.exec(select(AuditLog).where(AuditLog.id == 2)).one())
         s.commit()

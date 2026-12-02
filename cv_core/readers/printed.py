@@ -27,8 +27,38 @@ class IfscParse(BaseModel):
 
 
 def parse_ifsc(text: str) -> IfscParse:
+    """IFSC from recogniser text. Real leaves print a LABEL before the code ("IFS CODE - UTIB0000426",
+    "RTGS / NEFT IFSC Code : ICIC0006308"): the code right after the label is used; otherwise a unique valid
+    11-character window. Two different valid candidates -> failure (ambiguous), never a guess."""
     t = re.sub(r"[^A-Za-z0-9|]", "", (text or "").upper())
-    t = re.sub(r"^IFS(C|CODE|CCODE)?", "", t) if len(t) > 11 else t
+    t0 = re.sub(r"^IFS(C|CODE|CCODE)?", "", t) if len(t) > 11 else t
+    if len(t0) == 11:
+        return _parse_ifsc11(t0)
+    if len(t) < 11:
+        return IfscParse(ok=False, reason=f"length {len(t)} != 11 after cleanup ({t!r})")
+    labels = list(re.finditer(r"IFSC?CODE|IFSC|CODE", t))
+    if labels:
+        tail = t[labels[-1].end():]
+        if len(tail) >= 11:
+            p = _parse_ifsc11(tail[:11])
+            if p.ok:
+                p.corrections.insert(0, f"label before code ignored: {t[:labels[-1].end()]!r}")
+                return p
+    found = {}
+    for i in range(len(t) - 10):
+        p = _parse_ifsc11(t[i:i + 11])
+        if p.ok:
+            found.setdefault(p.ifsc, p)
+    if len(found) == 1:
+        p = next(iter(found.values()))
+        p.corrections.insert(0, f"unique IFSC found inside {t!r}")
+        return p
+    if len(found) > 1:
+        return IfscParse(ok=False, reason=f"ambiguous: several valid IFSC candidates in {t!r}: {sorted(found)[:3]}")
+    return IfscParse(ok=False, reason=f"no valid IFSC in {t!r} (length {len(t)})")
+
+
+def _parse_ifsc11(t: str) -> IfscParse:
     if len(t) != 11:
         return IfscParse(ok=False, reason=f"length {len(t)} != 11 after cleanup ({t!r})")
     chars = list(t)

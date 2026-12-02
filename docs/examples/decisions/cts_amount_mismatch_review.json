@@ -1,0 +1,585 @@
+{
+ "case": "cts_amount_mismatch_review",
+ "title": "CTS-2010, words and figures disagree: always a human",
+ "format": "cts2010",
+ "mode": "presenting",
+ "rules_version": "rules-1.4.0",
+ "decision": {
+  "outcome": "NEEDS_REVIEW",
+  "step": 4,
+  "deciding_rule": "EX-01",
+  "reasons": [
+   "EX-01: hard rule unverified failure: words 4500000 paise != figures 4800000 paise — mismatches always go to review",
+   "field:amount_figures: critical field amount_figures is uncertain"
+  ],
+  "return_reasons": [],
+  "release_date": null
+ },
+ "risk": {
+  "band": "low",
+  "reasons": [
+   "no risk inputs applicable in this mode"
+  ],
+  "calibrated": false,
+  "inputs": [
+   "SG-01",
+   "AC-05",
+   "TM-02"
+  ]
+ },
+ "explanation": {
+  "format": {
+   "format": "cts2010_synthetic",
+   "status": "identified",
+   "layout": "cts2010_synthetic/nilgiri_meridian_bank",
+   "selection": "automatic"
+  },
+  "checks_by_scope": {
+   "universal": [
+    {
+     "rule_id": "IQ-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "image quality acceptable",
+     "evidence": {
+      "metrics": {
+       "width_px": 1600,
+       "height_px": 760,
+       "laplacian_var": 180.0,
+       "glare_frac": 0.01,
+       "skew_deg": 0.4
+      }
+     },
+     "source_fields": {}
+    },
+    {
+     "rule_id": "EX-01",
+     "outcome": "fail_unverified",
+     "outcome_meaning": "failed (unverified: an input field is not confident, or the evidence cannot be verified)",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "words 4500000 paise != figures 4800000 paise — mismatches always go to review",
+     "evidence": {
+      "words_paise": 4500000,
+      "figures_paise": 4800000,
+      "return_reason": "amount in words and figures differ",
+      "policy": "ex01_mismatch_always_review"
+     },
+     "source_fields": {
+      "amount_words": {
+       "state": "confident",
+       "value": 4500000,
+       "raw_text": "Forty five thousand only",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "amount_figures": {
+       "state": "uncertain",
+       "value": 4800000,
+       "raw_text": "48,000/-",
+       "confidence": 0.55,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-02",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "words parse",
+     "evidence": {},
+     "source_fields": {
+      "amount_words": {
+       "state": "confident",
+       "value": 4500000,
+       "raw_text": "Forty five thousand only",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-03",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "date 2026-11-28",
+     "evidence": {},
+     "source_fields": {
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-04",
+     "outcome": "not_checked",
+     "outcome_meaning": "not checked",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "format valid; master lookup not done (no lookup)",
+     "evidence": {},
+     "source_fields": {
+      "ifsc": {
+       "state": "confident",
+       "value": "XNMB0588338",
+       "raw_text": "XNMB0588338",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-05",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010; verified: MICR layout synthetic_v1; parsed cheque number = truth on 44/44 dev leaves",
+     "reason": "MICR structure valid (synthetic_v1); optical read only",
+     "evidence": {
+      "layout": "synthetic_v1",
+      "expected_layouts": [
+       "synthetic_v1"
+      ]
+     },
+     "source_fields": {
+      "micr_line": {
+       "state": "confident",
+       "value": {
+        "layout": "synthetic_v1",
+        "cheque_number": "441596",
+        "micr_code": "751703915",
+        "bank_code": "703",
+        "city_code": "751",
+        "branch_code": "915",
+        "account_short": "445948",
+        "txn_code": "11"
+       },
+       "raw_text": "micr (optical)",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-07",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "all required regions detected",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "RL-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "within validity (until 2027-02-28)",
+     "evidence": {
+      "valid_until": "2027-02-28"
+     },
+     "source_fields": {
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "RL-02",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "not post-dated",
+     "evidence": {},
+     "source_fields": {
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "RL-03",
+     "outcome": "not_checked",
+     "outcome_meaning": "not checked",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "component_unavailable: no alteration detector yet (never reported as pass)",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "RL-04",
+     "outcome": "not_checked",
+     "outcome_meaning": "not checked",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "component_unavailable: no bearer-strike / crossing detector yet",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-01",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-02",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-03",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-04",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-05",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-06",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "SG-01",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "TM-02",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "FM-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format cts2010",
+     "reason": "layout cts2010_synthetic/nilgiri_meridian_bank (similarity 0.91, margin 0.33; index format-index-20261202)",
+     "evidence": {
+      "format": "cts2010_synthetic",
+      "selection": "automatic"
+     },
+     "source_fields": {}
+    }
+   ],
+   "cts2010": [
+    {
+     "rule_id": "EX-06",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "cts2010",
+     "applicability": "CTS-2010 only; cheque format cts2010; verified: IFSC-prefix -> MICR bank code table consistent on 32/32 confident dev reads (fictional CTS-2010 banks)",
+     "reason": "MICR bank code 703 matches XNMB",
+     "evidence": {},
+     "source_fields": {
+      "micr_line": {
+       "state": "confident",
+       "value": {
+        "layout": "synthetic_v1",
+        "cheque_number": "441596",
+        "micr_code": "751703915",
+        "bank_code": "703",
+        "city_code": "751",
+        "branch_code": "915",
+        "account_short": "445948",
+        "txn_code": "11"
+       },
+       "raw_text": "micr (optical)",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "ifsc": {
+       "state": "confident",
+       "value": "XNMB0588338",
+       "raw_text": "XNMB0588338",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "CT-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "cts2010",
+     "applicability": "CTS-2010 only; cheque format cts2010; verified: arrangement relations held on 74-75/75 CTS-2010 dev leaves (detector boxes)",
+     "reason": "field arrangement consistent with cts2010",
+     "evidence": {
+      "relations": {
+       "micr_bottom": true,
+       "date_top_right": true,
+       "sig_above_micr": true
+      }
+     },
+     "source_fields": {
+      "amount_words": {
+       "state": "confident",
+       "value": 4500000,
+       "raw_text": "Forty five thousand only",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "micr_line": {
+       "state": "confident",
+       "value": {
+        "layout": "synthetic_v1",
+        "cheque_number": "441596",
+        "micr_code": "751703915",
+        "bank_code": "703",
+        "city_code": "751",
+        "branch_code": "915",
+        "account_short": "445948",
+        "txn_code": "11"
+       },
+       "raw_text": "micr (optical)",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "payee": {
+       "state": "confident",
+       "value": "ASHA VERMA",
+       "raw_text": "Asha Verma",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "signature": {
+       "state": "confident",
+       "value": null,
+       "raw_text": "",
+       "confidence": 0.0,
+       "source": "detector"
+      }
+     }
+    }
+   ],
+   "idrbt": [
+    {
+     "rule_id": "ID-01",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "idrbt",
+     "applicability": "IDRBT only; not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "IDRBT only rule; this cheque is cts2010",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "ID-02",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "idrbt",
+     "applicability": "IDRBT only; not applicable to this cheque (cts2010, presenting mode)",
+     "reason": "IDRBT only rule; this cheque is cts2010",
+     "evidence": {},
+     "source_fields": {}
+    }
+   ]
+  },
+  "decision": {
+   "outcome": "NEEDS_REVIEW",
+   "step": 4,
+   "step_meaning": "uncertain critical fields / required checks -> needs review",
+   "deciding_rule": "EX-01",
+   "return_reasons": [],
+   "release_date": null,
+   "triggers": [
+    {
+     "key": "EX-01",
+     "why": "hard rule unverified failure: words 4500000 paise != figures 4800000 paise — mismatches always go to review",
+     "check": {
+      "rule_id": "EX-01",
+      "outcome": "fail_unverified",
+      "outcome_meaning": "failed (unverified: an input field is not confident, or the evidence cannot be verified)",
+      "requirement": "required",
+      "hard": true,
+      "scope": "universal",
+      "applicability": "universal (all cheque formats); cheque format cts2010",
+      "reason": "words 4500000 paise != figures 4800000 paise — mismatches always go to review",
+      "evidence": {
+       "words_paise": 4500000,
+       "figures_paise": 4800000,
+       "return_reason": "amount in words and figures differ",
+       "policy": "ex01_mismatch_always_review"
+      },
+      "source_fields": {
+       "amount_words": {
+        "state": "confident",
+        "value": 4500000,
+        "raw_text": "Forty five thousand only",
+        "confidence": 0.96,
+        "source": "detector"
+       },
+       "amount_figures": {
+        "state": "uncertain",
+        "value": 4800000,
+        "raw_text": "48,000/-",
+        "confidence": 0.55,
+        "source": "detector"
+       }
+      }
+     }
+    },
+    {
+     "key": "field:amount_figures",
+     "why": "critical field amount_figures is uncertain",
+     "field": {
+      "name": "amount_figures",
+      "state": "uncertain",
+      "value": 4800000,
+      "raw_text": "48,000/-",
+      "confidence": 0.55,
+      "source": "detector"
+     }
+    }
+   ]
+  },
+  "summary": {
+   "not_checked_required": [],
+   "not_checked_optional": [
+    "EX-04",
+    "RL-03",
+    "RL-04"
+   ],
+   "not_applicable": [
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "SG-01",
+    "TM-02",
+    "ID-01",
+    "ID-02"
+   ],
+   "failed": [
+    "EX-01"
+   ]
+  }
+ }
+}

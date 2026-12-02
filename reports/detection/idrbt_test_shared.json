@@ -1,0 +1,75 @@
+{
+ "summary": {
+  "split": "test",
+  "weights": "models/detector/det_shared_20261202_195734/weights/best.pt",
+  "n": 40,
+  "n_amount_scored": 36,
+  "n_amount_flagged_excluded": 4,
+  "sec_per_cheque": 6.77,
+  "format": {
+   "idrbt": 37,
+   "unknown": 3
+  },
+  "amount_words": {
+   "exact": 11,
+   "n": 36,
+   "confident": 6,
+   "silent_errors": 0
+  },
+  "amount_figures": {
+   "exact": 3,
+   "n": 36,
+   "confident": 1,
+   "silent_errors": 0
+  },
+  "both_correct": 2,
+  "agree_but_wrong": 0,
+  "payee_mean_token_recall": 0.267,
+  "payee_all_tokens_found": 1,
+  "detection_presence": {
+   "account_number": {
+    "detector": 40
+   },
+   "amount_figures": {
+    "detector": 39,
+    "template_fallback": 1
+   },
+   "amount_words": {
+    "detector": 39,
+    "none": 1
+   },
+   "bank_block": {
+    "detector": 40
+   },
+   "date": {
+    "detector": 40
+   },
+   "ifsc": {
+    "detector": 40
+   },
+   "micr_line": {
+    "detector": 38,
+    "none": 2
+   },
+   "payee": {
+    "detector": 40
+   },
+   "signature": {
+    "detector": 40
+   }
+  },
+  "per_bank_amount_words_exact": {
+   "AXIS BANK": "2/24",
+   "CANARA BANK": "5/5",
+   "ICICI BANK": "2/4",
+   "SYNDICATE BANK": "2/3"
+  },
+  "per_bank_amount_figures_exact": {
+   "AXIS BANK": "3/24",
+   "CANARA BANK": "0/5",
+   "ICICI BANK": "0/4",
+   "SYNDICATE BANK": "0/3"
+  }
+ },
+ "items_path": "datasets/_eval/idrbt_test_shared_items.json (git-ignored: contains raw reads of real cheques)"
+}

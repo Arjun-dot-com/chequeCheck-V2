@@ -1,0 +1,123 @@
+{
+ "index_version": "format-index-20261202",
+ "index_sha256": "7c5938c619b3078fa8750e403edc58c0b7fcfbf903eca889bb1078ff731297f2",
+ "index_path": "models/formats/format-index-20261202.npz",
+ "thresholds": {
+  "min_similarity": 0.6,
+  "min_margin": 0.125
+ },
+ "n_references": 38,
+ "references_per_format": {
+  "idrbt": 8,
+  "cts2010_synthetic": 30
+ },
+ "fingerprint_ms_per_image": 304.4,
+ "test": {
+  "idrbt": {
+   "n": 51,
+   "correct": 47,
+   "unknown": 4,
+   "WRONG_FORMAT": 0,
+   "layout_correct_when_identified": 47
+  },
+  "printout_photos": {
+   "n": 28,
+   "correct": 28,
+   "unknown": 0,
+   "WRONG_FORMAT": 0,
+   "layout_correct_when_identified": 17
+  },
+  "synthetic_test": {
+   "n": 200,
+   "correct": 197,
+   "unknown": 3,
+   "WRONG_FORMAT": 0,
+   "layout_correct_when_identified": 128
+  }
+ },
+ "lookup_ms": 357.12,
+ "unknown_format_tests": {
+  "without_idrbt_references": {
+   "n_images_of_that_format": 51,
+   "came_out_unknown": 51,
+   "MISCLASSIFIED_AS_OTHER_FORMAT": 0
+  },
+  "without_cts2010_synthetic_references": {
+   "n_images_of_that_format": 228,
+   "came_out_unknown": 228,
+   "MISCLASSIFIED_AS_OTHER_FORMAT": 0
+  }
+ },
+ "errors": [
+  {
+   "path": "Cheque 309078.tif",
+   "set": "idrbt",
+   "true": "idrbt",
+   "pred": "unknown",
+   "layout_true": "idrbt/axis",
+   "layout_pred": "idrbt/axis",
+   "similarity": 0.5548,
+   "margin": 0.0558
+  },
+  {
+   "path": "Cheque 309108.tif",
+   "set": "idrbt",
+   "true": "idrbt",
+   "pred": "unknown",
+   "layout_true": "idrbt/axis",
+   "layout_pred": "cts2010_synthetic/aravalli_harbour_bank",
+   "similarity": 0.3897,
+   "margin": 0.0511
+  },
+  {
+   "path": "Cheque 309114.tif",
+   "set": "idrbt",
+   "true": "idrbt",
+   "pred": "unknown",
+   "layout_true": "idrbt/axis",
+   "layout_pred": "cts2010_synthetic/aravalli_harbour_bank",
+   "similarity": 0.3907,
+   "margin": 0.0303
+  },
+  {
+   "path": "Cheque 309129.tif",
+   "set": "idrbt",
+   "true": "idrbt",
+   "pred": "unknown",
+   "layout_true": "idrbt/axis",
+   "layout_pred": "cts2010_synthetic/aravalli_harbour_bank",
+   "similarity": 0.3735,
+   "margin": 0.0494
+  },
+  {
+   "path": "test_00012.jpg",
+   "set": "synthetic_test",
+   "true": "cts2010_synthetic",
+   "pred": "unknown",
+   "layout_true": "cts2010_synthetic/thar_sunrise_bank",
+   "layout_pred": "cts2010_synthetic/thar_sunrise_bank",
+   "similarity": 0.4469,
+   "margin": 0.1453
+  },
+  {
+   "path": "test_00039.jpg",
+   "set": "synthetic_test",
+   "true": "cts2010_synthetic",
+   "pred": "unknown",
+   "layout_true": "cts2010_synthetic/ganga_lotus_co_op_bank",
+   "layout_pred": "cts2010_synthetic/vindhya_peacock_bank",
+   "similarity": 0.3634,
+   "margin": 0.2501
+  },
+  {
+   "path": "test_00103.jpg",
+   "set": "synthetic_test",
+   "true": "cts2010_synthetic",
+   "pred": "unknown",
+   "layout_true": "cts2010_synthetic/kaveri_lantern_bank",
+   "layout_pred": "cts2010_synthetic/deccan_kite_bank_ltd",
+   "similarity": 0.5253,
+   "margin": 0.1848
+  }
+ ]
+}

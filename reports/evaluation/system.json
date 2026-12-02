@@ -1,0 +1,642 @@
+{
+ "scenarios": [
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "field:payee",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "pass",
+    "EX-03": "pass",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "confident",
+    "amount_figures": "confident",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "cts2010_clean_2",
+   "kind": "real (synthetic test leaf)",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "fb483511f81341e18fbce71700146bb0"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "pass",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "cts2010_clean_3",
+   "kind": "real (synthetic test leaf)",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "786ffe6383a04df18e18aa7962000fc0"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "idrbt",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "fail_unverified",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "idrbt_axis",
+   "kind": "real IDRBT test leaf",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "d54135c2244641aa9744d45a00863f89"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "idrbt",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "fail_unverified",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "idrbt_canara",
+   "kind": "real IDRBT test leaf",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "4e01d61f79b045c59c8334bc541902bf"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "idrbt",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "fail_unverified",
+    "EX-05": "pass",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "confident"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "idrbt_icici",
+   "kind": "real IDRBT test leaf",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "c4cb7bb322b14704a8e9a0ed1c721b9e"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "idrbt",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "fail_unverified",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "idrbt_syndicate",
+   "kind": "real IDRBT test leaf",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "fd53acaeaa744948bf7d8f7907a58cba"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "field:payee",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "pass",
+    "EX-03": "pass",
+    "EX-05": "pass",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "confident"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "rotated_5",
+   "kind": "constructed: rotation",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "301c3346b29749e6a5dca51dfbd856eb"
+  },
+  {
+   "outcome": "RECAPTURE",
+   "deciding_rule": "IQ-01",
+   "step": 1,
+   "format": null,
+   "format_status": null,
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "fail_verified"
+   },
+   "states": {
+    "payee": null,
+    "amount_words": null,
+    "amount_figures": null,
+    "date": null,
+    "micr_line": null
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "rotated_15",
+   "kind": "constructed: rotation",
+   "expected": [
+    "NEEDS_REVIEW",
+    "RECAPTURE",
+    "REJECTED",
+    "ON_HOLD"
+   ],
+   "cheque_id": "d172e9704e554f3ba83f80b00f171856"
+  },
+  {
+   "outcome": "RECAPTURE",
+   "deciding_rule": "IQ-01",
+   "step": 1,
+   "format": null,
+   "format_status": null,
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "fail_verified"
+   },
+   "states": {
+    "payee": null,
+    "amount_words": null,
+    "amount_figures": null,
+    "date": null,
+    "micr_line": null
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "blurry",
+   "kind": "constructed: heavy Gaussian blur",
+   "expected": [
+    "RECAPTURE"
+   ],
+   "cheque_id": "9a517163415847fa8e49d280f32e87eb"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "RL-01",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "pass",
+    "EX-03": "fail_unverified",
+    "EX-05": "pass",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "confident",
+    "amount_figures": "confident",
+    "date": "uncertain",
+    "micr_line": "confident"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "low_contrast",
+   "kind": "constructed: contrast reduced to 30%",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "d0568965a3ba4db3b9b7ae99ca032c12"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "fail_unverified",
+    "EX-03": "pass",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "obscured",
+   "kind": "constructed: amount in words covered, payee half covered",
+   "expected": [
+    "NEEDS_REVIEW",
+    "RECAPTURE",
+    "REJECTED",
+    "ON_HOLD"
+   ],
+   "cheque_id": "f6df05e7e632491eacb0ac6130bd9191"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-05",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "pass",
+    "EX-03": "fail_unverified",
+    "EX-05": "not_checked",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "confident",
+    "amount_figures": "confident",
+    "date": "uncertain",
+    "micr_line": "not_detected"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "missing_fields",
+   "kind": "constructed: date and MICR line removed",
+   "expected": [
+    "NEEDS_REVIEW",
+    "RECAPTURE",
+    "REJECTED",
+    "ON_HOLD"
+   ],
+   "cheque_id": "05ccbff4960741619c39837a9631b81e"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "unknown",
+   "format_status": "unknown",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "not_checked",
+    "EX-05": "not_checked",
+    "FM-01": "fail_unverified"
+   },
+   "states": {
+    "payee": "not_detected",
+    "amount_words": "not_detected",
+    "amount_figures": "not_detected",
+    "date": "not_detected",
+    "micr_line": "not_detected"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "unsupported_layout",
+   "kind": "constructed: printed text page (not a cheque)",
+   "expected": [
+    "NEEDS_REVIEW",
+    "RECAPTURE",
+    "REJECTED",
+    "ON_HOLD"
+   ],
+   "cheque_id": "b1caa1a0b4cc4417a57246b5f3462ce0"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "fail_unverified",
+    "EX-03": "fail_unverified",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "upside_down",
+   "kind": "constructed: CTS-2010 leaf upside down",
+   "expected": [
+    "NEEDS_REVIEW",
+    "RECAPTURE",
+    "REJECTED",
+    "ON_HOLD"
+   ],
+   "cheque_id": "2b4cfeffe5c845a59e5ce9ae332ef856"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "fail_unverified",
+    "EX-05": "pass",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "confident"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "invalid_date",
+   "kind": "real printout: written date 31/04/2046",
+   "expected": [
+    "NEEDS_REVIEW",
+    "RECAPTURE",
+    "REJECTED",
+    "ON_HOLD"
+   ],
+   "cheque_id": "be848cef8ed34543b78e7d1839c1271f"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "not_checked",
+    "EX-03": "fail_unverified",
+    "EX-05": "pass",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "confident"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "amount_mismatch",
+   "kind": "constructed: figures from another leaf pasted in (alteration)",
+   "expected": [
+    "NEEDS_REVIEW",
+    "RECAPTURE"
+   ],
+   "cheque_id": "3b0ade6adace4385b503db120e231852"
+  },
+  {
+   "outcome": "NEEDS_REVIEW",
+   "deciding_rule": "EX-01",
+   "step": 4,
+   "format": "cts2010_synthetic",
+   "format_status": "identified",
+   "confident_wrong_fields": [],
+   "checks": {
+    "IQ-01": "pass",
+    "EX-01": "fail_unverified",
+    "EX-03": "pass",
+    "EX-05": "fail_unverified",
+    "FM-01": "pass"
+   },
+   "states": {
+    "payee": "uncertain",
+    "amount_words": "uncertain",
+    "amount_figures": "uncertain",
+    "date": "uncertain",
+    "micr_line": "uncertain"
+   },
+   "passed": true,
+   "problems": [],
+   "scenario": "uncertain_ocr",
+   "kind": "constructed: heavy sensor noise",
+   "expected": "any outcome; safety properties only",
+   "cheque_id": "2b708eacc8b042c6987f8f613e359d70"
+  }
+ ],
+ "override": {
+  "cheque": "upside_down",
+  "status_code": 200,
+  "format_after": "cts2010_synthetic",
+  "selection": "manual",
+  "awaiting_review": true,
+  "recorded_by": "Bala Iyer",
+  "before": {
+   "format": "cts2010_synthetic",
+   "selection": "automatic",
+   "similarity": 0.626,
+   "status": "identified"
+  },
+  "passed": true
+ },
+ "attribution": {
+  "cheque_scenario": "cts2010_clean_2",
+  "review_status": 200,
+  "check_status": 200,
+  "uploader_retained": true,
+  "receiver_recorded": true,
+  "reviewer_recorded": true,
+  "checker_recorded": true,
+  "roles_at_time": {
+   "Uploaded": "uploader",
+   "Review started": "reviewer",
+   "Field corrected": "reviewer",
+   "Reviewed": "reviewer",
+   "Checked": "checker",
+   "Final decision": "checker",
+   "Report exported": "auditor"
+  },
+  "correction_keeps_original": true,
+  "spoof_body_rejected": true,
+  "self_check_refused": true,
+  "receiver_cannot_check": true,
+  "report_export_recorded": true,
+  "persistent_after_restart": true,
+  "chain_verified_after_restart": true,
+  "silent_edit_refused": true
+ },
+ "system": {
+  "model_load_s": 23.9,
+  "gpu_allocated_after_load_mb": 1360.0,
+  "gpu_peak_allocated_mb": 1559.6,
+  "gpu_device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "peak_rss_mb": 2193.0,
+  "api_ms": {
+   "POST /cheques": {
+    "n": 17,
+    "median": 67.4,
+    "p95": 172.9,
+    "max": 189.1
+   },
+   "GET /cheques/{id}": {
+    "n": 17,
+    "median": 10.9,
+    "p95": 18.7,
+    "max": 19.3
+   },
+   "GET /cheques/{id}/activity": {
+    "n": 17,
+    "median": 6.7,
+    "p95": 11.7,
+    "max": 11.9
+   },
+   "POST /cheques/{id}/format": {
+    "n": 1,
+    "median": 4391.5,
+    "p95": 4391.5,
+    "max": 4391.5
+   },
+   "GET /cheques/{id}/report.pdf": {
+    "n": 1,
+    "median": 228.5,
+    "p95": 228.5,
+    "max": 228.5
+   },
+   "GET /users": {
+    "n": 1,
+    "median": 10.3,
+    "p95": 10.3,
+    "max": 10.3
+   },
+   "GET /activity": {
+    "n": 1,
+    "median": 14.6,
+    "p95": 14.6,
+    "max": 14.6
+   }
+  },
+  "upload_to_decision_s": {
+   "n": 17,
+   "median": 5.8,
+   "p95": 10.5,
+   "max": 16.2
+  },
+  "processing_failures": 0,
+  "n_cheques": 17,
+  "components": {
+   "detector": {
+    "ready": true,
+    "detail": "{'model_id': 'field_detector:det_20261125_145801_yolov8s', 'version': 'det_20261125_145801_yolov8s', 'sha256': '14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791'}"
+   },
+   "htr": {
+    "ready": true,
+    "detail": "microsoft/trocr-base-handwritten@eaacaf452b06"
+   },
+   "printed": {
+    "ready": true,
+    "detail": "microsoft/trocr-base-printed@93450be3f1ed"
+   },
+   "micr": {
+    "ready": true,
+    "detail": "e13b-template-ncc:GnuMICR.otf (optical read only)"
+   },
+   "signature": {
+    "ready": true,
+    "detail": "signature_verifier:sig_20261125_192107_cedar sha256 verified; t_low=0.04171 t_high=1.38692 (calibrated (public dataset))"
+   },
+   "digits": {
+    "ready": true,
+    "detail": "date_digit_cnn:digits_20261125_231155 sha256 verified"
+   },
+   "format_identifier": {
+    "ready": true,
+    "detail": "format-index-20261202 sha256 verified (38 reference leaves)"
+   },
+   "mock_bank": {
+    "ready": false,
+    "detail": "unreachable (ConnectTimeout)"
+   }
+  }
+ },
+ "note": "presenting mode; no mock bank; throwaway DB; today fixed at 2026-12-02"
+}

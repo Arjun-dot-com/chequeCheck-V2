@@ -49,6 +49,22 @@ def good_fields(words: int = 7_500_000, figures: int = 7_500_000, words_state: s
     }
 
 
+# A plausible CTS-2010 arrangement (Phase 7 CT-01 checks relative positions of detector boxes)
+FAKE_BOXES = {"bank_block": [150, 40, 700, 140], "ifsc": [150, 140, 400, 170], "date": [1250, 80, 1580, 140],
+              "payee": [100, 200, 900, 260], "amount_words": [100, 300, 1100, 360], "amount_figures": [1300, 320, 1550, 380],
+              "account_number": [150, 420, 500, 460], "signature": [1150, 500, 1500, 620], "micr_line": [350, 650, 1150, 710]}
+
+
+class FakeIdentifier:
+    """Identifies every upload as a CTS-2010 (synthetic bank) leaf."""
+
+    def identify(self, img: np.ndarray):  # noqa: ANN201, ARG002
+        from cv_core.formats.identify import FormatResult
+
+        return FormatResult(format="cts2010_synthetic", status="identified", layout="cts2010_synthetic/kaveri_lantern_bank",
+                            similarity=0.9, margin=0.5, index_version="test", reasons=["fake"])
+
+
 class FakeExtractor:
     def __init__(self) -> None:
         self.fields = good_fields()
@@ -58,13 +74,15 @@ class FakeExtractor:
         self.calls += 1
         return ExtractionResult(input_sha256="x" * 64, image_size=(img.shape[1], img.shape[0]), preprocessing=[],
                                 fields={k: v.model_copy(deep=True) for k, v in self.fields.items()},
-                                detections={k: {"source": "detector", "confidence": 0.9, "box": [1, 2, 3, 4]} for k in self.fields},
+                                detections={k: {"source": "detector", "confidence": 0.9, "box": FAKE_BOXES.get(k, [1, 2, 3, 4]),
+                                                "box_in_original": FAKE_BOXES.get(k, [1, 2, 3, 4])} for k in self.fields},
                                 timings_ms={"total": 1.0}, versions={"readers_config": "fake"})
 
 
 class FakeComponents:
     def __init__(self, bank: BankClient | None) -> None:
         self.extractor = FakeExtractor()
+        self.format_identifier = FakeIdentifier()  # Phase 7: approval needs an established format
         self.bank = bank
         self.status = {"detector": ComponentStatus(ready=True, detail="fake"), "htr": ComponentStatus(ready=True, detail="fake"),
                        "printed": ComponentStatus(ready=True, detail="fake"), "micr": ComponentStatus(ready=True, detail="fake"),
@@ -145,7 +163,7 @@ def test_presenting_mode_approves_when_everything_confident(env) -> None:  # noq
     assert r.status_code == 202
     res = _wait(client, r.json()["id"])
     assert res["decision"]["outcome"] == "APPROVED", res["decision"]
-    assert res["image"]["width"] == 1600 and res["fields"]["payee"]["box"] == [1, 2, 3, 4]
+    assert res["image"]["width"] == 1600 and res["fields"]["payee"]["box"] == FAKE_BOXES["payee"]
     outcomes = {c["rule_id"]: c["outcome"] for c in res["checks"]}
     assert all(outcomes[r] == "not_applicable" for r in ("AC-01", "AC-04", "SG-01"))
     assert res["risk"]["calibrated"] is False

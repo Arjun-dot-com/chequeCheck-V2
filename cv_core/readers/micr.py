@@ -30,8 +30,10 @@ OPTICAL_NOTE = "optical read of E-13B glyph shapes; magnetic ink is NOT verified
 
 # Layouts: the P1 synthetic layout and the common Indian CTS layout.
 LAYOUTS: dict[str, re.Pattern[str]] = {
-    "synthetic_v1": re.compile(rf"^{TRANSIT}(\d{{6}}){TRANSIT} ?{ON_US}(\d{{9}}){ON_US} ?(\d{{6}}) ?(\d{{2}})$"),
-    "india_cts": re.compile(rf"^{ON_US}(\d{{6}}){ON_US} ?(\d{{9}}){TRANSIT} ?(\d{{6}}){ON_US} ?(\d{{2}})$"),
+    "synthetic_v1": re.compile(rf"^{TRANSIT}(?P<chq>\d{{6}}){TRANSIT} ?{ON_US}(?P<code>\d{{9}}){ON_US} ?(?P<acct>\d{{6}}) ?(?P<tc>\d{{2}})$"),
+    "india_cts": re.compile(rf"^{ON_US}(?P<chq>\d{{6}}){ON_US} ?(?P<code>\d{{9}}){TRANSIT} ?(?P<acct>\d{{6}}){ON_US} ?(?P<tc>\d{{2}})$"),
+    # Phase 5: real leaves (e.g. Canara in IDRBT) print no account field in the MICR band
+    "india_cts_no_account": re.compile(rf"^{ON_US}(?P<chq>\d{{6}}){ON_US} ?(?P<code>\d{{9}}){TRANSIT} ?(?P<tc>\d{{2}})$"),
 }
 
 
@@ -186,7 +188,7 @@ def parse_micr(text: str) -> tuple[dict[str, str] | None, str | None]:
     for name, pat in LAYOUTS.items():
         m = pat.match(text)
         if m:
-            chq, code, acct, tc = m.groups()
+            chq, code, acct, tc = m.group("chq"), m.group("code"), m.groupdict().get("acct"), m.group("tc")
             return {"layout": name, "cheque_number": chq, "micr_code": code, "city_code": code[:3],
                     "bank_code": code[3:6], "branch_code": code[6:], "account_short": acct, "txn_code": tc}, None
     return None, f"does not match a known MICR layout: {text!r}"

@@ -1,0 +1,578 @@
+{
+ "case": "missing_micr_review",
+ "title": "MICR line not found: critical field missing",
+ "format": "idrbt",
+ "mode": "presenting",
+ "rules_version": "rules-1.4.0",
+ "decision": {
+  "outcome": "NEEDS_REVIEW",
+  "step": 4,
+  "deciding_rule": "EX-05",
+  "reasons": [
+   "EX-05: required check not done: micr_line not_detected",
+   "field:micr_line: critical field micr_line is not_detected",
+   "EX-07: check failed: regions not found: ['micr_line']"
+  ],
+  "return_reasons": [],
+  "release_date": null
+ },
+ "risk": {
+  "band": "low",
+  "reasons": [
+   "no risk inputs applicable in this mode"
+  ],
+  "calibrated": false,
+  "inputs": [
+   "SG-01",
+   "AC-05",
+   "TM-02"
+  ]
+ },
+ "explanation": {
+  "format": {
+   "format": "idrbt",
+   "status": "identified",
+   "layout": "idrbt/axis",
+   "selection": "automatic"
+  },
+  "checks_by_scope": {
+   "universal": [
+    {
+     "rule_id": "IQ-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "image quality acceptable",
+     "evidence": {
+      "metrics": {
+       "width_px": 1600,
+       "height_px": 760,
+       "laplacian_var": 180.0,
+       "glare_frac": 0.01,
+       "skew_deg": 0.4
+      }
+     },
+     "source_fields": {}
+    },
+    {
+     "rule_id": "EX-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "words and figures agree (4500000 paise)",
+     "evidence": {
+      "amount_paise": 4500000
+     },
+     "source_fields": {
+      "amount_words": {
+       "state": "confident",
+       "value": 4500000,
+       "raw_text": "Forty five thousand only",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "amount_figures": {
+       "state": "confident",
+       "value": 4500000,
+       "raw_text": "45,000/-",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-02",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "words parse",
+     "evidence": {},
+     "source_fields": {
+      "amount_words": {
+       "state": "confident",
+       "value": 4500000,
+       "raw_text": "Forty five thousand only",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-03",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "date 2026-11-28",
+     "evidence": {},
+     "source_fields": {
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-04",
+     "outcome": "not_checked",
+     "outcome_meaning": "not checked",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "format valid; master lookup not done (no lookup)",
+     "evidence": {},
+     "source_fields": {
+      "ifsc": {
+       "state": "confident",
+       "value": "UTIB0009999",
+       "raw_text": "UTIB0009999",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "EX-05",
+     "outcome": "not_checked",
+     "outcome_meaning": "not checked",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt; verified: MICR layout india_cts; parsed cheque number = leaf number on 18/18 IDRBT train leaves",
+     "reason": "micr_line not_detected",
+     "evidence": {},
+     "source_fields": {
+      "micr_line": {
+       "state": "not_detected",
+       "value": null,
+       "raw_text": null,
+       "confidence": null,
+       "source": null
+      }
+     }
+    },
+    {
+     "rule_id": "EX-07",
+     "outcome": "fail_unverified",
+     "outcome_meaning": "failed (unverified: an input field is not confident, or the evidence cannot be verified)",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "regions not found: ['micr_line']",
+     "evidence": {
+      "missing": [
+       "micr_line"
+      ],
+      "template_fallback": []
+     },
+     "source_fields": {
+      "micr_line": {
+       "state": "not_detected",
+       "value": null,
+       "raw_text": null,
+       "confidence": null,
+       "source": null
+      }
+     }
+    },
+    {
+     "rule_id": "RL-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "within validity (until 2027-02-28)",
+     "evidence": {
+      "valid_until": "2027-02-28"
+     },
+     "source_fields": {
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "RL-02",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "not post-dated",
+     "evidence": {},
+     "source_fields": {
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "RL-03",
+     "outcome": "not_checked",
+     "outcome_meaning": "not checked",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "component_unavailable: no alteration detector yet (never reported as pass)",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "RL-04",
+     "outcome": "not_checked",
+     "outcome_meaning": "not checked",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "component_unavailable: no bearer-strike / crossing detector yet",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-01",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-02",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-03",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-04",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-05",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "AC-06",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": true,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "SG-01",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "TM-02",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "not applicable in presenting mode",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "FM-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "required",
+     "hard": false,
+     "scope": "universal",
+     "applicability": "universal (all cheque formats); cheque format idrbt",
+     "reason": "layout idrbt/axis (similarity 0.88, margin 0.29; index format-index-20261202)",
+     "evidence": {
+      "format": "idrbt",
+      "selection": "automatic"
+     },
+     "source_fields": {}
+    }
+   ],
+   "cts2010": [
+    {
+     "rule_id": "EX-06",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "cts2010",
+     "applicability": "CTS-2010 only; not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "CTS-2010 only rule; this cheque is idrbt",
+     "evidence": {},
+     "source_fields": {}
+    },
+    {
+     "rule_id": "CT-01",
+     "outcome": "not_applicable",
+     "outcome_meaning": "not applicable",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "cts2010",
+     "applicability": "CTS-2010 only; not applicable to this cheque (idrbt, presenting mode)",
+     "reason": "CTS-2010 only rule; this cheque is idrbt",
+     "evidence": {},
+     "source_fields": {}
+    }
+   ],
+   "idrbt": [
+    {
+     "rule_id": "ID-01",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "idrbt",
+     "applicability": "IDRBT only; cheque format idrbt; verified: layout bank vs IFSC prefix consistent on 45/45 confident IDRBT train reads",
+     "reason": "IFSC bank UTIB matches layout idrbt/axis",
+     "evidence": {
+      "layout": "idrbt/axis"
+     },
+     "source_fields": {
+      "ifsc": {
+       "state": "confident",
+       "value": "UTIB0009999",
+       "raw_text": "UTIB0009999",
+       "confidence": 0.96,
+       "source": "detector"
+      }
+     }
+    },
+    {
+     "rule_id": "ID-02",
+     "outcome": "pass",
+     "outcome_meaning": "passed",
+     "requirement": "optional",
+     "hard": false,
+     "scope": "idrbt",
+     "applicability": "IDRBT only; cheque format idrbt; verified: arrangement relations held on every IDRBT train leaf except one detector misplacement",
+     "reason": "field arrangement consistent with idrbt",
+     "evidence": {
+      "relations": {
+       "micr_bottom": true,
+       "date_top_right": true,
+       "sig_above_micr": true
+      }
+     },
+     "source_fields": {
+      "amount_words": {
+       "state": "confident",
+       "value": 4500000,
+       "raw_text": "Forty five thousand only",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "date": {
+       "state": "confident",
+       "value": "2026-11-28",
+       "raw_text": "28112026",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "micr_line": {
+       "state": "not_detected",
+       "value": null,
+       "raw_text": null,
+       "confidence": null,
+       "source": null
+      },
+      "payee": {
+       "state": "confident",
+       "value": "ASHA VERMA",
+       "raw_text": "Asha Verma",
+       "confidence": 0.96,
+       "source": "detector"
+      },
+      "signature": {
+       "state": "confident",
+       "value": null,
+       "raw_text": "",
+       "confidence": 0.0,
+       "source": "detector"
+      }
+     }
+    }
+   ]
+  },
+  "decision": {
+   "outcome": "NEEDS_REVIEW",
+   "step": 4,
+   "step_meaning": "uncertain critical fields / required checks -> needs review",
+   "deciding_rule": "EX-05",
+   "return_reasons": [],
+   "release_date": null,
+   "triggers": [
+    {
+     "key": "EX-05",
+     "why": "required check not done: micr_line not_detected",
+     "check": {
+      "rule_id": "EX-05",
+      "outcome": "not_checked",
+      "outcome_meaning": "not checked",
+      "requirement": "required",
+      "hard": false,
+      "scope": "universal",
+      "applicability": "universal (all cheque formats); cheque format idrbt; verified: MICR layout india_cts; parsed cheque number = leaf number on 18/18 IDRBT train leaves",
+      "reason": "micr_line not_detected",
+      "evidence": {},
+      "source_fields": {
+       "micr_line": {
+        "state": "not_detected",
+        "value": null,
+        "raw_text": null,
+        "confidence": null,
+        "source": null
+       }
+      }
+     }
+    },
+    {
+     "key": "field:micr_line",
+     "why": "critical field micr_line is not_detected",
+     "field": {
+      "name": "micr_line",
+      "state": "not_detected",
+      "value": null,
+      "raw_text": null,
+      "confidence": null,
+      "source": null
+     }
+    },
+    {
+     "key": "EX-07",
+     "why": "check failed: regions not found: ['micr_line']",
+     "check": {
+      "rule_id": "EX-07",
+      "outcome": "fail_unverified",
+      "outcome_meaning": "failed (unverified: an input field is not confident, or the evidence cannot be verified)",
+      "requirement": "required",
+      "hard": false,
+      "scope": "universal",
+      "applicability": "universal (all cheque formats); cheque format idrbt",
+      "reason": "regions not found: ['micr_line']",
+      "evidence": {
+       "missing": [
+        "micr_line"
+       ],
+       "template_fallback": []
+      },
+      "source_fields": {
+       "micr_line": {
+        "state": "not_detected",
+        "value": null,
+        "raw_text": null,
+        "confidence": null,
+        "source": null
+       }
+      }
+     }
+    }
+   ]
+  },
+  "summary": {
+   "not_checked_required": [
+    "EX-05"
+   ],
+   "not_checked_optional": [
+    "EX-04",
+    "RL-03",
+    "RL-04"
+   ],
+   "not_applicable": [
+    "EX-06",
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "SG-01",
+    "TM-02",
+    "CT-01"
+   ],
+   "failed": [
+    "EX-07"
+   ]
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "printout_dev:amount_words": {
+  "original": {
+   "n": 15,
+   "exact": 4
+  },
+  "grey": {
+   "n": 15,
+   "exact": 5
+  },
+  "clahe": {
+   "n": 15,
+   "exact": 5
+  },
+  "contrast": {
+   "n": 15,
+   "exact": 5
+  },
+  "otsu": {
+   "n": 15,
+   "exact": 4
+  }
+ },
+ "printout_dev:amount_figures": {
+  "original": {
+   "n": 15,
+   "exact": 0
+  },
+  "grey": {
+   "n": 15,
+   "exact": 0
+  },
+  "clahe": {
+   "n": 15,
+   "exact": 0
+  },
+  "contrast": {
+   "n": 15,
+   "exact": 0
+  },
+  "otsu": {
+   "n": 15,
+   "exact": 0
+  }
+ },
+ "idrbt_train:amount_words": {
+  "original": {
+   "n": 61,
+   "exact": 12
+  },
+  "grey": {
+   "n": 61,
+   "exact": 13
+  },
+  "clahe": {
+   "n": 61,
+   "exact": 13
+  },
+  "contrast": {
+   "n": 61,
+   "exact": 16
+  },
+  "otsu": {
+   "n": 61,
+   "exact": 15
+  }
+ },
+ "idrbt_train:amount_figures": {
+  "original": {
+   "n": 61,
+   "exact": 5
+  },
+  "grey": {
+   "n": 61,
+   "exact": 6
+  },
+  "clahe": {
+   "n": 61,
+   "exact": 5
+  },
+  "contrast": {
+   "n": 61,
+   "exact": 5
+  },
+  "otsu": {
+   "n": 61,
+   "exact": 7
+  }
+ }
+}

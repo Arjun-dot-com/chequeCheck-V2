@@ -1,16 +1,19 @@
 """Rules engine (registry + run), risk banding and the decision engine.
 
-Decision precedence (first match wins) — exactly as specified, with two documented closures:
+Decision precedence (first match wins; Phase 7 numbering = the 7 steps of the specification):
   1) IQ-01 fail                                  -> RECAPTURE (not a decision)
   2) any HARD rule fail_verified                  -> REJECTED (+ return reasons)
   3) RL-02 post-dated, fail_verified              -> ON_HOLD (+ release date)
      (an *unverified* post-date — date not confident — goes to step 4 instead of holding on a guess)
-  4) any HARD fail_unverified; any REQUIRED check not_checked; any critical field not confident;
-     SG-01 in uncertain band; AC-05 mismatch;
-     + any other check failure (non-hard, verified or unverified)   -> NEEDS_REVIEW
-  5) risk band high                               -> NEEDS_REVIEW
-  6) else                                         -> APPROVED
-Invariant (asserted): APPROVED requires every critical field to be confident.
+  4) uncertain critical fields / required checks: any HARD fail_unverified; any REQUIRED check not_checked;
+     any critical field not confident; SG-01 in uncertain band; any other check failure (non-hard, verified or
+     unverified); cheque format not established (FM-01 not pass)          -> NEEDS_REVIEW
+  5) AC-05 Positive Pay mismatch                  -> NEEDS_REVIEW
+  6) risk band high                               -> NEEDS_REVIEW
+  7) else                                         -> APPROVED
+Invariants (asserted): APPROVED requires every critical field to be confident AND FM-01 to have passed - an unknown
+or unestablished cheque format can never be approved automatically, whatever the configuration says.
+not_applicable checks (wrong mode / other format family) never trigger anything and never add risk.
 """
 
 from __future__ import annotations
@@ -52,9 +55,12 @@ class RulesEngine:
             raise ValueError("duplicate rule ids in registry")
 
     def context(self, mode: Mode, fields: dict[str, FieldView], today: dt.date, quality: QualityMetrics | None = None,
-                bank: object | None = None, cheque_ref: str | None = None, signature: dict | None = None) -> RuleContext:
+                bank: object | None = None, cheque_ref: str | None = None, signature: dict | None = None,
+                cheque_format: dict | None = None, geometry: dict[str, dict] | None = None,
+                image_size: tuple[int, int] | None = None) -> RuleContext:
         return RuleContext(mode=mode, fields=fields, today=today, cfg=self.cfg, quality=quality, bank=bank,
-                           cheque_ref=cheque_ref, signature=signature)
+                           cheque_ref=cheque_ref, signature=signature, cheque_format=cheque_format, geometry=geometry,
+                           image_size=image_size)
 
     def run(self, ctx: RuleContext) -> list[CheckResult]:
         return [r.run(ctx) for r in self.rules]
@@ -130,25 +136,34 @@ def decide(checks: list[CheckResult], fields: dict[str, FieldView], risk: Risk, 
     sg = by.get("SG-01")
     if sg is not None and sg.outcome == "fail_unverified" and sg.details.get("band") == "uncertain":
         review.append(("SG-01", "signature in uncertain band"))
-    pp = by.get("AC-05")
-    if pp is not None and pp.failed:
-        review.append(("AC-05", f"Positive Pay: {pp.reason}"))
     for c in checks:
-        if c.failed and not c.hard and c.rule_id not in ("IQ-01", "AC-05"):  # IQ handled in 1, AC-05 above
+        if c.failed and not c.hard and c.rule_id not in ("IQ-01", "AC-05"):  # IQ handled in 1, AC-05 in 5
             review.append((c.rule_id, f"check failed: {c.reason}"))
         if c.rule_id == "RL-02" and c.outcome == "fail_unverified":
             review.append(("RL-02", f"possibly post-dated (date not confident): {c.reason}"))
+    fm = by.get("FM-01")
+    if fm is None or fm.outcome != "pass":  # independent of config: no automatic approval without a known format
+        why = "not evaluated" if fm is None else f"{fm.outcome}: {fm.reason}"
+        review.append(("FM-01", f"cheque format not established ({why}) - automatic approval not allowed"))
     if review:
         seen: set[str] = set()
         uniq = [(k, r) for k, r in review if not (r in seen or seen.add(r))]  # type: ignore[func-returns-value]
         return Decision(outcome="NEEDS_REVIEW", step=4, deciding_rule=uniq[0][0], reasons=[f"{k}: {r}" for k, r in uniq])
 
-    # 5) risk
-    if risk.band == "high":
-        return Decision(outcome="NEEDS_REVIEW", step=5, deciding_rule="risk:high", reasons=risk.reasons)
+    # 5) Positive Pay mismatch
+    pp = by.get("AC-05")
+    if pp is not None and pp.failed:
+        return Decision(outcome="NEEDS_REVIEW", step=5, deciding_rule="AC-05", reasons=[f"AC-05: Positive Pay: {pp.reason}"])
 
-    # 6) approve — invariant
+    # 6) risk
+    if risk.band == "high":
+        return Decision(outcome="NEEDS_REVIEW", step=6, deciding_rule="risk:high", reasons=risk.reasons)
+
+    # 7) approve — invariants
     not_conf = [f for f in critical_fields if fields.get(f, FieldView(state="not_detected")).state != "confident"]
     if not_conf:  # unreachable by construction (step 4); kept as a hard guard
         raise AssertionError(f"invariant violated: APPROVED with non-confident critical fields {not_conf}")
-    return Decision(outcome="APPROVED", step=6, deciding_rule="all-checks", reasons=["all required checks passed; critical fields confident"])
+    if fm is None or fm.outcome != "pass":  # unreachable by construction (step 4)
+        raise AssertionError("invariant violated: APPROVED without an established cheque format")
+    return Decision(outcome="APPROVED", step=7, deciding_rule="all-checks",
+                    reasons=["all required checks passed; critical fields confident; cheque format established"])

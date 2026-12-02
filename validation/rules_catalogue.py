@@ -7,7 +7,7 @@ import datetime as dt
 import re
 import statistics
 
-from .rules_base import CheckResult, Outcome, Requirement, RuleContext
+from .rules_base import CheckResult, Outcome, Requirement, RuleContext, Scope
 
 COMPONENT_UNAVAILABLE = "component_unavailable"
 
@@ -18,13 +18,37 @@ def add_months(d: dt.date, months: int) -> dt.date:
     return dt.date(year, month, min(d.day, calendar.monthrange(year, month)[1]))
 
 
+SCOPE_LABEL = {"universal": "universal (all cheque formats)", "cts2010": "CTS-2010 only", "idrbt": "IDRBT only"}
+
+
 class Rule:
     id: str = ""
     name: str = ""
     account_rule: bool = False  # AC-*/SG-01/TM-02: not applicable when presenting
+    scope: Scope = "universal"  # Phase 7: format family this rule is valid for
 
     def applies(self, ctx: RuleContext) -> bool:
         return not (self.account_rule and ctx.mode == "presenting")
+
+    def format_gate(self, ctx: RuleContext) -> CheckResult | None:
+        """None if the rule may run on this cheque's format, else the result to report instead."""
+        if self.scope == "universal":
+            return None
+        fam = ctx.format_family()
+        if fam in ("unknown", "unavailable"):
+            # cannot tell whether a format-specific assumption holds: never treat as pass
+            return self.not_checked(ctx, f"cheque format {fam}: {SCOPE_LABEL[self.scope]} rule cannot be selected")
+        if fam != self.scope:
+            return self._r(ctx, "not_applicable", f"{SCOPE_LABEL[self.scope]} rule; this cheque is {fam}")
+        return None
+
+    def applicability(self, ctx: RuleContext, outcome: str) -> str:
+        fam = ctx.format_family()
+        ev = ((ctx.cfg.get("rule_applicability") or {}).get(self.id) or {}).get(fam if self.scope == "universal" else self.scope)
+        base = SCOPE_LABEL[self.scope]
+        if outcome == "not_applicable":
+            return f"{base}; not applicable to this cheque ({fam}, {ctx.mode} mode)"
+        return f"{base}; cheque format {fam}" + (f"; verified: {ev}" if ev else "")
 
     def requirement(self, ctx: RuleContext) -> Requirement:
         return "optional" if self.id in ctx.cfg.get("optional_rules", []) else "required"
@@ -53,8 +77,13 @@ class Rule:
 
     def run(self, ctx: RuleContext) -> CheckResult:
         if not self.applies(ctx):
-            return self._r(ctx, "not_applicable", f"not applicable in {ctx.mode} mode")
-        return self.evaluate(ctx)
+            res = self._r(ctx, "not_applicable", f"not applicable in {ctx.mode} mode")
+        else:
+            res = self.format_gate(ctx) or self.evaluate(ctx)
+        res.scope = self.scope
+        res.applicability = self.applicability(ctx, res.outcome)
+        res.inputs = ctx.snapshot(res.depends_on)
+        return res
 
     def evaluate(self, ctx: RuleContext) -> CheckResult:  # pragma: no cover - abstract
         raise NotImplementedError
@@ -160,11 +189,22 @@ class EX05MicrStructure(Rule):
             return self.not_checked(ctx, f"micr_line {m.state}", ["micr_line"])
         if not (m.usable and isinstance(m.value, dict)):
             return self.fail(ctx, f"MICR line does not match a known layout ({m.raw_text!r})", ["micr_line"])
-        return self.ok(ctx, f"MICR structure valid ({m.value.get('layout')}); optical read only", ["micr_line"])
+        layout = m.value.get("layout")
+        fam = ctx.format_family()
+        allowed = ((ctx.cfg.get("formats") or {}).get(fam) or {}).get("micr_layouts")
+        if allowed is not None and layout not in allowed:  # format-specific parameter (Phase 7)
+            return self.fail(ctx, f"MICR layout {layout} is not one observed on {fam} cheques {allowed}", ["micr_line"],
+                             layout=layout, expected_layouts=allowed)
+        return self.ok(ctx, f"MICR structure valid ({layout}); optical read only", ["micr_line"], layout=layout,
+                       expected_layouts=allowed)
 
 
 class EX06MicrBankVsIfsc(Rule):
+    """Bank metadata: the IFSC-prefix -> MICR bank-code table only covers the CTS-2010 (synthetic) banks. There is no
+    authoritative table for the real IDRBT banks in config, so the rule is CTS-2010-scoped (Phase 7)."""
+
     id, name = "EX-06", "MICR bank code matches IFSC bank"
+    scope = "cts2010"
 
     def evaluate(self, ctx: RuleContext) -> CheckResult:
         m, i = ctx.f("micr_line"), ctx.f("ifsc")
@@ -465,8 +505,98 @@ class TM02Behaviour(_AccountRule):
         return self.ok(ctx, "consistent with account history", ["account_number"] + deps)
 
 
+class FM01FormatIdentified(Rule):
+    """Phase 3: the cheque's layout format was identified (or chosen by a person) - an UNKNOWN layout must be
+    reviewed, never silently processed as CTS-2010."""
+
+    id, name = "FM-01", "cheque format identified"
+
+    def evaluate(self, ctx: RuleContext) -> CheckResult:
+        f = ctx.cheque_format
+        if not f or f.get("status") == "unavailable":
+            why = (f or {}).get("reasons", ["format identification not recorded for this cheque"])
+            return self.not_checked(ctx, f"{why[0] if why else 'format identifier unavailable'}", [])
+        status, fmt = f.get("status"), f.get("format")
+        if status == "identified":
+            return self.ok(ctx, f"layout {f.get('layout')} (similarity {f.get('similarity')}, margin {f.get('margin')}; "
+                                f"index {f.get('index_version')})", [], format=fmt, selection="automatic")
+        if status == "manual":
+            auto = f.get("automatic_prediction") or {}
+            if auto.get("status") == "identified" and auto.get("format") != fmt:
+                return self._r(ctx, "fail_unverified", f"format chosen manually ({fmt}) contradicts the confident automatic "
+                               f"identification ({auto.get('format')}, layout {auto.get('layout')}): human review required", [],
+                               format=fmt, selection="manual", automatic=auto.get("format"))
+            return self.ok(ctx, f"format chosen manually ({fmt}; who and why: audit log); automatic result: "
+                                f"{auto.get('format', 'not available')} ({auto.get('status', '-')})", [], format=fmt, selection="manual")
+        reason = (f.get("reasons") or ["no known layout matched"])[0]
+        return self._r(ctx, "fail_unverified", f"cheque format not identified ({reason}); fields were located by the detector "
+                       f"only (no template fallback): human review required", [], format="unknown", layout=f.get("layout"))
+
+
+# ------------------------------------------------------------------------------------------ format-specific (Phase 7)
+
+
+class _Arrangement(Rule):
+    """Relative field arrangement for ONE format family. Only relations listed under
+    rules.yaml formats.<family>.arrangement are checked - each was measured to hold on that family's dev/train data
+    (eval/rule_applicability.py). A violation is never 'verified': box positions come from an uncalibrated detector."""
+
+    def evaluate(self, ctx: RuleContext) -> CheckResult:
+        from .layout_relations import RELATION_FIELDS, evaluate
+
+        names = list(((ctx.cfg.get("formats") or {}).get(self.scope) or {}).get("arrangement") or [])
+        if not names:
+            return self._r(ctx, "not_applicable", f"no field-arrangement relation has been verified for {self.scope}")
+        if ctx.geometry is None or ctx.image_size is None:
+            return self.not_checked(ctx, f"{COMPONENT_UNAVAILABLE}: no detection geometry recorded for this cheque")
+        res = evaluate(ctx.geometry, ctx.image_size[0], names)
+        deps = sorted({f for n in names for f in RELATION_FIELDS[n]})
+        violated = [n for n, v in res.items() if v is False]
+        if violated:
+            return self._r(ctx, "fail_unverified", f"field arrangement unusual for {self.scope}: {violated} "
+                           "(detector boxes may be misplaced, or the leaf is not this format)", deps, relations=res)
+        if all(v is None for v in res.values()):
+            return self.not_checked(ctx, "arrangement undetermined: needed fields missing or only placed by template fallback",
+                                    deps, relations=res)
+        return self.ok(ctx, f"field arrangement consistent with {self.scope}", deps, relations=res)
+
+
+class CT01Arrangement(_Arrangement):
+    id, name = "CT-01", "CTS-2010 field arrangement (MICR band, date, signature)"
+    scope = "cts2010"
+
+
+class ID02Arrangement(_Arrangement):
+    id, name = "ID-02", "IDRBT field arrangement (MICR band, date, signature)"
+    scope = "idrbt"
+
+
+class ID01LayoutBankVsIfsc(Rule):
+    """The identified IDRBT bank layout must belong to the bank named by the IFSC prefix (public RBI bank codes in
+    rules.yaml formats.idrbt.layout_ifsc_prefix). A mismatch means a misidentified layout, a misread IFSC or a leaf
+    that does not belong to that bank - a human looks."""
+
+    id, name = "ID-01", "IDRBT bank layout matches IFSC bank"
+    scope = "idrbt"
+
+    def evaluate(self, ctx: RuleContext) -> CheckResult:
+        layout = ctx.layout()
+        mapping = ((ctx.cfg.get("formats") or {}).get("idrbt") or {}).get("layout_ifsc_prefix") or {}
+        if layout is None or layout not in mapping:
+            return self.not_checked(ctx, f"bank layout not known (layout {layout!r}; manual selection or unmapped)")
+        i = ctx.f("ifsc")
+        if not i.usable:
+            return self.not_checked(ctx, f"ifsc {i.state} / unreadable", ["ifsc"])
+        exp, got = mapping[layout], str(i.value)[:4]
+        if got == exp:
+            return self.ok(ctx, f"IFSC bank {got} matches layout {layout}", ["ifsc"], layout=layout)
+        return self.fail(ctx, f"IFSC bank {got} does not match layout {layout} (expected {exp})", ["ifsc"],
+                         layout=layout, expected_prefix=exp, ifsc_prefix=got)
+
+
 CATALOGUE: tuple[type[Rule], ...] = (
     IQ01ImageQuality, EX01WordsEqualFigures, EX02WordsGrammar, EX03ValidDate, EX04Ifsc, EX05MicrStructure,
     EX06MicrBankVsIfsc, EX07RequiredRegions, RL01Stale, RL02PostDated, RL03Alteration, RL04BearerCrossing,
     AC01Active, AC02LeafIssued, AC03StopPayment, AC04Funds, AC05PositivePay, AC06Duplicate, SG01Signature, TM02Behaviour,
+    FM01FormatIdentified, CT01Arrangement, ID01LayoutBankVsIfsc, ID02Arrangement,
 )

@@ -1,0 +1,720 @@
+{
+ "schema_version": "canonical-cheque-1.0.0",
+ "cheque_id": "example-idrbt",
+ "run": 0,
+ "format": "idrbt",
+ "format_status": "identified",
+ "mode": "presenting",
+ "image": {
+  "sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+  "width": 2365,
+  "height": 1100
+ },
+ "fields": {
+  "bank_name": {
+   "name": "bank_name",
+   "status": "uncertain",
+   "raw_text": "ATGST-500014 KOMPAILY - 500014",
+   "value": "ATGST-500014",
+   "box": [
+    897.12,
+    72.56,
+    1144.63,
+    138.01
+   ],
+   "confidence": 0.8068452218265348,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no calibrated threshold for bank_block (calibration=synthetic_only)",
+    "first line of the bank block = bank name; remaining lines = branch/address"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "83b01b210af3998e4e06803502cbe0ece84ee5582a98c37dba9820bfb576970b",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.90083,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-printed@93450be3f1ed"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "line_split",
+     "bank_block.parse_candidates"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "bank_block"
+    ]
+   }
+  },
+  "bank_branch": {
+   "name": "bank_branch",
+   "status": "uncertain",
+   "raw_text": "ATGST-500014 KOMPAILY - 500014",
+   "value": "KOMPAILY - 500014",
+   "box": [
+    897.12,
+    72.56,
+    1144.63,
+    138.01
+   ],
+   "confidence": 0.8068452218265348,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no calibrated threshold for bank_block (calibration=synthetic_only)",
+    "first line of the bank block = bank name; remaining lines = branch/address"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "83b01b210af3998e4e06803502cbe0ece84ee5582a98c37dba9820bfb576970b",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.90083,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-printed@93450be3f1ed"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "line_split",
+     "bank_block.parse_candidates"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "bank_block"
+    ]
+   }
+  },
+  "ifsc": {
+   "name": "ifsc",
+   "status": "uncertain",
+   "raw_text": "2014 MSHCV",
+   "value": null,
+   "box": [
+    899.5,
+    150.61,
+    1064.09,
+    170.7
+   ],
+   "confidence": null,
+   "calibration": "synthetic_only",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no candidate valid; top-1 error: length 9 != 11 after cleanup ('2014MSHCV')",
+    "no usable value"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "af3e710a56fe28e09e8a3017fd5ad14d03091946073d65a67bf504c32d60dffb",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.85628,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-printed@93450be3f1ed"
+    ],
+    "chosen_candidate_source": "unconstrained",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "ifsc.parse_candidates"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "account_number": {
+   "name": "account_number",
+   "status": "not_detected",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no detector box and no usable template region"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "cheque_number": {
+   "name": "cheque_number",
+   "status": "uncertain",
+   "raw_text": "⑈120613⑈ 500015048⑆",
+   "value": null,
+   "box": [
+    598.43,
+    961.59,
+    1318.9,
+    1002.73
+   ],
+   "confidence": null,
+   "calibration": "synthetic_only",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "optical read of E-13B glyph shapes; magnetic ink is NOT verified",
+    "does not match a known MICR layout: '⑈120613⑈ 500015048⑆'",
+    "no usable value",
+    "derived from the MICR line (cheque_number); optical read, magnetic ink not verified"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "556cac373e454d96f5c080f0eeaa5044be0d1af9f5bf02a97fa49efb281584bd",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.87734,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "e13b-template-ncc:GnuMICR.otf"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "micr.optical_segment_classify"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "micr_line"
+    ]
+   }
+  },
+  "micr_line": {
+   "name": "micr_line",
+   "status": "uncertain",
+   "raw_text": "⑈120613⑈ 500015048⑆",
+   "value": null,
+   "box": [
+    598.43,
+    961.59,
+    1318.9,
+    1002.73
+   ],
+   "confidence": null,
+   "calibration": "synthetic_only",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "optical read of E-13B glyph shapes; magnetic ink is NOT verified",
+    "does not match a known MICR layout: '⑈120613⑈ 500015048⑆'",
+    "no usable value"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "556cac373e454d96f5c080f0eeaa5044be0d1af9f5bf02a97fa49efb281584bd",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.87734,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "e13b-template-ncc:GnuMICR.otf"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "micr.optical_segment_classify"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "micr_code": {
+   "name": "micr_code",
+   "status": "uncertain",
+   "raw_text": "⑈120613⑈ 500015048⑆",
+   "value": null,
+   "box": [
+    598.43,
+    961.59,
+    1318.9,
+    1002.73
+   ],
+   "confidence": null,
+   "calibration": "synthetic_only",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "optical read of E-13B glyph shapes; magnetic ink is NOT verified",
+    "does not match a known MICR layout: '⑈120613⑈ 500015048⑆'",
+    "no usable value",
+    "derived from the MICR line (micr_code); optical read, magnetic ink not verified"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "556cac373e454d96f5c080f0eeaa5044be0d1af9f5bf02a97fa49efb281584bd",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.87734,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "e13b-template-ncc:GnuMICR.otf"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "micr.optical_segment_classify"
+    ],
+    "corrections": [],
+    "derived_from": [
+     "micr_line"
+    ]
+   }
+  },
+  "payee": {
+   "name": "payee",
+   "status": "uncertain",
+   "raw_text": "<masked: real cheque>",
+   "value": "<masked: real cheque>",
+   "box": [
+    1965.82,
+    692.0,
+    2365.0,
+    847.34
+   ],
+   "confidence": 0.35130193924684533,
+   "calibration": "synthetic_only",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "confidence 0.351 < threshold 0.977 (synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "3c0868482999972d20c62af90d5fd3f181cb4f183fe697dbea9e4da894e0753c",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.54327,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06"
+    ],
+    "chosen_candidate_source": "unconstrained",
+    "normalisation": [
+     "<masked: real cheque>"
+    ],
+    "steps": [
+     "preprocess",
+     "detect",
+     "payee.normalise",
+     "payee.secondary_paths"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "amount_words": {
+   "name": "amount_words",
+   "status": "uncertain",
+   "raw_text": "<masked: real cheque>",
+   "value": null,
+   "box": [
+    73.03,
+    262.06,
+    1243.57,
+    414.05
+   ],
+   "confidence": null,
+   "calibration": "synthetic_only",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no candidate parsed; top-1 error: unknown token 'iody' (no vocabulary word within edit distance 1)",
+    "no usable value"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "610e7ae282fb1930723a29e1162c55bfb139b7ab297405c1677ecc40921fdcb6",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.63386,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06"
+    ],
+    "chosen_candidate_source": "primary",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "line_split",
+     "amount_words.parse_candidates",
+     "amount_words.secondary_paths"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "amount_figures": {
+   "name": "amount_figures",
+   "status": "uncertain",
+   "raw_text": "<masked: real cheque>",
+   "value": null,
+   "box": [
+    1754.08,
+    471.08,
+    2080.66,
+    571.59
+   ],
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no candidate parsed; top-1 error: not a valid figure amount: '4thcentury'",
+    "no usable value",
+    "crop came from TEMPLATE FALLBACK (no detector evidence): capped at uncertain"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "4a4a06e97950658d1a25252f523d714af66bbf8566ec36f035dee09bf02559f9",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "template_fallback",
+    "detector": {
+     "source": "template_fallback",
+     "model": null,
+     "score": null,
+     "threshold": null,
+     "profile_version": "profile-idrbt-1.0.0"
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06"
+    ],
+    "chosen_candidate_source": "unconstrained",
+    "normalisation": [
+     "<masked: real cheque>"
+    ],
+    "steps": [
+     "preprocess",
+     "detect",
+     "amount_figures.parse_candidates",
+     "amount_figures.secondary_paths"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "amount_paise": {
+   "name": "amount_paise",
+   "status": "uncertain",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no amount could be read from either field"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": [
+     "amount_words",
+     "amount_figures"
+    ]
+   }
+  },
+  "date": {
+   "name": "date",
+   "status": "uncertain",
+   "raw_text": "01102005",
+   "value": "2005-10-01",
+   "box": [
+    1832.45,
+    82.71,
+    2303.99,
+    145.59
+   ],
+   "confidence": 0.6895019796597205,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no calibrated threshold for date (calibration=synthetic_only)"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": "ab49bfd0b64d417764c0f992f0655f8e9d87217f58f1d83bf971826435960859",
+    "crop_path": "data/store/<crop_sha256>.png",
+    "region_source": "detector",
+    "detector": {
+     "source": "detector",
+     "model": {
+      "model_id": "field_detector:det_20261125_145801_yolov8s",
+      "version": "det_20261125_145801_yolov8s",
+      "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+     },
+     "score": 0.92635,
+     "threshold": 0.25,
+     "profile_version": null
+    },
+    "readers": [
+     "microsoft/trocr-base-handwritten@eaacaf452b06",
+     "date_digit_cnn:digits_20261125_231155"
+    ],
+    "chosen_candidate_source": "digit_cnn",
+    "normalisation": [],
+    "steps": [
+     "preprocess",
+     "detect",
+     "remove_box_lines",
+     "date_boxes",
+     "date.window",
+     "digit_cnn"
+    ],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "signatory_name": {
+   "name": "signatory_name",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": null,
+   "reasons": [
+    "no reader for the printed signatory name yet"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "signature_image": {
+   "name": "signature_image",
+   "status": "not_detected",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": "(example run)",
+   "reasons": [
+    "no detector box and no usable template region"
+   ],
+   "provenance": {
+    "image_sha256": "6f00e55679834d07481f70a1d2e4fe088b3ba487b6158582f9bfc711ffd36bfe",
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "crossing_status": {
+   "name": "crossing_status",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": null,
+   "reasons": [
+    "no crossing-line detector yet (rule RL-04 reports not_checked)"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "bearer_status": {
+   "name": "bearer_status",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": null,
+   "reasons": [
+    "no bearer-strike detector yet (rule RL-04 reports not_checked)"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  },
+  "alteration_regions": {
+   "name": "alteration_regions",
+   "status": "unsupported",
+   "raw_text": null,
+   "value": null,
+   "box": null,
+   "confidence": null,
+   "calibration": "none",
+   "source_format": "idrbt",
+   "extracted_at": null,
+   "reasons": [
+    "no alteration/tampering detector yet (rule RL-03 reports not_checked)"
+   ],
+   "provenance": {
+    "image_sha256": null,
+    "crop_sha256": null,
+    "crop_path": null,
+    "region_source": null,
+    "detector": null,
+    "readers": [],
+    "chosen_candidate_source": null,
+    "normalisation": [],
+    "steps": [],
+    "corrections": [],
+    "derived_from": []
+   }
+  }
+ },
+ "_note": "example from a REAL IDRBT cheque: account number and handwritten text masked in this file only"
+}

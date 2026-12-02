@@ -1,5 +1,5 @@
 {
- "schema_version": "registry-1.0.0",
+ "schema_version": "registry-1.1.0",
  "models": [
   {
    "id": "field_detector:det_20261125_145801_yolov8s",
@@ -32,7 +32,39 @@
     "train_config_version": "detector-train-1.0.0",
     "seed": 20261125
    },
-   "notes": "trained on synthetic data only; test = held-out handwriting fonts; finalized from a stopped run (see results.csv for epochs completed)"
+   "notes": "trained on synthetic data only; test = held-out handwriting fonts; finalized from a stopped run (see results.csv for epochs completed)",
+   "name": "CTS-2010 field detector (synthetic)",
+   "architecture": "YOLOv8s object detector (ultralytics), 9 field classes, imgsz 1024",
+   "training_datasets": [
+    {
+     "dataset": "cts2010_synthetic",
+     "version": "synth-1.0.0/seed20261125",
+     "split": "train",
+     "n": 4000
+    },
+    {
+     "dataset": "cts2010_synthetic",
+     "version": "synth-1.0.0/seed20261125",
+     "split": "val",
+     "n": 500
+    }
+   ],
+   "dataset_version": "synth-1.0.0/seed20261125/n4000-500-500",
+   "training_config": {
+    "base": "yolov8s.pt (COCO-pretrained)",
+    "imgsz": 1024,
+    "seed": 20261125,
+    "config": "detector-train-1.0.0",
+    "note": "finalised from a stopped run; epochs completed are in results.csv"
+   },
+   "hardware": {
+    "recorded": false,
+    "note": "hardware was not recorded at training time"
+   },
+   "known_limitations": [
+    "trained on synthetic CTS-2010 leaves only",
+    "on real IDRBT leaves: 28 template-fallback detections over 40 test-split leaves (v1 split, Phase 5)"
+   ]
   },
   {
    "id": "signature_verifier:sig_20261125_191926_cedar",
@@ -57,7 +89,29 @@
     "margin": 1.0,
     "train_config_version": "signature-train-1.0.0"
    },
-   "notes": null
+   "notes": null,
+   "name": "Signature verifier (CEDAR, first run)",
+   "architecture": "Siamese CNN (SigNet-style), contrastive loss, 105x105 input",
+   "training_datasets": [
+    {
+     "dataset": "CEDAR signatures",
+     "version": "cedar:writers=55:seed=20261125",
+     "split": "writer-independent train"
+    }
+   ],
+   "dataset_version": "cedar:writers=55:seed=20261125",
+   "training_config": {
+    "config": "signature-train-1.0.0",
+    "margin": 1.0
+   },
+   "hardware": {
+    "recorded": false,
+    "note": "hardware was not recorded at training time"
+   },
+   "known_limitations": [
+    "superseded by sig_20261125_192107_cedar",
+    "public Western signature data; not validated on cheque signatures"
+   ]
   },
   {
    "id": "signature_verifier:sig_20261125_192107_cedar",
@@ -82,7 +136,29 @@
     "margin": 1.0,
     "train_config_version": "signature-train-1.0.0"
    },
-   "notes": null
+   "notes": null,
+   "name": "Signature verifier (CEDAR)",
+   "architecture": "Siamese CNN (SigNet-style), contrastive loss, 105x105 input",
+   "training_datasets": [
+    {
+     "dataset": "CEDAR signatures",
+     "version": "cedar:writers=55:seed=20261125",
+     "split": "writer-independent train"
+    }
+   ],
+   "dataset_version": "cedar:writers=55:seed=20261125",
+   "training_config": {
+    "config": "signature-train-1.0.0",
+    "margin": 1.0
+   },
+   "hardware": {
+    "recorded": false,
+    "note": "hardware was not recorded at training time"
+   },
+   "known_limitations": [
+    "test EER 0.218 on CEDAR held-out signers",
+    "not validated on cheque signatures; IDRBT has no signer-identity labels"
+   ]
   },
   {
    "id": "date_digit_cnn:digits_20261125_231155",
@@ -105,7 +181,329 @@
     ],
     "train_config_version": "digits-train-1.0.0"
    },
-   "notes": null
+   "notes": null,
+   "name": "Date-box digit CNN",
+   "architecture": "small CNN digit classifier, 28x28 input, 10 classes",
+   "training_datasets": [
+    {
+     "dataset": "MNIST",
+     "split": "train"
+    },
+    {
+     "dataset": "rendered digits",
+     "version": "train handwriting fonts only"
+    },
+    {
+     "dataset": "cts2010_synthetic",
+     "version": "synth-1.0.0/seed20261125",
+     "split": "train",
+     "note": "date-box cells"
+    }
+   ],
+   "dataset_version": "mnist+rendered(train fonts)+synth-train-cells",
+   "training_config": {
+    "config": "digits-train-1.0.0"
+   },
+   "hardware": {
+    "recorded": false,
+    "note": "hardware was not recorded at training time"
+   },
+   "known_limitations": [
+    "no real-cheque date transcriptions to evaluate on (IDRBT dates are not transcribed in the source)"
+   ]
+  },
+  {
+   "id": "format_identifier:format-index-20261202",
+   "task": "format_identifier",
+   "version": "format-index-20261202",
+   "file_path": "models/formats/format-index-20261202.npz",
+   "sha256": "7c5938c619b3078fa8750e403edc58c0b7fcfbf903eca889bb1078ff731297f2",
+   "training_data_version": "references: IDRBT first 2 leaves per bank + synthetic TRAIN first 3 per bank",
+   "eval_report_path": "reports/formats/REPORT.md",
+   "status": "active",
+   "created_at": "2026-12-02T13:26:30+00:00",
+   "metrics": {
+    "test_accuracy": 0.9749,
+    "test_unknown_rate": 0.0251,
+    "test_wrong_format": 0.0
+   },
+   "params": {
+    "min_similarity": 0.6,
+    "min_margin": 0.125,
+    "n_references": 38
+   },
+   "notes": "nearest-neighbour index of printed-header edge fingerprints (not a neural network); thresholds chosen on dev",
+   "name": "Cheque format identifier",
+   "architecture": "nearest-neighbour index of printed-header edge fingerprints (no neural network)",
+   "training_datasets": [
+    {
+     "dataset": "idrbt",
+     "note": "first 2 leaves per bank as references"
+    },
+    {
+     "dataset": "cts2010_synthetic",
+     "split": "train",
+     "note": "first 3 leaves per bank as references"
+    }
+   ],
+   "dataset_version": "references listed in the .npz meta",
+   "training_config": {
+    "min_similarity": 0.6,
+    "min_margin": 0.125
+   },
+   "hardware": {
+    "recorded": true,
+    "note": "CPU only; no training"
+   },
+   "known_limitations": [
+    "IDRBT references are leaves 083654/083655, 100828/100829, 120611/120612, 309061/309062; exclude them when measuring format accuracy",
+    "unknown layouts are reported as unknown, never forced to CTS-2010"
+   ]
+  },
+  {
+   "id": "field_detector:det_shared_20261202_195734",
+   "task": "field_detector",
+   "version": "det_shared_20261202_195734",
+   "file_path": "models/detector/det_shared_20261202_195734/weights/best.pt",
+   "sha256": "a4fef8843c363fdaf0a7ad1fedc016aaea86978d551c747bf3dcaddf3ab9e062",
+   "training_data_version": "synthetic train (first n) + IDRBT train split (semi-automatic boxes); see data/detector_mixed/manifest.json",
+   "eval_report_path": "reports/detection/REPORT.md",
+   "status": "candidate",
+   "created_at": "2026-12-02T15:00:45+00:00",
+   "metrics": {},
+   "params": {
+    "imgsz": 1024,
+    "base_model": "field_detector:det_20261125_145801_yolov8s",
+    "epochs": 15,
+    "classes": [
+     "bank_block",
+     "ifsc",
+     "account_number",
+     "payee",
+     "amount_words",
+     "amount_figures",
+     "date",
+     "signature",
+     "micr_line"
+    ]
+   },
+   "notes": "Phase 5 shared detector (CTS-2010 synthetic + IDRBT). Registered as candidate; activate only if benchmarks justify.",
+   "name": "Shared field detector v1 (CTS-2010 + IDRBT)",
+   "architecture": "YOLOv8s object detector (ultralytics 8.4), 9 field classes, imgsz 1024",
+   "training_datasets": [
+    {
+     "dataset": "cts2010_synthetic",
+     "version": "synth-1.0.0/seed20261125",
+     "split": "train",
+     "n": 1200
+    },
+    {
+     "dataset": "idrbt",
+     "version": "boxes idrbt-regions-1.0.0, split v1",
+     "split": "train",
+     "n": 62,
+     "repeat": 6
+    }
+   ],
+   "dataset_version": "data/detector_mixed manifest (Phase 5, split v1)",
+   "training_config": {
+    "base": "field_detector:det_20261125_145801_yolov8s",
+    "epochs": 15,
+    "imgsz": 1024,
+    "batch": 4,
+    "lr0": 0.002,
+    "lrf": 0.1,
+    "mosaic": 0.3,
+    "close_mosaic": 4,
+    "flips": false,
+    "seed": 20261202
+   },
+   "hardware": {
+    "recorded": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_mem_gb": 6.0,
+    "ram_gb": 15.7,
+    "os": "Windows 11",
+    "torch": "2.14.0+cu130",
+    "note": "recorded from the training session log (Phase 5)"
+   },
+   "known_limitations": [
+    "NOT activated: IDRBT amount_figures exact fell 6/36 -> 3/36 (Phase 5)",
+    "cause: assistant-generated Axis amount_figures boxes (regions 1.0.0) spanned the printed frame",
+    "IDRBT split v1 leaked held-out writers 6/7 through their alteration text"
+   ]
+  },
+  {
+   "id": "field_detector:det_multi_20261202_213952",
+   "task": "field_detector",
+   "version": "det_multi_20261202_213952",
+   "file_path": "models/detector/det_multi_20261202_213952/weights/best.pt",
+   "sha256": "62dad0a7dd0fea3bfd78440edb270d5ce39d9c57426cb9ead1431dfa098751da",
+   "training_data_version": "detmix-51b3e1954824",
+   "eval_report_path": "reports/training/eval_det_multi_20261202_213952.json",
+   "status": "candidate",
+   "created_at": "2026-12-02T16:31:30+00:00",
+   "metrics": {
+    "cts2010_synth_recall50_bank_block": 1.0,
+    "cts2010_synth_median_iou_bank_block": 0.97,
+    "cts2010_synth_recall50_ifsc": 1.0,
+    "cts2010_synth_median_iou_ifsc": 0.956,
+    "cts2010_synth_recall50_account_number": 1.0,
+    "cts2010_synth_median_iou_account_number": 0.964,
+    "cts2010_synth_recall50_payee": 1.0,
+    "cts2010_synth_median_iou_payee": 0.962,
+    "cts2010_synth_recall50_amount_words": 1.0,
+    "cts2010_synth_median_iou_amount_words": 0.964,
+    "cts2010_synth_recall50_amount_figures": 1.0,
+    "cts2010_synth_median_iou_amount_figures": 0.959,
+    "cts2010_synth_recall50_date": 1.0,
+    "cts2010_synth_median_iou_date": 0.981,
+    "cts2010_synth_recall50_signature": 1.0,
+    "cts2010_synth_median_iou_signature": 0.963,
+    "cts2010_synth_recall50_micr_line": 0.97,
+    "cts2010_synth_median_iou_micr_line": 0.941,
+    "cts2010_printout_amount_words_exact_rate": 0.4615,
+    "cts2010_printout_amount_words_n": 13.0,
+    "cts2010_printout_amount_words_silent_errors": 0.0,
+    "cts2010_printout_amount_figures_exact_rate": 0.2308,
+    "cts2010_printout_amount_figures_n": 13.0,
+    "cts2010_printout_amount_figures_silent_errors": 0.0,
+    "cts2010_printout_date_exact_rate": 0.4167,
+    "cts2010_printout_date_n": 12.0,
+    "cts2010_printout_date_silent_errors": 0.0,
+    "cts2010_printout_ifsc_exact_rate": 0.6154,
+    "cts2010_printout_ifsc_n": 13.0,
+    "cts2010_printout_ifsc_silent_errors": 0.0,
+    "cts2010_printout_account_number_exact_rate": 1.0,
+    "cts2010_printout_account_number_n": 13.0,
+    "cts2010_printout_account_number_silent_errors": 0.0,
+    "cts2010_printout_payee_token_recall": 0.308,
+    "idrbt_v2_amount_words_exact_rate": 0.3556,
+    "idrbt_v2_amount_words_n": 45.0,
+    "idrbt_v2_amount_words_silent_errors": 1.0,
+    "idrbt_v2_amount_figures_exact_rate": 0.2889,
+    "idrbt_v2_amount_figures_n": 45.0,
+    "idrbt_v2_amount_figures_silent_errors": 1.0,
+    "idrbt_v2_ifsc_exact_rate": 0.94,
+    "idrbt_v2_ifsc_n": 50.0,
+    "idrbt_v2_ifsc_silent_errors": 0.0,
+    "idrbt_v2_account_number_exact_rate": 0.98,
+    "idrbt_v2_account_number_n": 50.0,
+    "idrbt_v2_account_number_silent_errors": 1.0,
+    "idrbt_v2_payee_token_recall": 0.268,
+    "combined_amount_words_exact_rate": 0.3793,
+    "combined_amount_words_n": 58.0,
+    "combined_amount_words_silent_errors": 1.0,
+    "combined_amount_figures_exact_rate": 0.2759,
+    "combined_amount_figures_n": 58.0,
+    "combined_amount_figures_silent_errors": 1.0,
+    "combined_date_exact_rate": 0.4167,
+    "combined_date_n": 12.0,
+    "combined_date_silent_errors": 0.0,
+    "combined_ifsc_exact_rate": 0.873,
+    "combined_ifsc_n": 63.0,
+    "combined_ifsc_silent_errors": 0.0,
+    "combined_account_number_exact_rate": 0.9841,
+    "combined_account_number_n": 63.0,
+    "combined_account_number_silent_errors": 1.0,
+    "combined_payee_token_recall": 0.276
+   },
+   "params": {
+    "imgsz": 1024,
+    "base_model": "field_detector:det_20261125_145801_yolov8s",
+    "epochs": 15,
+    "classes": [
+     "bank_block",
+     "ifsc",
+     "account_number",
+     "payee",
+     "amount_words",
+     "amount_figures",
+     "date",
+     "signature",
+     "micr_line"
+    ]
+   },
+   "notes": "Phase 6 multi-format detector (CTS-2010 + IDRBT, split v2, regions 1.1.0). Candidate until the activation rule passes.",
+   "name": "Multi-format field detector (CTS-2010 + IDRBT)",
+   "architecture": "YOLOv8s object detector (ultralytics 8.4.218), 9 field classes, fine-tuned from field_detector:det_20261125_145801_yolov8s",
+   "training_datasets": [
+    {
+     "dataset": "cts2010_synthetic",
+     "role": "train",
+     "n_unique": 1200
+    },
+    {
+     "dataset": "cts2010_synthetic",
+     "role": "val",
+     "n_unique": 200
+    },
+    {
+     "dataset": "idrbt",
+     "role": "train",
+     "n_unique": 53
+    },
+    {
+     "dataset": "idrbt",
+     "role": "val",
+     "n_unique": 9
+    }
+   ],
+   "dataset_version": "detmix-51b3e1954824",
+   "training_config": {
+    "epochs": 15,
+    "imgsz": 1024,
+    "batch": 4,
+    "workers": 4,
+    "amp": true,
+    "seed": 20261202,
+    "deterministic": true,
+    "lr0": 0.002,
+    "lrf": 0.1,
+    "warmup_epochs": 1,
+    "patience": 6,
+    "fliplr": 0.0,
+    "flipud": 0.0,
+    "degrees": 0.0,
+    "mosaic": 0.3,
+    "close_mosaic": 4,
+    "scale": 0.3,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "base": "field_detector:det_20261125_145801_yolov8s",
+    "idrbt_repeat": 6,
+    "source_versions": [
+     "idrbt/labels-346294d01ff9/boxes-8050824edb43/human-e3b0c44298fc/idrbt-split-v2",
+     "synth-1.0.0/seed20261125"
+    ],
+    "box_label_sources": {
+     "cts2010_synthetic:generator": 12600,
+     "idrbt:assistant_generated": 556
+    }
+   },
+   "hardware": {
+    "recorded": true,
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "python": "3.11.8",
+    "ram_gb": 15.7,
+    "torch": "2.14.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_mem_gb": 6.0,
+    "cuda": "13.0"
+   },
+   "known_limitations": [
+    "IDRBT boxes used for training are assistant-generated (no human boxes yet)",
+    "IDRBT train has 53 leaves after holding out val; 3 of 4 IDRBT layouts have 1 original writer each",
+    "detection accuracy on IDRBT cannot be measured until human boxes exist",
+    "NOT activated (rule in train_detector_multiformat.py): 3 confident-but-wrong IDRBT reads vs 0 for the active model",
+    "silent error 1: words box missed the trailing \"and ten\" and figures read 010 as 000; the two wrong reads agreed (5,75,000 vs true 5,75,010)",
+    "silent error 2: Syndicate account number truncated to 9 digits yet confident (reader-side confidence weakness)",
+    "gains on IDRBT v2 test: words 4->16/45, figures 9->13/45, template fallbacks 37->0; CTS-2010 synthetic unchanged or better",
+    "printout IFSC 9->8/13 (not part of the activation rule)"
+   ]
   }
  ]
 }

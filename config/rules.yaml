@@ -1,5 +1,8 @@
 # Rules engine configuration (Phase 4). RULES_VERSION is derived from this version string.
-version: "rules-1.2.0"   # 1.1: unknown account never yields a verified AC-01/02 failure; amount failures need both amount reads confident
+version: "rules-1.4.0"   # 1.4 (Phase 7): format-aware rules (scope universal/cts2010/idrbt), FM-01 REQUIRED, 7-step precedence,
+                         #   EX-06 CTS-2010-scoped, EX-05 per-format MICR layouts, new CT-01 / ID-01 / ID-02
+# 1.3: FM-01 cheque format identified (Phase 3; optional: not_checked never forces review, unknown does)
+# 1.2: 1.1: unknown account never yields a verified AC-01/02 failure; amount failures need both amount reads confident
                          # 1.2: EX-01 words != figures always goes to review (ex01_mismatch_always_review)
 
 # Deliberate safety trade-off (fix sprint): amount-in-figures is only confident when it CORROBORATES a confident
@@ -21,7 +24,44 @@ critical_fields:
 # Requirement overrides (default: required). RL-03 / RL-04 are stubs without a detector yet:
 # they report not_checked(component_unavailable) as OPTIONAL so they do not block every cheque —
 # they are never reported as pass.
-optional_rules: [EX-04, EX-06, RL-03, RL-04, TM-02]
+# FM-01 is REQUIRED since 1.4: an unknown or unestablished format must reach a person (the decision engine also
+# refuses to approve without FM-01 pass, independently of this list). Format-specific consistency checks are optional:
+# when they cannot run they report not_checked without blocking; when they FAIL they still route to review.
+optional_rules: [EX-04, EX-06, RL-03, RL-04, TM-02, CT-01, ID-01, ID-02]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Phase 7: per-format parameters. Every value below was MEASURED on dev/train data (eval/rule_applicability.py ->
+# reports/validation/applicability.json): CTS-2010 synthetic val (60) + printouts writer 1 (15); IDRBT v2 train (62).
+# A format-specific assumption is only listed for a format where it was observed to hold.
+formats:
+  cts2010:
+    # EX-05: MICR layouts observed: synthetic_v1 on 44/44 parsed lines, cheque number = truth on 44/44
+    micr_layouts: [synthetic_v1]
+    # CT-01: micr_bottom 75/75, date_top_right 74/74 (+1 undetermined), sig_above_micr 75/75
+    arrangement: [micr_bottom, date_top_right, sig_above_micr]
+  idrbt:
+    # EX-05: india_cts on 18/18 parsed train lines (cheque number = the leaf number on 18/18);
+    # india_cts_no_account was seen on IDRBT leaves in Phase 5 (no account group printed on some leaves)
+    micr_layouts: [india_cts, india_cts_no_account]
+    # ID-02: micr_bottom 60/61, date_top_right 43/43, sig_above_micr 49/50 - both violations are ONE leaf where the
+    # detector put the MICR box on the printed "valid for three months" line (a detector error the rule should catch)
+    arrangement: [micr_bottom, date_top_right, sig_above_micr]
+    # ID-01: public RBI bank codes of the four IDRBT banks; layout vs confidently read IFSC consistent on 45/45
+    layout_ifsc_prefix: {idrbt/axis: UTIB, idrbt/canara: CNRB, idrbt/icici: ICIC, idrbt/syndicate: SYNB}
+
+# Evidence shown in explanations ("verified: ..."), per rule and format family
+rule_applicability:
+  EX-05:
+    cts2010: "MICR layout synthetic_v1; parsed cheque number = truth on 44/44 dev leaves"
+    idrbt: "MICR layout india_cts; parsed cheque number = leaf number on 18/18 IDRBT train leaves"
+  EX-06:
+    cts2010: "IFSC-prefix -> MICR bank code table consistent on 32/32 confident dev reads (fictional CTS-2010 banks)"
+  CT-01:
+    cts2010: "arrangement relations held on 74-75/75 CTS-2010 dev leaves (detector boxes)"
+  ID-01:
+    idrbt: "layout bank vs IFSC prefix consistent on 45/45 confident IDRBT train reads"
+  ID-02:
+    idrbt: "arrangement relations held on every IDRBT train leaf except one detector misplacement"
 
 image_quality:          # IQ-01 (measured on the image resized to 1600 px wide)
   min_width_px: 1000

@@ -76,7 +76,9 @@ Q = QualityMetrics(width_px=1600, height_px=729, laplacian_var=300.0, glare_frac
 
 def _run(client, flds, mode="paying", today=dt.date(2026, 11, 25)):  # noqa: ANN001, ANN202
     eng = RulesEngine()
-    ctx = eng.context(mode, flds, today, Q, client, cheque_ref="ref-x")
+    # Phase 7: EX-06 is CTS-2010-scoped, so these synthetic-bank cheques carry their (CTS-2010) format
+    ctx = eng.context(mode, flds, today, Q, client, cheque_ref="ref-x",
+                      cheque_format={"status": "identified", "format": "cts2010_synthetic", "layout": "cts2010_synthetic/x"})
     return {c.rule_id: c for c in eng.run(ctx)}
 
 

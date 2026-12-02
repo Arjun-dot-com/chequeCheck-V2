@@ -1,0 +1,59 @@
+# Coarse per-bank regions for SEMI-AUTOMATIC IDRBT field boxes (eval/idrbt_boxes.py) - Phase 5.
+# Fractions [x1, y1, x2, y2] of the bank's reference leaf (first leaf by cheque number), read off the per-bank
+# aligned median images (reports/detection/idrbt_median_<bank>.jpg). The final box is the INK EXTENT inside the region:
+# of the print-only median for printed classes, of (scan - median) for classes written per cheque.
+# These regions only bound the search; they are not the boxes. Output boxes are assistant-generated and visually checked.
+version: "idrbt-regions-1.1.0"   # 1.1.0 (Phase 6): line_residue filter for handwritten classes
+printed_classes: [bank_block, ifsc, account_number, micr_line, date]
+written_classes: [payee, amount_words, amount_figures, signature]
+# Classes written per cheque on a specific bank's leaves (none: the visual check showed the Syndicate and Canara account
+# numbers are the same on every leaf of that bank, i.e. print, even though they look faint in the median)
+written_per_bank: {}
+handwriting_diff_threshold: 45   # grey levels darker than the median print
+min_component_area: {printed: 12, written: 60}
+print_mask_dilate: 5             # px; difference pixels on dilated print are registration residue
+pad_px: 4
+# Phase 6: drop thin long HORIZONTAL difference components in handwritten regions - residue of printed frame lines
+# (translation-only registration leaves 1-4 px slivers; they made the Axis amount_figures boxes frame-wide).
+line_residue: {max_thickness: 4, min_length: 40}
+banks:
+  axis:
+    bank_block:     [0.10, 0.020, 0.37, 0.130]
+    ifsc:           [0.10, 0.125, 0.23, 0.160]
+    account_number: [0.14, 0.495, 0.325, 0.545]
+    micr_line:      [0.24, 0.880, 0.75, 0.950]
+    date:           [0.76, 0.065, 0.965, 0.140]
+    payee:          [0.06, 0.180, 0.78, 0.285]
+    amount_words:   [0.03, 0.290, 0.72, 0.480]
+    amount_figures: [0.74, 0.360, 0.97, 0.470]
+    signature:      [0.70, 0.550, 0.97, 0.765]
+  canara:
+    bank_block:     [0.04, 0.060, 0.50, 0.170]
+    ifsc:           [0.53, 0.140, 0.65, 0.175]
+    account_number: [0.125, 0.510, 0.44, 0.585]
+    micr_line:      [0.24, 0.870, 0.75, 0.945]
+    date:           [0.775, 0.095, 0.965, 0.155]
+    payee:          [0.09, 0.215, 0.78, 0.300]
+    amount_words:   [0.03, 0.310, 0.70, 0.470]
+    amount_figures: [0.78, 0.375, 0.97, 0.475]
+    signature:      [0.75, 0.600, 0.97, 0.790]
+  icici:
+    bank_block:     [0.05, 0.030, 0.41, 0.160]
+    ifsc:           [0.08, 0.160, 0.30, 0.190]
+    account_number: [0.15, 0.510, 0.33, 0.565]
+    micr_line:      [0.24, 0.880, 0.75, 0.950]
+    date:           [0.765, 0.075, 0.97, 0.140]
+    payee:          [0.12, 0.205, 0.88, 0.285]
+    amount_words:   [0.03, 0.300, 0.72, 0.460]
+    amount_figures: [0.77, 0.360, 0.97, 0.460]
+    signature:      [0.80, 0.610, 0.97, 0.790]
+  syndicate:
+    bank_block:     [0.08, 0.020, 0.68, 0.130]
+    ifsc:           [0.33, 0.140, 0.46, 0.175]
+    account_number: [0.115, 0.475, 0.365, 0.560]
+    micr_line:      [0.24, 0.885, 0.75, 0.950]
+    date:           [0.745, 0.070, 0.965, 0.140]
+    payee:          [0.09, 0.205, 0.78, 0.285]
+    amount_words:   [0.03, 0.300, 0.70, 0.460]
+    amount_figures: [0.765, 0.360, 0.96, 0.455]
+    signature:      [0.78, 0.660, 0.93, 0.800]

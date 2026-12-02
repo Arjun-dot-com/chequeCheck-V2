@@ -17,6 +17,12 @@ from pydantic import BaseModel, Field
 Outcome = Literal["pass", "fail_verified", "fail_unverified", "not_checked", "not_applicable"]
 Requirement = Literal["required", "optional"]
 Mode = Literal["presenting", "paying"]
+# Phase 7: which cheque formats a rule is valid for. "universal" rules apply to every format; a format-specific rule
+# runs only on that format family, is not_applicable on another known family, and not_checked when the format is
+# unknown/unavailable (it cannot be selected).
+Scope = Literal["universal", "cts2010", "idrbt"]
+FormatFamily = Literal["cts2010", "idrbt", "unknown", "unavailable"]
+FORMAT_FAMILY = {"cts2010_synthetic": "cts2010", "cts2010": "cts2010", "idrbt": "idrbt"}
 DEFAULT_RULES_CFG = Path(__file__).resolve().parents[1] / "config" / "rules.yaml"
 
 
@@ -29,6 +35,10 @@ class CheckResult(BaseModel):
     reason: str
     depends_on: list[str] = Field(default_factory=list)  # field names the outcome relied on
     details: dict[str, object] = Field(default_factory=dict)
+    # Phase 7 explainability (defaults keep older stored results / callers valid)
+    scope: Scope = "universal"
+    applicability: str = ""  # why this rule ran (or did not) for this cheque's format
+    inputs: dict[str, dict] = Field(default_factory=dict)  # snapshot of the depends_on fields: value, raw, state, conf, source
 
     @property
     def failed(self) -> bool:
@@ -84,10 +94,37 @@ class RuleContext(BaseModel):
     bank: object | None = None  # BankView or None (unavailable)
     cheque_ref: str | None = None  # our cheque id (duplicate-presentment exclusion on replay/retry)
     signature: dict | None = None  # filled by Phase 5
+    cheque_format: dict | None = None  # Phase 3: FormatResult as dict (cv_core/formats/identify.py)
+    # Phase 7: detected boxes {field: {"box": [x1,y1,x2,y2] original px, "source": detector|template_fallback}}
+    geometry: dict[str, dict] | None = None
+    image_size: tuple[int, int] | None = None  # (width, height) of the original image
     cache: dict = Field(default_factory=dict)
 
     def f(self, name: str) -> FieldView:
         return self.fields.get(name) or FieldView(state="not_detected")
+
+    def format_family(self) -> FormatFamily:
+        """cts2010 | idrbt for an identified (or manually chosen) format; unknown when no layout matched;
+        unavailable when identification was not done. Never guesses CTS-2010."""
+        f = self.cheque_format
+        if not f or f.get("status") == "unavailable":
+            return "unavailable"
+        if f.get("status") not in ("identified", "manual"):
+            return "unknown"
+        return FORMAT_FAMILY.get(str(f.get("format")), "unknown")  # type: ignore[return-value]
+
+    def layout(self) -> str | None:
+        f = self.cheque_format or {}
+        return f.get("layout") if f.get("status") == "identified" else None
+
+    def snapshot(self, names: list[str]) -> dict[str, dict]:
+        """Field values a check relied on, as they were when it ran (for explanations)."""
+        out = {}
+        for n in names:
+            v = self.f(n)
+            out[n] = {"state": v.state, "value": v.value, "raw_text": v.raw_text,
+                      "confidence": None if v.confidence is None else round(float(v.confidence), 4), "source": v.source}
+        return out
 
     def amount_paise(self) -> tuple[int | None, list[str]]:
         """Amount for account rules: figures value if present, else words (words==figures is EX-01's job).

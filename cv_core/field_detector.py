@@ -156,7 +156,10 @@ class FieldDetector:
         return cls(UltralyticsBackend(reg, entry, device=device), **kwargs)  # type: ignore[arg-type]
 
     # ------------------------------------------------------------------ main entry
-    def detect(self, prepared: PreparedImage) -> dict[str, FieldDetection]:
+    def detect(self, prepared: PreparedImage, profile: TemplateProfile | None = None) -> dict[str, FieldDetection]:
+        """``profile``: template-fallback profile for this cheque's format (Phase 3). None = the detector's default
+        CTS-2010 profile, i.e. exactly the original behaviour."""
+        prof = profile or self.profile
         img = prepared.image
         h, w = img.shape[:2]
         raw = self.backend.predict(img) if self.backend is not None else []
@@ -167,29 +170,30 @@ class FieldDetector:
             out[cls] = self._make(prepared, cls, b.xyxy, "detector", b.conf, {
                 "detector": model_ref, "detector_score": round(b.conf, 5), "threshold": self.conf_threshold,
                 "n_candidates": sum(1 for r in raw if r.cls == cls)})
-        missing = [c for c in self.profile.regions if c not in out]
+        missing = [c for c in prof.regions if c not in out]
         if missing and self.template_fallback:
-            anchor, leaf = self._locate_leaf(img, best)
+            anchor, leaf = self._locate_leaf(img, best, prof)
             for cls in missing:
-                u1, v1, u2, v2 = self.profile.regions[cls]
+                u1, v1, u2, v2 = prof.regions[cls]
                 sx, ox, sy, oy = leaf
                 box = (sx * u1 + ox, sy * v1 + oy, sx * u2 + ox, sy * v2 + oy)
                 box = (max(0.0, box[0]), max(0.0, box[1]), min(float(w), box[2]), min(float(h), box[3]))
                 if box[2] - box[0] < 2 or box[3] - box[1] < 2:
                     continue  # region falls outside the image -> stays not_detected
                 out[cls] = self._make(prepared, cls, box, "template_fallback", None, {
-                    "profile_version": self.profile.version, "region_normalised": [u1, v1, u2, v2],
+                    "profile_version": prof.version, "region_normalised": [u1, v1, u2, v2],
                     "leaf_anchor": anchor, "leaf_fit": [round(v, 3) for v in leaf],
                     "trust": "lower than detector: fixed layout region, no model evidence"})
         return out
 
     # ------------------------------------------------------------------ helpers
-    def _locate_leaf(self, img: np.ndarray, best: dict[str, RawBox]) -> tuple[str, tuple[float, float, float, float]]:
+    def _locate_leaf(self, img: np.ndarray, best: dict[str, RawBox], profile: TemplateProfile | None = None) -> tuple[str, tuple[float, float, float, float]]:
+        prof = profile or self.profile
         h, w = img.shape[:2]
-        fit = fit_leaf_from_detections(best, self.profile.regions, self.profile.min_anchor_detections)
+        fit = fit_leaf_from_detections(best, prof.regions, prof.min_anchor_detections)
         if fit is not None:
             return "detections_fit", fit
-        rect = page_rect_from_contour(img, self.profile.page_contour_min_area_frac)
+        rect = page_rect_from_contour(img, prof.page_contour_min_area_frac)
         if rect is not None:
             x1, y1, x2, y2 = rect
             return "page_contour", (x2 - x1, x1, y2 - y1, y1)

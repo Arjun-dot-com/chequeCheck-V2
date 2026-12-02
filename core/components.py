@@ -36,7 +36,8 @@ def load_signature_component(registry: str | Path, st: dict[str, ComponentStatus
         LOGGER.error("signature checkpoint failed verification: %s", exc)
         st["signature"] = ComponentStatus(ready=False, detail="unavailable: checkpoint failed sha256 verification")
     except (FileNotFoundError, ValueError) as exc:
-        st["signature"] = ComponentStatus(ready=False, detail=f"unavailable: {exc}")
+        LOGGER.warning("signature verifier unavailable: %s", exc)  # detail (may contain paths) only in the server log
+        st["signature"] = ComponentStatus(ready=False, detail=f"unavailable: {type(exc).__name__}")
     except Exception as exc:  # noqa: BLE001
         LOGGER.exception("signature verifier failed to load")
         st["signature"] = ComponentStatus(ready=False, detail=f"unavailable: {type(exc).__name__}")
@@ -45,11 +46,12 @@ def load_signature_component(registry: str | Path, st: dict[str, ComponentStatus
 
 class Components:
     def __init__(self, extractor: ChequeExtractor, bank: BankClient | None, status: dict[str, ComponentStatus],
-                 signature: object | None = None) -> None:
+                 signature: object | None = None, format_identifier: object | None = None) -> None:
         self.extractor = extractor
         self.bank = bank
         self.status = status
         self.signature = signature  # SignatureVerifier or None
+        self.format_identifier = format_identifier  # FormatIdentifier or None (Phase 3; optional)
 
     @classmethod
     def load(cls, registry: str | Path = "models/registry.json", bank_url: str | None = None,
@@ -90,10 +92,19 @@ class Components:
             st["digits"].detail = f"{digits.model_ref.get('model_id')} sha256 verified"
         else:
             st["digits"].detail += " (date boxes fall back to TrOCR)"
-        extractor = ChequeExtractor(detector=detector, htr=htr, printed=printed, micr=micr, build_missing=False, digits=digits)
+        from cv_core.formats.identify import FormatIdentifier
+
+        fmt = attempt("format_identifier", lambda: FormatIdentifier.from_registry(registry))  # optional: unknown -> not_checked
+        if fmt is not None:
+            st["format_identifier"].detail = f"{fmt.index.version} sha256 verified ({len(fmt.index.layouts)} reference leaves)"
+        # field crops live next to the images and the database (CHEQUECHECK_DATA_DIR), so they survive restarts when
+        # the data directory is persistent (Phase 10; previously always ./data/store)
+        crop_store = Path(os.environ.get("CHEQUECHECK_DATA_DIR") or "data") / "store"
+        extractor = ChequeExtractor(detector=detector, htr=htr, printed=printed, micr=micr, build_missing=False, digits=digits,
+                                    store_dir=crop_store)
         url = bank_url or os.environ.get("MOCK_BANK_URL")
         bank = BankClient(url, bank_timeout_s) if url else None
-        return cls(extractor, bank, st, signature)
+        return cls(extractor, bank, st, signature, fmt)
 
     def health(self) -> dict[str, dict]:
         out = {k: v.model_dump() for k, v in self.status.items()}

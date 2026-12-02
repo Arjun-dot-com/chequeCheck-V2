@@ -156,6 +156,17 @@ Both words≠figures cases are *intended* to reach review (rules-1.2.0, `ex01_mi
 figures is only ever confident by agreeing with the words, so an automatic "verified mismatch" would rest on a single
 read. Earlier versions listed the large mismatch as an automatic REJECTED; that is no longer the policy.
 
+## Deployment (Vercel + Hugging Face Space)
+
+* **Frontend:** Vercel, built from `frontend/` with `npm run build` into `dist`. API calls use relative paths, which
+  `frontend/vercel.json` proxies to the Space; no frontend environment variables or secrets.
+* **Backend:** Hugging Face Space (`deploy/hf_space/` = Space README, `hf_app.py`, pinned requirements), updated
+  with `scripts/sync_hf_space.py` (copies the runtime only, never datasets; never pushes).
+* **Secrets** live in the Space settings (`CHEQUECHECK_JWT_SECRET`, …). Enable **persistent storage**, or users and
+  the audit log are lost on restart.
+
+Full guide, environment variables and troubleshooting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## Tests
 
 ```powershell

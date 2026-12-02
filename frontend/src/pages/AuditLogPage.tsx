@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ExternalLink, FileSearch, RefreshCw, ScrollText, X } from "lucide-react";
 import { api, type AuditRow } from "../api";
-import { dateTime, shortId } from "../format";
+import { ROLE_LABEL, dateTime, shortId } from "../format";
 import { useAsync, useDebounced } from "../hooks/useAsync";
 import { navigate } from "../lib/router";
 import { PageContainer, PageHeader, ReadOnlyBanner } from "../components/layout/Page";
@@ -10,6 +10,9 @@ import { Button } from "../components/common/Button";
 import { Drawer } from "../components/common/overlays";
 import { DataTable, SearchInput } from "../components/display/DataTable";
 import { ChainBadge, HashValue, actionIcon, actionLabel } from "../components/display/AuditBits";
+import { Person } from "../components/display/Person";
+
+const who = (r: AuditRow) => r.actor_detail?.name ?? (r.actor_detail?.attribution === "system" ? "System" : r.actor);
 
 function EventDrawer({ row, onClose }: { row: AuditRow | null; onClose: () => void }) {
   const cid = row?.entity.startsWith("cheque:") ? row.entity.slice(7) : null;
@@ -26,7 +29,8 @@ function EventDrawer({ row, onClose }: { row: AuditRow | null; onClose: () => vo
           <KeyValue cols={2} items={[
             { k: "Event ID", v: `#${row.id}`, mono: true },
             { k: "Timestamp", v: dateTime(row.at) },
-            { k: "Actor", v: row.actor },
+            { k: "Person", v: row.actor_detail ? <Person a={row.actor_detail} /> : row.actor },
+            { k: "User ID", v: row.actor_detail?.user_id ? <span className="font-mono text-xs">{row.actor_detail.user_id}</span> : "not recorded" },
             { k: "Action", v: <span className="font-mono">{row.action}</span> },
             { k: "Entity", v: <span className="font-mono">{row.entity}</span> },
             { k: "Cheque", v: cid ? <a className="text-accent-text hover:underline" href={`#/cheque/${cid}`}>{shortId(cid)} <ExternalLink className="inline h-3 w-3" /></a> : "—" },
@@ -41,6 +45,14 @@ function EventDrawer({ row, onClose }: { row: AuditRow | null; onClose: () => vo
             {afterBreak && <InlineAlert tone="danger">This event is at or after the first broken row — its integrity cannot be confirmed.</InlineAlert>}
             <p className="text-xs text-fg-subtle">Verification is computed by the server (hash = SHA-256 of previous hash + canonical event). The browser does not recompute it.</p>
           </div>
+          {ev && (ev.before !== null && ev.before !== undefined || ev.after !== null && ev.after !== undefined) && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div><p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">Before</p>
+                <pre className="max-h-48 overflow-auto rounded-[10px] border border-line bg-sunken p-3 font-mono text-xs text-fg">{JSON.stringify(ev.before ?? null, null, 2)}</pre></div>
+              <div><p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">After</p>
+                <pre className="max-h-48 overflow-auto rounded-[10px] border border-line bg-sunken p-3 font-mono text-xs text-fg">{JSON.stringify(ev.after ?? null, null, 2)}</pre></div>
+            </div>
+          )}
           {ev && (
             <div>
               <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-fg-subtle">Event details</p>
@@ -65,11 +77,11 @@ export default function AuditLogPage() {
   const [open, setOpen] = useState<AuditRow | null>(null);
   const term = useDebounced(search.trim().toLowerCase());
   const all = q.data ?? [];
-  const actors = useMemo(() => [...new Set(all.map((r) => r.actor))].sort(), [all]);
+  const actors = useMemo(() => [...new Set(all.map(who))].sort(), [all]);
   const actions = useMemo(() => [...new Set(all.map((r) => r.action))].sort(), [all]);
   const types = useMemo(() => [...new Set(all.map((r) => r.action.split(".")[0]))].sort(), [all]);
   const filtered = q.data ? all.filter((r) =>
-    (actor === "all" || r.actor === actor) && (action === "all" || r.action === action) && (type === "all" || r.action.startsWith(type + ".")) &&
+    (actor === "all" || who(r) === actor) && (action === "all" || r.action === action) && (type === "all" || r.action.startsWith(type + ".")) &&
     (!from || r.at.slice(0, 10) >= from) && (!to || r.at.slice(0, 10) <= to) &&
     (!term || r.entity.toLowerCase().includes(term) || String(r.id) === term || r.hash.startsWith(term))) : null;
   const active = actor !== "all" || action !== "all" || type !== "all" || from || to || term;
@@ -104,7 +116,8 @@ export default function AuditLogPage() {
           columns={[
             { key: "id", header: "Event", sort: (r) => r.id, render: (r) => <span className="tabular font-mono text-xs text-fg-muted">#{r.id}</span> },
             { key: "at", header: "Timestamp", sort: (r) => r.at, render: (r) => <span className="tabular whitespace-nowrap">{dateTime(r.at)}</span> },
-            { key: "actor", header: "Actor", sort: (r) => r.actor, render: (r) => <Badge tone={r.actor === "system" || r.actor === "api" ? "neutral" : "accent"}>{r.actor}</Badge> },
+            { key: "actor", header: "Person", sort: (r) => who(r), render: (r) => r.actor_detail ? <Person a={r.actor_detail} compact /> : <Badge tone="neutral">{r.actor}</Badge> },
+            { key: "role", header: "Role at the time", hideBelow: "lg", render: (r) => <span className="text-xs text-fg-muted">{r.actor_detail?.role ? ((ROLE_LABEL as Record<string, string>)[r.actor_detail.role] ?? r.actor_detail.role) : (r.actor_detail?.attribution === "system" ? "—" : "not recorded")}</span> },
             { key: "action", header: "Action", sort: (r) => r.action, render: (r) => { const I = actionIcon(r.action); return <span className="flex items-center gap-1.5 whitespace-nowrap"><I className="h-4 w-4 text-fg-muted" />{actionLabel(r.action)}</span>; } },
             { key: "entity", header: "Cheque", hideBelow: "md", render: (r) => r.entity.startsWith("cheque:") ? <span className="font-mono text-xs text-accent-text">{shortId(r.entity.slice(7))}</span> : <span className="font-mono text-xs">{r.entity}</span> },
             { key: "hash", header: "Hash", hideBelow: "lg", render: (r) => <span className="font-mono text-xs text-fg-subtle">{r.hash.slice(0, 14)}…</span> },

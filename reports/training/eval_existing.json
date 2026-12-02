@@ -1,0 +1,704 @@
+{
+ "tag": "existing",
+ "weights": "registry active",
+ "data": {
+  "cts2010_synthetic_test_n": 200,
+  "cts2010_printout": "printout/1bbe9dc0f4c4",
+  "idrbt": "idrbt/labels-346294d01ff9/boxes-8050824edb43/human-e3b0c44298fc/idrbt-split-v2"
+ },
+ "cts2010": {
+  "detection_synthetic": {
+   "bank_block": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.965,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "ifsc": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.944,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "account_number": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.957,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "payee": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.956,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "amount_words": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.956,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "amount_figures": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.951,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "date": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.978,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "signature": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.958,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "micr_line": {
+    "recall@0.5": 0.97,
+    "precision@0.5": 0.97,
+    "median_iou": 0.887,
+    "template_fallback": 0,
+    "n_gt": 200
+   }
+  },
+  "end_to_end": {
+   "n": 13,
+   "fields": {
+    "amount_words": {
+     "n": 13,
+     "exact": 5,
+     "confident": 3,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13
+     }
+    },
+    "amount_figures": {
+     "n": 13,
+     "exact": 2,
+     "confident": 0,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13
+     }
+    },
+    "date": {
+     "n": 12,
+     "exact": 5,
+     "confident": 0,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 12
+     }
+    },
+    "ifsc": {
+     "n": 13,
+     "exact": 9,
+     "confident": 5,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13
+     }
+    },
+    "account_number": {
+     "n": 13,
+     "exact": 13,
+     "confident": 13,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13
+     }
+    },
+    "payee": {
+     "n": 13,
+     "mean_token_recall": 0.154
+    }
+   },
+   "both_amounts_correct": "0/13",
+   "detection_presence": {
+    "account_number": {
+     "detector": 13
+    },
+    "amount_figures": {
+     "detector": 13
+    },
+    "amount_words": {
+     "detector": 13
+    },
+    "bank_block": {
+     "detector": 13
+    },
+    "date": {
+     "detector": 13
+    },
+    "ifsc": {
+     "detector": 13
+    },
+    "micr_line": {
+     "detector": 13
+    },
+    "payee": {
+     "detector": 13
+    },
+    "signature": {
+     "detector": 13
+    }
+   },
+   "template_fallbacks": 0,
+   "format": {
+    "n_scored": 13,
+    "correct": 13,
+    "unknown": 0,
+    "wrong_known_format": 0,
+    "excluded_reference_leaves": 0
+   }
+  }
+ },
+ "idrbt": {
+  "end_to_end": {
+   "n": 50,
+   "fields": {
+    "amount_words": {
+     "n": 45,
+     "exact": 4,
+     "confident": 4,
+     "silent_errors": 0,
+     "label_sources": {
+      "derived_rule": 45
+     }
+    },
+    "amount_figures": {
+     "n": 45,
+     "exact": 9,
+     "confident": 3,
+     "silent_errors": 0,
+     "label_sources": {
+      "derived_rule": 45
+     }
+    },
+    "ifsc": {
+     "n": 50,
+     "exact": 46,
+     "confident": 40,
+     "silent_errors": 0,
+     "label_sources": {
+      "assistant_transcribed": 50
+     }
+    },
+    "account_number": {
+     "n": 50,
+     "exact": 44,
+     "confident": 44,
+     "silent_errors": 0,
+     "label_sources": {
+      "assistant_transcribed": 50
+     }
+    },
+    "payee": {
+     "n": 50,
+     "mean_token_recall": 0.178
+    }
+   },
+   "both_amounts_correct": "3/45",
+   "detection_presence": {
+    "account_number": {
+     "none": 6,
+     "detector": 44
+    },
+    "amount_figures": {
+     "template_fallback": 9,
+     "detector": 41
+    },
+    "amount_words": {
+     "detector": 35,
+     "template_fallback": 15
+    },
+    "bank_block": {
+     "detector": 50
+    },
+    "date": {
+     "detector": 50
+    },
+    "ifsc": {
+     "detector": 50
+    },
+    "micr_line": {
+     "detector": 47,
+     "none": 3
+    },
+    "payee": {
+     "detector": 35,
+     "template_fallback": 13,
+     "none": 2
+    },
+    "signature": {
+     "detector": 43,
+     "none": 7
+    }
+   },
+   "template_fallbacks": 37,
+   "format": {
+    "n_scored": 49,
+    "correct": 45,
+    "unknown": 4,
+    "wrong_known_format": 0,
+    "excluded_reference_leaves": 1
+   }
+  },
+  "by_layout": {
+   "idrbt/axis": {
+    "n": 45,
+    "fields": {
+     "amount_words": {
+      "n": 40,
+      "exact": 4,
+      "confident": 4,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 40
+      }
+     },
+     "amount_figures": {
+      "n": 40,
+      "exact": 9,
+      "confident": 3,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 40
+      }
+     },
+     "ifsc": {
+      "n": 45,
+      "exact": 45,
+      "confident": 39,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 45
+      }
+     },
+     "account_number": {
+      "n": 45,
+      "exact": 42,
+      "confident": 42,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 45
+      }
+     },
+     "payee": {
+      "n": 45,
+      "mean_token_recall": 0.176
+     }
+    },
+    "both_amounts_correct": "3/40",
+    "detection_presence": {
+     "account_number": {
+      "detector": 42,
+      "none": 3
+     },
+     "amount_figures": {
+      "detector": 38,
+      "template_fallback": 7
+     },
+     "amount_words": {
+      "template_fallback": 15,
+      "detector": 30
+     },
+     "bank_block": {
+      "detector": 45
+     },
+     "date": {
+      "detector": 45
+     },
+     "ifsc": {
+      "detector": 45
+     },
+     "micr_line": {
+      "detector": 42,
+      "none": 3
+     },
+     "payee": {
+      "template_fallback": 13,
+      "detector": 30,
+      "none": 2
+     },
+     "signature": {
+      "detector": 39,
+      "none": 6
+     }
+    },
+    "template_fallbacks": 35,
+    "format": {
+     "n_scored": 44,
+     "correct": 40,
+     "unknown": 4,
+     "wrong_known_format": 0,
+     "excluded_reference_leaves": 1
+    }
+   },
+   "idrbt/canara": {
+    "n": 2,
+    "fields": {
+     "amount_words": {
+      "n": 2,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 2
+      }
+     },
+     "amount_figures": {
+      "n": 2,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 2
+      }
+     },
+     "ifsc": {
+      "n": 2,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 2
+      }
+     },
+     "account_number": {
+      "n": 2,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 2
+      }
+     },
+     "payee": {
+      "n": 2,
+      "mean_token_recall": 0.0
+     }
+    },
+    "both_amounts_correct": "0/2",
+    "detection_presence": {
+     "amount_figures": {
+      "template_fallback": 1,
+      "detector": 1
+     },
+     "amount_words": {
+      "detector": 2
+     },
+     "bank_block": {
+      "detector": 2
+     },
+     "date": {
+      "detector": 2
+     },
+     "ifsc": {
+      "detector": 2
+     },
+     "micr_line": {
+      "detector": 2
+     },
+     "payee": {
+      "detector": 2
+     },
+     "signature": {
+      "none": 1,
+      "detector": 1
+     }
+    },
+    "template_fallbacks": 1,
+    "format": {
+     "n_scored": 2,
+     "correct": 2,
+     "unknown": 0,
+     "wrong_known_format": 0,
+     "excluded_reference_leaves": 0
+    }
+   },
+   "idrbt/icici": {
+    "n": 2,
+    "fields": {
+     "amount_words": {
+      "n": 2,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 2
+      }
+     },
+     "amount_figures": {
+      "n": 2,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 2
+      }
+     },
+     "ifsc": {
+      "n": 2,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 2
+      }
+     },
+     "account_number": {
+      "n": 2,
+      "exact": 2,
+      "confident": 2,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 2
+      }
+     },
+     "payee": {
+      "n": 2,
+      "mean_token_recall": 0.0
+     }
+    },
+    "both_amounts_correct": "0/2",
+    "detection_presence": {
+     "account_number": {
+      "detector": 2
+     },
+     "amount_figures": {
+      "detector": 2
+     },
+     "amount_words": {
+      "detector": 2
+     },
+     "bank_block": {
+      "detector": 2
+     },
+     "date": {
+      "detector": 2
+     },
+     "ifsc": {
+      "detector": 2
+     },
+     "micr_line": {
+      "detector": 2
+     },
+     "payee": {
+      "detector": 2
+     },
+     "signature": {
+      "detector": 2
+     }
+    },
+    "template_fallbacks": 0,
+    "format": {
+     "n_scored": 2,
+     "correct": 2,
+     "unknown": 0,
+     "wrong_known_format": 0,
+     "excluded_reference_leaves": 0
+    }
+   },
+   "idrbt/syndicate": {
+    "n": 1,
+    "fields": {
+     "amount_words": {
+      "n": 1,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 1
+      }
+     },
+     "amount_figures": {
+      "n": 1,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "derived_rule": 1
+      }
+     },
+     "ifsc": {
+      "n": 1,
+      "exact": 1,
+      "confident": 1,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 1
+      }
+     },
+     "account_number": {
+      "n": 1,
+      "exact": 0,
+      "confident": 0,
+      "silent_errors": 0,
+      "label_sources": {
+       "assistant_transcribed": 1
+      }
+     },
+     "payee": {
+      "n": 1,
+      "mean_token_recall": 1.0
+     }
+    },
+    "both_amounts_correct": "0/1",
+    "detection_presence": {
+     "amount_figures": {
+      "template_fallback": 1
+     },
+     "amount_words": {
+      "detector": 1
+     },
+     "bank_block": {
+      "detector": 1
+     },
+     "date": {
+      "detector": 1
+     },
+     "ifsc": {
+      "detector": 1
+     },
+     "micr_line": {
+      "detector": 1
+     },
+     "payee": {
+      "detector": 1
+     },
+     "signature": {
+      "detector": 1
+     }
+    },
+    "template_fallbacks": 1,
+    "format": {
+     "n_scored": 1,
+     "correct": 1,
+     "unknown": 0,
+     "wrong_known_format": 0,
+     "excluded_reference_leaves": 0
+    }
+   }
+  },
+  "detection_human": null
+ },
+ "combined": {
+  "end_to_end": {
+   "n": 63,
+   "fields": {
+    "amount_words": {
+     "n": 58,
+     "exact": 9,
+     "confident": 7,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13,
+      "derived_rule": 45
+     }
+    },
+    "amount_figures": {
+     "n": 58,
+     "exact": 11,
+     "confident": 3,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13,
+      "derived_rule": 45
+     }
+    },
+    "date": {
+     "n": 12,
+     "exact": 5,
+     "confident": 0,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 12
+     }
+    },
+    "ifsc": {
+     "n": 63,
+     "exact": 55,
+     "confident": 45,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13,
+      "assistant_transcribed": 50
+     }
+    },
+    "account_number": {
+     "n": 63,
+     "exact": 57,
+     "confident": 57,
+     "silent_errors": 0,
+     "label_sources": {
+      "source_metadata": 13,
+      "assistant_transcribed": 50
+     }
+    },
+    "payee": {
+     "n": 63,
+     "mean_token_recall": 0.173
+    }
+   },
+   "both_amounts_correct": "3/58",
+   "detection_presence": {
+    "account_number": {
+     "detector": 57,
+     "none": 6
+    },
+    "amount_figures": {
+     "detector": 54,
+     "template_fallback": 9
+    },
+    "amount_words": {
+     "detector": 48,
+     "template_fallback": 15
+    },
+    "bank_block": {
+     "detector": 63
+    },
+    "date": {
+     "detector": 63
+    },
+    "ifsc": {
+     "detector": 63
+    },
+    "micr_line": {
+     "detector": 60,
+     "none": 3
+    },
+    "payee": {
+     "detector": 48,
+     "template_fallback": 13,
+     "none": 2
+    },
+    "signature": {
+     "detector": 56,
+     "none": 7
+    }
+   },
+   "template_fallbacks": 37,
+   "format": {
+    "n_scored": 62,
+    "correct": 58,
+    "unknown": 4,
+    "wrong_known_format": 0,
+    "excluded_reference_leaves": 1
+   }
+  }
+ },
+ "sec_per_cheque": 8.84
+}

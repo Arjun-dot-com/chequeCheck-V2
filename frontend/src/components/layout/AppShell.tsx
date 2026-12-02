@@ -92,10 +92,10 @@ function SidebarNav({ s, route, collapsed, onNavigate }: { s: Session; route: Ro
 function UserBlock({ s, collapsed }: { s: Session; collapsed: boolean }) {
   return (
     <div className={`flex items-center gap-3 border-t border-line px-4 py-3.5 ${collapsed ? "justify-center px-2" : ""}`}>
-      <Avatar name={s.username} />
+      <Avatar name={s.full_name ?? s.username} />
       {!collapsed && (
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-fg">{s.username}</p>
+          <p className="truncate text-sm font-semibold text-fg">{s.full_name ?? s.username}</p>
           <p className="truncate text-xs text-fg-muted">{ROLE_LABEL[s.role]}</p>
         </div>
       )}
@@ -119,9 +119,9 @@ function UserMenu({ s, onLogout }: { s: Session; onLogout: () => void }) {
     <Menu label="Account menu" trigger={({ open, toggle, id }) => (
       <button type="button" onClick={toggle} aria-expanded={open} aria-haspopup="menu" aria-controls={open ? id : undefined}
         className="flex items-center gap-2.5 rounded-[10px] py-1 pl-1 pr-2 transition-colors hover:bg-accent-soft">
-        <Avatar name={s.username} size={32} />
+        <Avatar name={s.full_name ?? s.username} size={32} />
         <span className="hidden text-left leading-tight md:block">
-          <span className="block text-sm font-semibold text-fg">{s.username}</span>
+          <span className="block text-sm font-semibold text-fg">{s.full_name ?? s.username}</span>
           <span className="block text-[11px] text-fg-muted">{ROLE_LABEL[s.role]}</span>
         </span>
         <ChevronDown className={`hidden h-4 w-4 text-fg-subtle transition-transform md:block ${open ? "rotate-180" : ""}`} aria-hidden />
@@ -130,7 +130,7 @@ function UserMenu({ s, onLogout }: { s: Session; onLogout: () => void }) {
       {(close) => (
         <>
           <div className="mb-1 border-b border-line-soft px-2.5 pb-2.5 pt-1.5">
-            <p className="text-sm font-semibold text-fg">{s.username}</p>
+            <p className="text-sm font-semibold text-fg">{s.full_name ?? s.username}</p>
             <p className="text-xs text-fg-muted">Signed in as {ROLE_LABEL[s.role]}{s.role === "reviewer" ? " (reviewer role)" : ""}</p>
           </div>
           <MenuItem icon={Settings} onSelect={() => { close(); navigate("/settings"); }}>Profile & settings</MenuItem>

@@ -1,0 +1,136 @@
+{
+ "n": 200,
+ "weights": "registry active",
+ "results": {
+  "original": {
+   "bank_block": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.965,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "ifsc": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.944,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "account_number": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.957,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "payee": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.956,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "amount_words": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.956,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "amount_figures": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.951,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "date": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.978,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "signature": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.958,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "micr_line": {
+    "recall@0.5": 0.97,
+    "precision@0.5": 0.97,
+    "median_iou": 0.887,
+    "template_fallback": 0,
+    "n_gt": 200
+   }
+  },
+  "stress": {
+   "bank_block": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.957,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "ifsc": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.918,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "account_number": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.923,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "payee": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.942,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "amount_words": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.948,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "amount_figures": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.927,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "date": {
+    "recall@0.5": 1.0,
+    "precision@0.5": 1.0,
+    "median_iou": 0.968,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "signature": {
+    "recall@0.5": 0.995,
+    "precision@0.5": 0.995,
+    "median_iou": 0.949,
+    "template_fallback": 0,
+    "n_gt": 200
+   },
+   "micr_line": {
+    "recall@0.5": 0.97,
+    "precision@0.5": 0.97,
+    "median_iou": 0.895,
+    "template_fallback": 0,
+    "n_gt": 200
+   }
+  }
+ }
+}

@@ -21,7 +21,7 @@ from typing import Literal, Protocol
 from pydantic import BaseModel, Field
 
 ModelStatus = Literal["candidate", "active", "retired"]
-REGISTRY_SCHEMA_VERSION = "registry-1.0.0"
+REGISTRY_SCHEMA_VERSION = "registry-1.1.0"  # 1.1.0: optional model-card fields (Phase 6)
 
 
 class ModelIntegrityError(RuntimeError):
@@ -41,6 +41,14 @@ class ModelEntry(BaseModel):
     metrics: dict[str, float] = Field(default_factory=dict)
     params: dict[str, object] = Field(default_factory=dict)  # e.g. {"imgsz": 1024, "classes": [...]}
     notes: str | None = None
+    # --- Phase 6 model card fields (optional so registry-1.0.0 entries still load) ---
+    name: str | None = None  # human-readable model name
+    architecture: str | None = None  # e.g. "YOLOv8s (ultralytics 8.4), 9 classes"
+    training_datasets: list[dict[str, object]] = Field(default_factory=list)  # [{dataset, version, split, n}]
+    dataset_version: str | None = None  # one id for the exact training data (e.g. manifest hash)
+    training_config: dict[str, object] = Field(default_factory=dict)  # hyper-parameters, seed, base model
+    hardware: dict[str, object] = Field(default_factory=dict)  # see hardware_info()
+    known_limitations: list[str] = Field(default_factory=list)
 
 
 class RegistryDoc(BaseModel):
@@ -68,6 +76,32 @@ class JsonBackend:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(doc.model_dump_json(indent=1))
         os.replace(tmp, self.path)
+
+
+def hardware_info() -> dict[str, object]:
+    """What the CURRENT machine is (call it in the training process, not later)."""
+    import platform
+
+    info: dict[str, object] = {"os": platform.platform(), "cpu": platform.processor() or platform.machine(),
+                               "python": platform.python_version()}
+    try:
+        import psutil
+
+        info["ram_gb"] = round(psutil.virtual_memory().total / 2**30, 1)
+    except ImportError:  # pragma: no cover
+        pass
+    try:
+        import torch
+
+        info["torch"] = torch.__version__
+        if torch.cuda.is_available():
+            p = torch.cuda.get_device_properties(0)
+            info.update(gpu=p.name, gpu_mem_gb=round(p.total_memory / 2**30, 1), cuda=torch.version.cuda)
+        else:
+            info["gpu"] = None
+    except ImportError:  # pragma: no cover
+        pass
+    return info
 
 
 def sha256_file(path: str | Path) -> str:
@@ -113,15 +147,20 @@ class ModelRegistry:
     def register(self, *, task: str, version: str, file_path: str | Path, training_data_version: str | None = None,
                  eval_report_path: str | None = None, metrics: dict[str, float] | None = None,
                  params: dict[str, object] | None = None, notes: str | None = None,
-                 model_id: str | None = None) -> ModelEntry:
+                 model_id: str | None = None, **card: object) -> ModelEntry:
+        """``card``: the optional model-card fields (name, architecture, training_datasets, dataset_version,
+        training_config, hardware, known_limitations)."""
         doc = self.backend.load()
         mid = model_id or f"{task}:{version}"
         if any(m.id == mid for m in doc.models):
             raise ValueError(f"model id {mid!r} already registered")
+        unknown = set(card) - set(ModelEntry.model_fields)
+        if unknown:
+            raise TypeError(f"unknown model-card fields: {sorted(unknown)}")
         entry = ModelEntry(id=mid, task=task, version=version, file_path=self._rel(file_path),
                            sha256=sha256_file(file_path), training_data_version=training_data_version,
                            eval_report_path=eval_report_path, metrics=metrics or {}, params=params or {},
-                           notes=notes)
+                           notes=notes, **card)
         doc.models.append(entry)
         self.backend.save(doc)
         return entry

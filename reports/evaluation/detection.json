@@ -1,0 +1,67 @@
+{
+ "detector": "field_detector:det_20261125_145801_yolov8s",
+ "data": "CTS-2010 synthetic test split (500 leaves, generator boxes)",
+ "overall": {
+  "precision": 0.9992,
+  "recall": 0.9997,
+  "mAP50": 0.995,
+  "mAP50_95": 0.9382
+ },
+ "per_field": {
+  "bank_block": {
+   "precision": 0.999,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9905
+  },
+  "ifsc": {
+   "precision": 0.9991,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9352
+  },
+  "account_number": {
+   "precision": 0.9991,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9393
+  },
+  "payee": {
+   "precision": 0.999,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.909
+  },
+  "amount_words": {
+   "precision": 1.0,
+   "recall": 0.9974,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9087
+  },
+  "amount_figures": {
+   "precision": 0.999,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9245
+  },
+  "date": {
+   "precision": 0.9983,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9948
+  },
+  "signature": {
+   "precision": 0.9997,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9277
+  },
+  "micr_line": {
+   "precision": 0.9996,
+   "recall": 1.0,
+   "mAP50": 0.995,
+   "mAP50_95": 0.9139
+  }
+ },
+ "note": "precision/recall at the validator's operating point (ultralytics, conf 0.001 sweep); mAP over IoU 0.5 / 0.5:0.95"
+}

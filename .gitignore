@@ -29,6 +29,10 @@ bank_data/audit_log.json
 # V2: ALL data (synthetic datasets, fonts, SQLite DBs, stored images/crops,
 # printout photos) stays out of git. Rule 9.
 data/
+# external datasets (e.g. IDRBT cheque images, ~570 MB zip) - never committed
+datasets/
+# rebuildable format-identifier index (python -m eval.format_eval --build); shipped via scripts/package_models.ps1
+models/formats/*.npz
 *.db
 *.sqlite
 *.sqlite3

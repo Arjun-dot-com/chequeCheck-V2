@@ -1,0 +1,10 @@
+# Canonical cheque fields (Phase 4) - per-format APPLICABILITY.
+# A field listed here is reported as status "not_applicable" (with the reason) for cheques of that format.
+# Only list a field when it GENUINELY does not exist on that format's leaves - never to hide a field the system cannot
+# read (that is "unsupported") or did not read for a particular cheque (that is "not_checked").
+# Currently every canonical field exists on both CTS-2010 synthetic and IDRBT leaves, so nothing is listed.
+version: "canonical-fields-1.0.0"
+not_applicable:
+  cts2010_synthetic: {}
+  idrbt: {}
+  unknown: {}

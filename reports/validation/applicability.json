@@ -1,0 +1,93 @@
+{
+ "data": "CTS-2010 synthetic VAL + printouts dev (writer 1) + IDRBT v2 TRAIN; no test split",
+ "formats": {
+  "cts2010": {
+   "n": 75,
+   "datasets": {
+    "cts2010_synthetic": 60,
+    "cts2010_printout": 15
+   },
+   "M1_micr": {
+    "parsed": 44,
+    "confident": 39,
+    "layouts": {
+     "synthetic_v1": 44
+    },
+    "cheque_no_checked": 44,
+    "cheque_no_equal": 44,
+    "cheque_no_equal_confident": 39,
+    "confident_but_cheque_no_wrong": 0
+   },
+   "M2_arrangement": {
+    "micr_bottom": {
+     "holds": 75,
+     "violated": 0,
+     "undetermined": 0
+    },
+    "date_top_right": {
+     "holds": 74,
+     "violated": 0,
+     "undetermined": 1
+    },
+    "sig_above_micr": {
+     "holds": 75,
+     "violated": 0,
+     "undetermined": 0
+    }
+   },
+   "M3_ex06_micr_bank_code": {
+    "consistent": 32,
+    "inconsistent": 0,
+    "no_mapping": 1
+   },
+   "format_identification": {
+    "cts2010_synthetic": 74,
+    "unknown": 1
+   }
+  },
+  "idrbt": {
+   "n": 62,
+   "datasets": {
+    "idrbt": 62
+   },
+   "M1_micr": {
+    "parsed": 18,
+    "confident": 12,
+    "layouts": {
+     "india_cts": 18
+    },
+    "cheque_no_checked": 18,
+    "cheque_no_equal": 18,
+    "cheque_no_equal_confident": 12,
+    "confident_but_cheque_no_wrong": 0
+   },
+   "M2_arrangement": {
+    "micr_bottom": {
+     "holds": 60,
+     "violated": 1,
+     "undetermined": 1
+    },
+    "date_top_right": {
+     "holds": 43,
+     "violated": 0,
+     "undetermined": 19
+    },
+    "sig_above_micr": {
+     "holds": 49,
+     "violated": 1,
+     "undetermined": 12
+    }
+   },
+   "M3_layout_vs_ifsc_prefix": {
+    "confident_ifsc": 45,
+    "consistent": 45,
+    "inconsistent": 0
+   },
+   "M3_micr_bank_code_mapping": "no authoritative IFSC-prefix -> MICR bank-code mapping for real banks in config",
+   "format_identification": {
+    "idrbt": 60,
+    "unknown": 2
+   }
+  }
+ }
+}

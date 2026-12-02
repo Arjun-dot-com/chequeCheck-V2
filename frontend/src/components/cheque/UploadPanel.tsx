@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight, CheckCircle2, CloudUpload, FileText, Landmark, Lock, RotateCcw, RotateCw, Send, Trash2, Upload, XCircle,
 } from "lucide-react";
-import { uploadWithProgress } from "../../api";
+import { newIdempotencyKey, uploadWithProgress } from "../../api";
 import { formatBytes, shortId, TERMINAL_STAGES } from "../../format";
 import { useChequeEvents } from "../../hooks/useChequeEvents";
 import { navigate } from "../../lib/router";
@@ -38,11 +38,14 @@ export function UploadPanel({ compact = false }: { compact?: boolean }) {
   const [preview, setPreview] = useState<string | null>(null);
   const [rot, setRot] = useState(0);
   const [mode, setMode] = useState<Mode>("presenting");
+  const [fmt, setFmt] = useState<"auto" | "cts2010_synthetic" | "idrbt">("auto");
   const [over, setOver] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [sub, setSub] = useState<{ id: string; token: string } | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const [waking, setWaking] = useState<string | null>(null);  // cold-start retry notice
+  const idemKey = useRef<string | null>(null);  // one key per selected file; reused by every retry of its upload
   const { toast } = useToast();
   const { events, status, finalStage } = useChequeEvents(sub?.id ?? null, { initialToken: sub?.token, enabled: !!sub });
 
@@ -63,7 +66,7 @@ export function UploadPanel({ compact = false }: { compact?: boolean }) {
     if (!OK_EXT.test(f.name)) { setErr(`"${f.name}" is not supported. Use PNG, JPG/JPEG or PDF.`); return; }
     if (f.size > MAX_BYTES) { setErr(`"${f.name}" is ${formatBytes(f.size)} — the limit is 10 MB.`); return; }
     if (preview) URL.revokeObjectURL(preview);
-    setFile(f); setRot(0);
+    setFile(f); setRot(0); idemKey.current = newIdempotencyKey();
     setPreview(f.type === "application/pdf" || /\.pdf$/i.test(f.name) ? null : URL.createObjectURL(f));
   }
   function reset() {
@@ -74,14 +77,20 @@ export function UploadPanel({ compact = false }: { compact?: boolean }) {
 
   async function submit() {
     if (!file || progress !== null) return;
-    setErr(null); setProgress(0);
+    setErr(null); setProgress(0); setWaking(null);
     try {
       const f = await rotated(file, rot);
       if (f.size > MAX_BYTES) throw new Error("After rotation the file exceeds 10 MB. Upload it unrotated instead.");
-      const res = await uploadWithProgress(f, mode, setProgress);
+      const res = await uploadWithProgress(f, mode, setProgress, fmt, {
+        idempotencyKey: idemKey.current ?? (idemKey.current = newIdempotencyKey()),
+        onRetry: (n, wait) => setWaking(`The server is starting up — retrying (attempt ${n + 1}) in ${Math.round(wait / 1000)} s. Your cheque will only be submitted once.`),
+      });
+      setWaking(null);
       setSub({ id: res.id, token: res.events_token });
-      toast("info", "Cheque received", `Reference ${shortId(res.id)} — validation has started.`);
+      toast("info", res.duplicate ? "Cheque already received" : "Cheque received",
+        `Reference ${shortId(res.id)} — ${res.duplicate ? "this upload had already reached the server; no duplicate was created." : "validation has started."}`);
     } catch (e) {
+      setWaking(null);
       setProgress(null);
       setErr((e as Error).message);
       toast("error", "Upload failed", (e as Error).message);
@@ -171,6 +180,15 @@ export function UploadPanel({ compact = false }: { compact?: boolean }) {
                       : "Adds account status, cheque-leaf issue, stop payment, funds, Positive Pay, duplicate and signature-similarity checks."}
                   </p>
                 </div>
+                <div>
+                  <p className="mb-1.5 text-[13px] font-medium text-fg">Cheque format</p>
+                  <Segmented label="Cheque format" size="sm" value={fmt} onChange={setFmt}
+                    options={[{ value: "auto", label: "Auto-detect" }, { value: "cts2010_synthetic", label: "CTS-2010" }, { value: "idrbt", label: "IDRBT" }]} />
+                  <p className="mt-1.5 text-xs text-fg-muted">
+                    {fmt === "auto" ? "Identified from the printed layout. If no known layout matches, the cheque is marked Unknown and sent for review."
+                      : "Your choice is recorded under your name. The automatic result is kept, and a contradiction sends the cheque for review."}
+                  </p>
+                </div>
                 {uploading && (
                   <div aria-live="polite">
                     <div className="mb-1 flex justify-between text-xs text-fg-muted"><span>{progress! < 1 ? "Uploading…" : "Upload complete — registering cheque…"}</span><span className="tabular">{Math.round(progress! * 100)}%</span></div>
@@ -182,6 +200,7 @@ export function UploadPanel({ compact = false }: { compact?: boolean }) {
             </motion.div>
           )}
         </AnimatePresence>
+        {waking && <InlineAlert tone="info" className="mt-4" title="Waiting for the server">{waking}</InlineAlert>}
         {err && <InlineAlert tone="danger" className="mt-4" title="File not accepted">{err}</InlineAlert>}
       </div>
       <div className="flex items-center gap-2 border-t border-line-soft bg-sunken/40 px-5 py-3 text-xs text-fg-muted">

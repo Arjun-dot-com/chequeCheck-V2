@@ -1,0 +1,81 @@
+{
+ "environment": {
+  "machine": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpus": 12,
+  "ram_gb": 15.7,
+  "os": "Windows-10-10.0.26300-SP0",
+  "cuda": "disabled (as on the Space)"
+ },
+ "component_load_s": 14.9,
+ "peak_rss_mb": 3473,
+ "mean_cpu_percent_of_machine": 55.9,
+ "temp_files_left_behind": 0,
+ "single": {
+  "cts2010_a": {
+   "bytes": 148036,
+   "post_ms": 48.4,
+   "upload_to_decision_s": 178.38,
+   "stage": "DECIDED",
+   "outcome": "NEEDS_REVIEW"
+  },
+  "cts2010_b": {
+   "bytes": 558827,
+   "post_ms": 64.4,
+   "upload_to_decision_s": 181.85,
+   "stage": "DECIDED",
+   "outcome": "NEEDS_REVIEW"
+  },
+  "idrbt": {
+   "bytes": 647198,
+   "post_ms": 54.5,
+   "upload_to_decision_s": 103.01,
+   "stage": "DECIDED",
+   "outcome": "NEEDS_REVIEW"
+  },
+  "large_6000px": {
+   "bytes": 1601011,
+   "post_ms": 131.8,
+   "upload_to_decision_s": 107.38,
+   "stage": "DECIDED",
+   "outcome": "NEEDS_REVIEW"
+  }
+ },
+ "concurrent": {
+  "n": 3,
+  "wall_s": 418.65,
+  "each": {
+   "c1": {
+    "bytes": 558827,
+    "post_ms": 52.6,
+    "upload_to_decision_s": 137.87,
+    "stage": "DECIDED",
+    "outcome": "NEEDS_REVIEW"
+   },
+   "c3": {
+    "bytes": 558827,
+    "post_ms": 69.9,
+    "upload_to_decision_s": 279.14,
+    "stage": "DECIDED",
+    "outcome": "NEEDS_REVIEW"
+   },
+   "c2": {
+    "bytes": 558827,
+    "post_ms": 86.4,
+    "upload_to_decision_s": 418.64,
+    "stage": "DECIDED",
+    "outcome": "NEEDS_REVIEW"
+   }
+  },
+  "note": "one worker processes cheques in order; later uploads wait in the queue"
+ },
+ "components": {
+  "detector": true,
+  "htr": true,
+  "printed": true,
+  "micr": true,
+  "signature": true,
+  "digits": true,
+  "format_identifier": true,
+  "mock_bank": false
+ }
+}

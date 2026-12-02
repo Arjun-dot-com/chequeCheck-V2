@@ -151,7 +151,8 @@ class ChequeExtractor:
         return self.extract(img, data, reference_date=reference_date, date_window=date_window)
 
     def extract(self, image_bgr: np.ndarray, image_bytes: bytes | None = None,
-                reference_date: dt.date | None = None, date_window: bool = True) -> ExtractionResult:
+                reference_date: dt.date | None = None, date_window: bool = True,
+                fallback_profile: object | None = None) -> ExtractionResult:
         """``reference_date``: the presentation date (default today); date reads must fall within the
         configured window around it (config readers.yaml date.window_months_before/after).
         ``date_window=False`` disables that plausibility window entirely (used for evaluation groups with
@@ -169,7 +170,7 @@ class ChequeExtractor:
         pp = self.cfg.get("preprocess", {})
         prepared = prepare_image(image_bgr, deskew=bool(pp.get("deskew", True)), max_side=pp.get("max_side"))
         t_prep = time.perf_counter()
-        dets = self.detector.detect(prepared)
+        dets = self.detector.detect(prepared, fallback_profile) if fallback_profile is not None else self.detector.detect(prepared)
         self.last_detections = dets
         t_det = time.perf_counter()
 
@@ -368,5 +369,6 @@ class ChequeExtractor:
                         "micr": round((t_micr - t_pr) * 1000, 1),
                         "secondary_paths": round(sec_ms[0], 1), "total": round((t_end - t0) * 1000, 1)},
             vram_peak_mb=round(torch.cuda.max_memory_allocated() / 2**20, 1) if cuda else None,
-            versions={"readers_config": self.cfg["version"], "thresholds": th.version, "profile": self.detector.profile.version},
+            versions={"readers_config": self.cfg["version"], "thresholds": th.version,
+                      "profile": getattr(fallback_profile, "version", None) or self.detector.profile.version},
         )

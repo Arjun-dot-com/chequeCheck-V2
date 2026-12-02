@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { ClipboardCheck, Cpu, Download, FileSearch, GitCompare, History, Image as ImageIcon, ListChecks, ScanText, ShieldCheck } from "lucide-react";
+import { ClipboardCheck, Cpu, Download, FileSearch, GitCompare, History, Image as ImageIcon, ListChecks, Route as RouteIcon, ScanText, ShieldCheck } from "lucide-react";
 import { api, can, type ChequeResult, type ReplayResponse, type Session } from "../api";
 import { dateTime, shortId, statusFromResult, TERMINAL_STAGES } from "../format";
 import { useAsync, useBlobUrl } from "../hooks/useAsync";
@@ -17,9 +17,13 @@ import { ValidationFindings } from "../components/cheque/ValidationFindings";
 import { DecisionPanel, RiskBand } from "../components/cheque/DecisionPanel";
 import { ProcessingTimeline } from "../components/cheque/ProcessingTimeline";
 import { ReplayDialog } from "../components/cheque/ReplayDialog";
+import { FormatCard } from "../components/cheque/FormatCard";
 import { CorrectionEditor } from "../components/review/CorrectionEditor";
 import { CheckerApprovalPanel } from "../components/review/CheckerApprovalPanel";
 import { ReviewHistory } from "../components/review/ReviewHistory";
+import { ReviewActions } from "../components/review/ReviewActions";
+import { ChequeLifecycle } from "../components/cheque/ChequeLifecycle";
+import { Uploader } from "../components/display/Person";
 
 /** Panels side by side on wide screens; a tabbed arrangement on smaller ones (one instance of each panel either way). */
 function Workspace({ panels }: { panels: { key: string; label: string; icon: typeof ImageIcon; node: ReactNode; span?: string }[] }) {
@@ -54,7 +58,8 @@ function Workspace({ panels }: { panels: { key: string; label: string; icon: typ
 
 export default function ChequePage({ id, s }: { id: string; s: Session }) {
   const route = useRoute();
-  const run = Number(route.query.get("run") ?? 0) || 0;
+  const runQuery = route.query.get("run");
+  const run = Number(runQuery ?? 0) || 0;
   const { toast } = useToast();
   const [r, setR] = useState<ChequeResult | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -72,6 +77,11 @@ export default function ChequePage({ id, s }: { id: string; s: Session }) {
   }, [id, run, tick]);
 
   const history = useAsync(() => api.history(id), [id, tick]);
+  const lifecycle = useAsync(() => api.chequeActivity(id), [id, tick]);
+  // After a manual format override reviewers work from the re-processed run: open it unless a run was chosen explicitly.
+  useEffect(() => {
+    if (r && runQuery === null && r.review.base_run) setQuery({ run: String(r.review.base_run) });
+  }, [r, runQuery]);
   const originalNeeded = !!r && (r.run !== 0 || (r.stage === "REVIEWED" && r.review.review_run !== null));
   const original = useAsync(() => (originalNeeded ? api.cheque(id, 0) : Promise.resolve(null)), [id, originalNeeded, tick]);
   // Checker examines the receiver's corrected run when there is one.
@@ -115,12 +125,15 @@ export default function ChequePage({ id, s }: { id: string; s: Session }) {
   }
 
   const status = statusFromResult(r);
-  const awaitingReview = r.decision?.outcome === "NEEDS_REVIEW" && ["DECIDED", "IN_REVIEW"].includes(r.stage) && !r.review.final_outcome;
+  const awaitingReview = r.review.awaiting_review ?? (r.decision?.outcome === "NEEDS_REVIEW" && ["DECIDED", "IN_REVIEW"].includes(r.stage) && !r.review.final_outcome);
   const awaitingCheck = r.stage === "REVIEWED" && !!r.review.checker_required && !r.review.final_outcome;
-  const reviewMode = awaitingReview && can.review(s.role) && run === 0;
-  const checkMode = awaitingCheck && can.check(s.role) && run === 0;
+  const baseRun = r.review.base_run ?? 0;
+  const reviewMode = awaitingReview && can.review(s.role) && run === baseRun;
+  const checkMode = awaitingCheck && can.check(s.role) && run === baseRun;
+  const canOverrideFormat = can.formatOverride(s.role) && ["DECIDED", "IN_REVIEW"].includes(r.stage) && !r.review.final_outcome;
   const shown = checkMode && reviewRun.data ? reviewRun.data : r;
-  const runLabel = (x: number) => x === 0 ? "Run 0 — original system run" : x === r.review.review_run ? `Run ${x} — receiver corrections` : `Run ${x} — re-run & compare`;
+  const runLabel = (x: number) => x === 0 ? "Run 0 — original system run" : x === r.review.review_run ? `Run ${x} — receiver corrections`
+    : x === r.review.base_run ? `Run ${x} — after manual format selection` : `Run ${x} — re-run & compare`;
 
   const imagePanel = (
     <Card title="Cheque image" icon={ImageIcon} bodyClassName="p-4">
@@ -147,11 +160,12 @@ export default function ChequePage({ id, s }: { id: string; s: Session }) {
           <StatusBadge status={status} withHelp />
           <ModeBadge mode={r.mode} />
           <span className="text-sm text-fg-muted">Submitted {dateTime(r.created_at)}</span>
+          <span className="flex items-center gap-1.5 text-sm text-fg-muted">by <Uploader u={r.uploaded_by} /></span>
           <span className="flex items-center text-xs text-fg-subtle"><span className="font-mono">{r.id}</span><CopyButton value={r.id} label="Copy full cheque ID" /></span>
         </>}
         actions={<>
           {r.runs.length > 1 && (
-            <div className="w-64"><SelectInput aria-label="Run to display" value={String(run)} onChange={(e) => setQuery({ run: e.target.value === "0" ? null : e.target.value })}>
+            <div className="w-64"><SelectInput aria-label="Run to display" value={String(run)} onChange={(e) => setQuery({ run: e.target.value === "0" && !r.review.base_run ? null : e.target.value })}>
               {r.runs.map((x) => <option key={x} value={x}>{runLabel(x)}</option>)}
             </SelectInput></div>
           )}
@@ -167,13 +181,15 @@ export default function ChequePage({ id, s }: { id: string; s: Session }) {
         </>} />
 
       {s.role === "auditor" && <ReadOnlyBanner what="this cheque, its provenance and its decisions" />}
-      {awaitingCheck && can.check(s.role) && run !== 0 && <InlineAlert tone="info" className="mb-5" title="Viewing a different run">Switch back to run 0 to act on the pending proposal.</InlineAlert>}
+      {awaitingCheck && can.check(s.role) && run !== baseRun && <InlineAlert tone="info" className="mb-5" title="Viewing a different run">Switch back to run {baseRun} to act on the pending proposal.</InlineAlert>}
+      {awaitingReview && can.review(s.role) && run !== baseRun && <InlineAlert tone="info" className="mb-5" title="Viewing a different run">Reviews are made on run {baseRun}.</InlineAlert>}
 
       <Card className="mb-5" bodyClassName="p-5"><ProcessingTimeline events={events.events} status={events.status} currentStage={r.stage} /></Card>
 
       <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <DecisionPanel r={r} />
         <div className="space-y-4">
+          <FormatCard info={r.format} override={canOverrideFormat ? { chequeId: id, onDone: () => { setQuery({ run: null }); load(); } } : undefined} />
           <RiskBand risk={r.risk} />
           {r.decision && (
             <div className="rounded-[10px] border border-line bg-surface p-3.5 text-sm">
@@ -189,15 +205,19 @@ export default function ChequePage({ id, s }: { id: string; s: Session }) {
           { key: "image", label: "Image", icon: ImageIcon, node: imagePanel, span: "col-span-4" },
           { key: "fields", label: "Fields & findings", icon: ScanText, span: "col-span-4", node: <div className="space-y-5">{fieldsPanel}{findingsPanel}</div> },
           { key: "review", label: "Correct & propose", icon: ClipboardCheck, span: "col-span-4",
-            node: <Card title="Correct & propose" subtitle="Maker step" icon={ClipboardCheck} bodyClassName="p-4"><CorrectionEditor r={r} onDone={load} /></Card> },
+            node: <div className="space-y-4">
+              <ReviewActions chequeId={id} s={s} lifecycle={lifecycle.data} canStart canRemark={can.remark(s.role)} onDone={load} />
+              <Card title="Correct & propose" subtitle="Maker step" icon={ClipboardCheck} bodyClassName="p-4"><CorrectionEditor r={r} onDone={load} /></Card></div> },
         ]} />
       ) : checkMode ? (
         <Workspace panels={[
           { key: "image", label: "Image", icon: ImageIcon, node: imagePanel, span: "col-span-4" },
           { key: "fields", label: "Fields & findings", icon: ScanText, span: "col-span-4", node: <div className="space-y-5">{fieldsPanel}{findingsPanel}</div> },
           { key: "check", label: "Checker decision", icon: ShieldCheck, span: "col-span-4",
-            node: <Card title="Independent verification" subtitle="Checker step" icon={ShieldCheck} bodyClassName="p-4">
-              <CheckerApprovalPanel r={r} original={original.data ?? r} history={history.data ?? []} me={s.username} onDone={load} /></Card> },
+            node: <div className="space-y-4">
+              <ReviewActions chequeId={id} s={s} lifecycle={lifecycle.data} canStart={false} canRemark={can.remark(s.role)} onDone={load} />
+              <Card title="Independent verification" subtitle="Checker step" icon={ShieldCheck} bodyClassName="p-4">
+              <CheckerApprovalPanel r={r} original={original.data ?? r} history={history.data ?? []} me={s.username} onDone={load} /></Card></div> },
         ]} />
       ) : (
         <Workspace panels={[
@@ -210,6 +230,11 @@ export default function ChequePage({ id, s }: { id: string; s: Session }) {
       {awaitingReview && !can.review(s.role) && s.role !== "auditor" && (
         <InlineAlert tone="info" className="mt-5">This cheque is waiting for a receiver. You'll see the outcome here once it has been reviewed.</InlineAlert>
       )}
+
+      <Card className="mt-5" title="Cheque lifecycle" subtitle="Stages that actually occurred — who was responsible and when" icon={RouteIcon}
+        actions={lifecycle.data?.stages.length ? <Badge tone="neutral">{lifecycle.data.stages.length} stage{lifecycle.data.stages.length === 1 ? "" : "s"}</Badge> : undefined}>
+        <ChequeLifecycle data={lifecycle.data} loading={lifecycle.loading} error={lifecycle.error} />
+      </Card>
 
       <Card className="mt-5" title="Review history" subtitle="Receiver proposals and checker actions" icon={History}
         actions={history.data?.length ? <Badge tone="neutral">{history.data.length} entr{history.data.length === 1 ? "y" : "ies"}</Badge> : undefined}>

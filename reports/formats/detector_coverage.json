@@ -1,0 +1,162 @@
+{
+ "detector": {
+  "model_id": "field_detector:det_20261125_145801_yolov8s",
+  "version": "det_20261125_145801_yolov8s",
+  "sha256": "14cb0a454961ad57a668465560f129b99207c9d2b05c629d2bbeb8a2de58d791"
+ },
+ "sets": {
+  "idrbt": {
+   "n": 112,
+   "sec_per_image": 0.646,
+   "classes": {
+    "bank_block": {
+     "detected": 1.0,
+     "median_score": 0.906,
+     "centre_in_cts_region": 0.714
+    },
+    "ifsc": {
+     "detected": 1.0,
+     "median_score": 0.853,
+     "centre_in_cts_region": 0.366
+    },
+    "account_number": {
+     "detected": 0.821,
+     "median_score": 0.875,
+     "centre_in_cts_region": 0.978
+    },
+    "payee": {
+     "detected": 0.723,
+     "median_score": 0.612,
+     "centre_in_cts_region": 0.728
+    },
+    "amount_words": {
+     "detected": 0.795,
+     "median_score": 0.515,
+     "centre_in_cts_region": 0.966
+    },
+    "amount_figures": {
+     "detected": 0.83,
+     "median_score": 0.79,
+     "centre_in_cts_region": 0.903
+    },
+    "date": {
+     "detected": 1.0,
+     "median_score": 0.946,
+     "centre_in_cts_region": 0.955
+    },
+    "signature": {
+     "detected": 0.83,
+     "median_score": 0.828,
+     "centre_in_cts_region": 0.989
+    },
+    "micr_line": {
+     "detected": 0.964,
+     "median_score": 0.822,
+     "centre_in_cts_region": 0.556
+    }
+   }
+  },
+  "cts2010_synthetic": {
+   "n": 112,
+   "sec_per_image": 0.193,
+   "classes": {
+    "bank_block": {
+     "detected": 1.0,
+     "median_score": 0.923,
+     "centre_in_cts_region": 0.25
+    },
+    "ifsc": {
+     "detected": 1.0,
+     "median_score": 0.884,
+     "centre_in_cts_region": 0.089
+    },
+    "account_number": {
+     "detected": 1.0,
+     "median_score": 0.912,
+     "centre_in_cts_region": 0.991
+    },
+    "payee": {
+     "detected": 1.0,
+     "median_score": 0.906,
+     "centre_in_cts_region": 0.348
+    },
+    "amount_words": {
+     "detected": 1.0,
+     "median_score": 0.888,
+     "centre_in_cts_region": 1.0
+    },
+    "amount_figures": {
+     "detected": 1.0,
+     "median_score": 0.919,
+     "centre_in_cts_region": 0.875
+    },
+    "date": {
+     "detected": 1.0,
+     "median_score": 0.952,
+     "centre_in_cts_region": 0.205
+    },
+    "signature": {
+     "detected": 1.0,
+     "median_score": 0.916,
+     "centre_in_cts_region": 1.0
+    },
+    "micr_line": {
+     "detected": 1.0,
+     "median_score": 0.849,
+     "centre_in_cts_region": 0.17
+    }
+   }
+  },
+  "printout_photos": {
+   "n": 28,
+   "sec_per_image": 0.136,
+   "classes": {
+    "bank_block": {
+     "detected": 1.0,
+     "median_score": 0.927,
+     "centre_in_cts_region": 0.964
+    },
+    "ifsc": {
+     "detected": 1.0,
+     "median_score": 0.89,
+     "centre_in_cts_region": 0.643
+    },
+    "account_number": {
+     "detected": 1.0,
+     "median_score": 0.914,
+     "centre_in_cts_region": 0.964
+    },
+    "payee": {
+     "detected": 1.0,
+     "median_score": 0.898,
+     "centre_in_cts_region": 0.929
+    },
+    "amount_words": {
+     "detected": 1.0,
+     "median_score": 0.875,
+     "centre_in_cts_region": 1.0
+    },
+    "amount_figures": {
+     "detected": 1.0,
+     "median_score": 0.807,
+     "centre_in_cts_region": 0.964
+    },
+    "date": {
+     "detected": 0.964,
+     "median_score": 0.95,
+     "centre_in_cts_region": 0.778
+    },
+    "signature": {
+     "detected": 1.0,
+     "median_score": 0.81,
+     "centre_in_cts_region": 1.0
+    },
+    "micr_line": {
+     "detected": 1.0,
+     "median_score": 0.852,
+     "centre_in_cts_region": 0.964
+    }
+   }
+  }
+ }
+}

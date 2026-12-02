@@ -1,0 +1,141 @@
+{
+ "index_version": null,
+ "datasets": {
+  "cts2010_synthetic": {
+   "n": 500,
+   "correct": 491,
+   "accuracy": 0.982,
+   "unknown": 9,
+   "wrong_known_format": 0,
+   "excluded_reference_leaves": 0,
+   "idrbt_bank_layout_correct": null,
+   "similarity_min_correct": 0.609
+  },
+  "cts2010_printout": {
+   "n": 13,
+   "correct": 13,
+   "accuracy": 1.0,
+   "unknown": 0,
+   "wrong_known_format": 0,
+   "excluded_reference_leaves": 0,
+   "idrbt_bank_layout_correct": null,
+   "similarity_min_correct": 0.612
+  },
+  "idrbt": {
+   "n": 49,
+   "correct": 45,
+   "accuracy": 0.9184,
+   "unknown": 4,
+   "wrong_known_format": 0,
+   "excluded_reference_leaves": 1,
+   "idrbt_bank_layout_correct": 45,
+   "similarity_min_correct": 0.65
+  }
+ },
+ "negatives": {
+  "n": 13,
+  "reported_unknown": 12,
+  "assigned_a_format": [
+   {
+    "case": "upside_down:cts2010_synthetic/test_00001",
+    "format": "cts2010_synthetic",
+    "status": "identified",
+    "similarity": 0.626
+   }
+  ],
+  "cases": [
+   {
+    "case": "text_page",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.4354
+   },
+   {
+    "case": "blank_page",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.1961
+   },
+   {
+    "case": "noise",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": -0.0623
+   },
+   {
+    "case": "upside_down:cts2010_synthetic/test_00000",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.5851
+   },
+   {
+    "case": "upside_down:cts2010_synthetic/test_00001",
+    "format": "cts2010_synthetic",
+    "status": "identified",
+    "similarity": 0.626
+   },
+   {
+    "case": "upside_down:cts2010_synthetic/test_00002",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.1992
+   },
+   {
+    "case": "upside_down:cts2010_synthetic/test_00003",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.2065
+   },
+   {
+    "case": "upside_down:cts2010_synthetic/test_00004",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.5267
+   },
+   {
+    "case": "upside_down:idrbt/Cheque 083657.tif",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.2781
+   },
+   {
+    "case": "upside_down:idrbt/Cheque 100831.tif",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.116
+   },
+   {
+    "case": "upside_down:idrbt/Cheque 100832.tif",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.1105
+   },
+   {
+    "case": "upside_down:idrbt/Cheque 120613.tif",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.1683
+   },
+   {
+    "case": "upside_down:idrbt/Cheque 120614.tif",
+    "format": "unknown",
+    "status": "unknown",
+    "similarity": 0.2005
+   }
+  ]
+ },
+ "confusion": {
+  "cts2010": {
+   "cts2010": 504,
+   "unknown": 9
+  },
+  "idrbt": {
+   "idrbt": 45,
+   "unknown": 4
+  },
+  "not_a_supported_layout": {
+   "unknown": 12,
+   "cts2010": 1
+  }
+ }
+}

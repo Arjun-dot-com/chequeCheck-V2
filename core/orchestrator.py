@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import threading
 from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
@@ -21,10 +22,15 @@ import numpy as np
 from sqlmodel import Session, delete, select
 
 from core import quality
-from core.db import Cheque, CheckResultRow, DecisionRow, FieldResult, audit, now, store_blob
+from core.db import Actor, Cheque, CheckResultRow, DecisionRow, FieldResult, audit, now, store_blob
 from core.signature_check import signature_evidence
+from cv_core.formats.identify import FORMATS
+from cv_core.formats.identify import manual as fmt_manual
+from cv_core.formats.identify import unavailable as fmt_unavailable
+from cv_core.formats.profiles import profile_for
 from cv_core.readers.base import ReadResult
 from validation.engine import Decision, Risk, RulesEngine, decide, risk_band
+from validation.explain import explain
 from validation.rules_base import CheckResult, FieldView, QualityMetrics
 
 LOGGER = logging.getLogger(__name__)
@@ -84,6 +90,15 @@ def _candidates_for_review(cands: list[dict], per_source: int = 3, limit: int = 
     return out
 
 
+def _accepts(fn: object, name: str) -> bool:
+    import inspect
+
+    try:
+        return name in inspect.signature(fn).parameters  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return False
+
+
 class Orchestrator:
     def __init__(self, engine, components, rules: RulesEngine | None = None, store_dir: str | Path = "data/store",  # noqa: ANN001
                  clock: Callable[[], dt.date] = dt.date.today, max_bytes: int = MAX_UPLOAD_BYTES,
@@ -95,11 +110,51 @@ class Orchestrator:
         self.store_dir = Path(store_dir)
         self.clock = clock
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="gpu-stage")  # single worker for GPU work
+        self._submit_lock = threading.Lock()
 
     # ------------------------------------------------------------------ intake
-    def submit(self, data: bytes, filename: str, mode: str, actor: str = "api") -> str:
+    # ------------------------------------------------------------------ Phase 10: retries and restarts
+    def find_by_idempotency_key(self, user_id: str | None, key: str) -> str | None:
+        if not user_id:
+            return None
+        with Session(self.engine) as s:
+            c = s.exec(select(Cheque).where(Cheque.idempotency_key == key, Cheque.uploaded_by_id == user_id)).first()
+            return c.id if c else None
+
+    def submit_once(self, data: bytes, filename: str, mode: str, actor: Actor, format_hint: str = "auto",
+                    idempotency_key: str | None = None) -> tuple[str, bool]:
+        """(cheque_id, created). The same uploader + key always maps to ONE cheque, even for concurrent retries."""
+        if idempotency_key is None:
+            return self.submit(data, filename, mode, actor, format_hint), True
+        with self._submit_lock:
+            existing = self.find_by_idempotency_key(actor.user_id, idempotency_key)
+            if existing is not None:
+                return existing, False
+            return self.submit(data, filename, mode, actor, format_hint, idempotency_key=idempotency_key), True
+
+    def resume_interrupted(self) -> list[str]:
+        """At startup: cheques left in a non-terminal stage by a restart are processed again from where they stopped.
+        Nothing is decided from partial work; each resumption is recorded."""
+        with Session(self.engine) as s:
+            stuck = [c.id for c in s.exec(select(Cheque).where(Cheque.stage.not_in(TERMINAL))).all()]  # type: ignore[attr-defined]
+            for cid in stuck:
+                c = s.get(Cheque, cid)
+                audit(s, Actor.system("system:startup"), "cheque.resumed_after_restart", f"cheque:{cid}", {"stage": c.stage if c else None})
+            s.commit()
+        for cid in stuck:
+            self.enqueue(cid)
+        return stuck
+
+    def submit(self, data: bytes, filename: str, mode: str, actor: Actor | str = "api", format_hint: str = "auto",
+               idempotency_key: str | None = None) -> str:
+        """``actor``: the authenticated uploader (API) - recorded as uploaded_by_id + a snapshot that later handlers
+        (receiver, checker) never overwrite."""
+        if isinstance(actor, str):
+            actor = Actor.system(actor) if actor in ("api", "system") else Actor(None, actor, None, None, "unattributed")
         if mode not in ("presenting", "paying"):
             raise UploadRejected("invalid mode")
+        if format_hint not in ("auto", *FORMATS):
+            raise UploadRejected("invalid format")
         if len(data) > self.max_bytes:
             raise UploadRejected("file too large")
         kind = sniff(data)
@@ -121,11 +176,14 @@ class Orchestrator:
         sha, path = store_blob(data, kind, self.store_dir)
         with Session(self.engine) as s:
             c = Cheque(mode=mode, image_sha256=sha, image_path=str(path).replace("\\", "/"), original_filename_ext=Path(filename).suffix.lower(),
-                       uploaded_by=actor,
+                       uploaded_by=actor.username, uploaded_by_id=actor.user_id, uploader_snapshot=json.dumps(actor.snapshot()),
+                       idempotency_key=idempotency_key,
+                       format_requested=format_hint,
                        image_width=img.shape[1], image_height=img.shape[0],
                        stage_history=json.dumps([{"stage": "RECEIVED", "at": now()}]))
             s.add(c)
-            audit(s, actor, "cheque.received", f"cheque:{c.id}", {"image_sha256": sha, "original_sha256": orig_sha, "mode": mode})
+            audit(s, actor, "cheque.received", f"cheque:{c.id}", {"image_sha256": sha, "original_sha256": orig_sha, "mode": mode,
+                                                               "format_requested": format_hint, "file_type": kind})
             s.commit()
             return c.id
 
@@ -196,7 +254,14 @@ class Orchestrator:
             if stage in ("QUALITY_OK", "PREPROCESSED", "DETECTED") or not rows:
                 s.exec(delete(FieldResult).where(FieldResult.cheque_id == c.id, FieldResult.run == run))  # type: ignore[call-overload]
                 img_bytes = Path(c.image_path).read_bytes()
-                res = self.components.extractor.extract(img, img_bytes, reference_date=self.clock())
+                if c.format_info is None:
+                    self._identify_format(s, c, img)
+                prof = self._fallback_profile(c)
+                ex = self.components.extractor
+                if prof is not None and _accepts(ex.extract, "fallback_profile"):
+                    res = ex.extract(img, img_bytes, reference_date=self.clock(), fallback_profile=prof)
+                else:  # CTS-2010 (and identifier unavailable): the original call, unchanged
+                    res = ex.extract(img, img_bytes, reference_date=self.clock())
                 self._advance(s, c, "PREPROCESSED", run)
                 c.detections = json.dumps(res.detections)
                 self._advance(s, c, "DETECTED", run)
@@ -223,7 +288,12 @@ class Orchestrator:
             acc = fields.get("account_number")
             sig_ev = signature_evidence(getattr(self.components, "signature", None), crop,
                                         str(acc.value) if acc is not None and acc.usable else None, self.components.bank, src)
-        ctx = self.rules.context(c.mode, fields, self.clock(), q, self.components.bank, cheque_ref=c.id, signature=sig_ev)  # type: ignore[arg-type]
+        dets = json.loads(c.detections) if c.detections else None
+        geometry = None if dets is None else {f: {"box": d.get("box_in_original") or d.get("box"), "source": d.get("source")}
+                                               for f, d in dets.items()}
+        ctx = self.rules.context(c.mode, fields, self.clock(), q, self.components.bank, cheque_ref=c.id, signature=sig_ev,  # type: ignore[arg-type]
+                                 cheque_format=json.loads(c.format_info) if c.format_info else None, geometry=geometry,
+                                 image_size=(c.image_width, c.image_height) if c.image_width and c.image_height else None)
         checks = self.rules.run(ctx)
         self._store_checks(s, c.id, run, checks)
         self._advance(s, c, "VALIDATED", run)
@@ -236,6 +306,99 @@ class Orchestrator:
             self._record_presentation(s, c, ctx.account_number(), ctx.cheque_number())
         s.commit()
         return d
+
+    # ------------------------------------------------------------------ format (Phase 3)
+    def _identify_format(self, s: Session, c: Cheque, img: np.ndarray) -> None:
+        """Identify the layout format once (run 0). A format chosen at upload is recorded as MANUAL, attributed to the
+        uploader, and the automatic prediction is kept as evidence. Never raises: failure -> status 'unavailable'."""
+        ident = getattr(self.components, "format_identifier", None)
+        try:
+            auto = ident.identify(img) if ident is not None else fmt_unavailable("format identifier not loaded")
+        except Exception as exc:  # noqa: BLE001 - identification must never stop processing
+            LOGGER.exception("format identification failed")
+            auto = fmt_unavailable(f"format identification failed: {type(exc).__name__}")
+        res = fmt_manual(c.format_requested, auto) if c.format_requested in FORMATS else auto
+        c.format, c.format_info = res.format, res.model_dump_json()
+        s.add(c)
+        if res.selection == "manual":  # the uploader's choice, made at upload time: attributed to the uploader
+            audit(s, self._uploader(c), "cheque.format_selected", f"cheque:{c.id}",
+                  {"format": res.format, "selected_at": "upload",
+                   "automatic": {k: auto.model_dump().get(k) for k in ("format", "status", "layout", "similarity", "margin")}},
+                  after={"format": res.format, "selection": "manual"})
+        else:
+            audit(s, "system", "cheque.format_identified", f"cheque:{c.id}",
+                  {"format": res.format, "status": res.status, "layout": res.layout, "similarity": res.similarity,
+                   "margin": res.margin, "index_version": res.index_version})
+
+    @staticmethod
+    def awaiting_review(s: Session, c: Cheque) -> bool:
+        """Is a human review still owed? The base run's decision is NEEDS_REVIEW, OR the original run needed review and
+        the base run only exists because someone set the format by hand: a manual format override can never take a
+        cheque out of human review by itself (Phase 8)."""
+        if c.final_outcome or c.stage not in ("DECIDED", "IN_REVIEW"):
+            return False
+
+        def outcome(run: int) -> str | None:
+            d = s.exec(select(DecisionRow).where(DecisionRow.cheque_id == c.id, DecisionRow.run == run)).first()
+            return d.outcome if d else None
+        base = c.base_run or 0
+        return outcome(base) == "NEEDS_REVIEW" or (base != 0 and outcome(0) == "NEEDS_REVIEW")
+
+    @staticmethod
+    def _uploader(c: Cheque) -> Actor:
+        snap = json.loads(c.uploader_snapshot) if c.uploader_snapshot else None
+        if snap:
+            return Actor(snap.get("user_id"), snap.get("username") or "", snap.get("full_name"), snap.get("role"), snap.get("kind") or "individual")
+        return Actor(None, c.uploaded_by or "unknown", None, None, "unattributed")
+
+    def override_format(self, cheque_id: str, fmt: str, reason: str, actor: Actor) -> dict:
+        """Phase 8: a person sets the format when automatic identification was uncertain (or wrong).
+
+        Non-destructive: the original run stays as it was; the cheque is re-processed as a NEW run with the chosen
+        format's profile, and reviewers work from that run (Cheque.base_run). The automatic prediction is kept as
+        evidence and FM-01 still flags a manual choice that contradicts a confident automatic identification."""
+        if fmt not in FORMATS:
+            raise UploadRejected("invalid format")
+        with Session(self.engine) as s:
+            c = s.get(Cheque, cheque_id)
+            if c is None:
+                raise KeyError(cheque_id)
+            if c.final_outcome or c.stage not in ("DECIDED", "IN_REVIEW"):
+                raise UploadRejected("the format can only be changed before a review proposal is made")
+            before = json.loads(c.format_info) if c.format_info else None
+            prev_auto = (before or {}).get("automatic_prediction") if (before or {}).get("selection") == "manual" else before
+            from cv_core.formats.identify import FormatResult
+
+            auto = FormatResult.model_validate(prev_auto) if prev_auto else fmt_unavailable("no automatic prediction recorded")
+            res = fmt_manual(fmt, auto)
+            res.reasons = [f"format set manually after processing: {reason}"] + res.reasons
+            c.format, c.format_info = res.format, res.model_dump_json()
+            s.add(c)
+            runs = [r.run for r in s.exec(select(DecisionRow).where(DecisionRow.cheque_id == cheque_id)).all()]
+            new_run = max(runs) + 1 if runs else 1
+            audit(s, actor, "cheque.format_override", f"cheque:{c.id}",
+                  {"reason": reason, "reprocessed_as_run": new_run},
+                  before={"format": (before or {}).get("format"), "status": (before or {}).get("status"),
+                          "selection": (before or {}).get("selection"), "similarity": (before or {}).get("similarity")},
+                  after={"format": fmt, "status": "manual", "selection": "manual"})
+            s.commit()
+        d = self.executor.submit(self.run, cheque_id, new_run, True).result()
+        with Session(self.engine) as s:
+            c = s.get(Cheque, cheque_id)
+            assert c is not None
+            c.base_run = new_run
+            s.add(c)
+            audit(s, Actor.system(), "cheque.base_run_set", f"cheque:{c.id}", {"run": new_run, "decision": d.outcome,
+                                                                               "deciding_rule": d.deciding_rule})
+            s.commit()
+        return {"run": new_run, "decision": d.outcome, "deciding_rule": d.deciding_rule}
+
+    @staticmethod
+    def _fallback_profile(c: Cheque) -> object | None:
+        info = json.loads(c.format_info) if c.format_info else {}
+        if not info or info.get("status") == "unavailable":
+            return None  # identifier unavailable: keep the original CTS-2010 behaviour (FM-01 reports not_checked)
+        return profile_for(c.format or "unknown")
 
     def _record_presentation(self, s: Session, c: Cheque, acc: str | None, chq: str | None) -> None:
         if c.presentation_recorded or self.components.bank is None or not acc or not chq:
@@ -262,7 +425,9 @@ class Orchestrator:
         s.exec(delete(CheckResultRow).where(CheckResultRow.cheque_id == cid, CheckResultRow.run == run))  # type: ignore[call-overload]
         for c in checks:
             s.add(CheckResultRow(cheque_id=cid, run=run, rule_id=c.rule_id, outcome=c.outcome, requirement=c.requirement,
-                                 hard=c.hard, reason=c.reason, details=json.dumps({**c.details, "depends_on": c.depends_on}, default=str)))
+                                 hard=c.hard, reason=c.reason,
+                                 details=json.dumps({**c.details, "depends_on": c.depends_on, "scope": c.scope,
+                                                     "applicability": c.applicability, "inputs": c.inputs}, default=str)))
 
     def _store_decision(self, s: Session, c: Cheque, run: int, d: Decision, risk: Risk) -> None:
         s.exec(delete(DecisionRow).where(DecisionRow.cheque_id == c.id, DecisionRow.run == run))  # type: ignore[call-overload]
@@ -295,21 +460,35 @@ class Orchestrator:
                                        "reasons": rr.get("reasons", []), "evidence": rr.get("evidence", []),
                                        "candidates": _candidates_for_review(rr.get("candidates", [])), "provenance": rr.get("provenance", []),
                                        "model_ids": rr.get("model_ids", [])}
+            check_list = []
+            for x in checks:
+                det = json.loads(x.details)
+                check_list.append({"rule_id": x.rule_id, "outcome": x.outcome, "requirement": x.requirement, "hard": x.hard,
+                                   "reason": x.reason, "scope": det.get("scope", "universal"),
+                                   "applicability": det.get("applicability", ""), "inputs": det.get("inputs", {}), "details": det})
+            decision = None if dec is None else {"outcome": dec.outcome, "step": dec.step, "deciding_rule": dec.deciding_rule,
+                                                 "reasons": json.loads(dec.reasons), "return_reasons": json.loads(dec.return_reasons),
+                                                 "release_date": dec.release_date, "versions": json.loads(dec.versions)}
+            fmt_info = json.loads(c.format_info) if c.format_info else None
             return {
                 "id": c.id, "mode": c.mode, "stage": c.stage, "created_at": c.created_at, "run": run,
                 "image": {"sha256": c.image_sha256, "width": c.image_width, "height": c.image_height},
                 "quality": json.loads(c.quality) if c.quality else None,
                 "fields": out_fields,
-                "checks": [{"rule_id": x.rule_id, "outcome": x.outcome, "requirement": x.requirement, "hard": x.hard,
-                            "reason": x.reason, "details": json.loads(x.details)} for x in checks],
-                "decision": None if dec is None else {"outcome": dec.outcome, "step": dec.step, "deciding_rule": dec.deciding_rule,
-                                                      "reasons": json.loads(dec.reasons), "return_reasons": json.loads(dec.return_reasons),
-                                                      "release_date": dec.release_date, "versions": json.loads(dec.versions)},
+                "checks": check_list,
+                "decision": decision,
+                "explanation": explain(decision, check_list, out_fields, fmt_info),
                 "risk": None if dec is None else json.loads(dec.risk),
                 "failed": c.stage == "FAILED",
+                "format": json.loads(c.format_info) if c.format_info else None,
+                "format_requested": c.format_requested,
                 "review": {"review_run": c.review_run, "proposed_outcome": c.proposed_outcome,
                            "checker_required": c.checker_required, "final_outcome": c.final_outcome,
-                           "final_by": c.final_by, "final_at": c.final_at},
+                           "final_by": c.final_by, "final_at": c.final_at, "base_run": c.base_run,
+                           "awaiting_review": self.awaiting_review(s, c)},
+                # Phase 8: the uploader as recorded at upload time (None for cheques uploaded before attribution)
+                "uploaded_by": json.loads(c.uploader_snapshot) if c.uploader_snapshot else
+                               ({"username": c.uploaded_by, "attribution": "account name only"} if c.uploaded_by else None),
                 "runs": sorted({r.run for r in s.exec(select(DecisionRow).where(DecisionRow.cheque_id == c.id)).all()}),
             }
 
@@ -337,7 +516,7 @@ class Orchestrator:
         va = (a["decision"] or {}).get("versions", {})
         vb = (b["decision"] or {}).get("versions", {})
         with Session(self.engine) as s:
-            audit(s, "api", "cheque.replay", f"cheque:{cheque_id}", {"run": new_run})
+            audit(s, Actor.system("system:replay"), "cheque.replay", f"cheque:{cheque_id}", {"run": new_run})
             s.commit()
         return {"cheque_id": cheque_id, "run": new_run,
                 "version_changes": {k: {"before": va.get(k), "after": vb.get(k)} for k in sorted(set(va) | set(vb)) if va.get(k) != vb.get(k)},

@@ -2,7 +2,7 @@
 // the backend (core/auth.py PERMISSIONS) remains the only security boundary.
 import {
   LayoutDashboard, Upload, FileText, Loader, ClipboardCheck, Undo2, Hourglass, CheckCheck, ShieldCheck, History,
-  Gavel, ScrollText, Cpu, Landmark, Settings, type LucideIcon,
+  Gavel, ScrollText, Cpu, Landmark, Settings, Users, type LucideIcon,
 } from "lucide-react";
 import type { Role } from "../api";
 
@@ -57,6 +57,7 @@ export const NAV: Record<Role, NavGroup[]> = {
       { label: "All cheques", to: "/cheques", icon: FileText },
     ] },
     { label: "Bank & system", items: [
+      { label: "Users", to: "/users", icon: Users },
       { label: "Account checks", to: "/accounts", icon: Landmark },
       { label: "Audit log", to: "/audit", icon: ScrollText },
       { label: "System & models", to: "/system", icon: Cpu },
@@ -69,6 +70,7 @@ export const NAV: Record<Role, NavGroup[]> = {
       { label: "All cheques", to: "/cheques", icon: FileText },
       { label: "Decisions", to: "/cheques?view=final", icon: Gavel, view: "final" },
       { label: "Audit log", to: "/audit", icon: ScrollText },
+      { label: "Users", to: "/users", icon: Users },
       { label: "Model registry", to: "/system", icon: Cpu },
     ] },
     { label: "Account", items: [settings] },
@@ -78,5 +80,5 @@ export const NAV: Record<Role, NavGroup[]> = {
 /** Page titles for breadcrumbs. */
 export const PAGE_TITLE: Record<string, string> = {
   "/": "Dashboard", "/upload": "Upload cheque", "/cheques": "Cheques", "/review": "Review queue", "/checker": "Checker queue",
-  "/audit": "Audit log", "/system": "System & models", "/accounts": "Account checks", "/settings": "Profile & settings",
+  "/audit": "Audit log", "/system": "System & models", "/accounts": "Account checks", "/settings": "Profile & settings", "/users": "Users",
 };
