@@ -5,7 +5,7 @@ import { ROLE_LABEL, dateTime, shortId } from "../format";
 import { useAsync, useDebounced } from "../hooks/useAsync";
 import { navigate } from "../lib/router";
 import { PageContainer, PageHeader, ReadOnlyBanner } from "../components/layout/Page";
-import { Badge, Card, InlineAlert, KeyValue, SelectInput, Skeleton, TextInput } from "../components/common/primitives";
+import { Badge, Card, InlineAlert, DateInput, KeyValue, SelectInput, Skeleton } from "../components/common/primitives";
 import { Button } from "../components/common/Button";
 import { Drawer } from "../components/common/overlays";
 import { DataTable, SearchInput } from "../components/display/DataTable";
@@ -95,14 +95,14 @@ export default function AuditLogPage() {
         actions={<Button variant="secondary" icon={RefreshCw} onClick={() => { q.reload(); health.reload(); }} loading={q.loading && !!q.data}>Refresh</Button>} />
       <ReadOnlyBanner what="the audit log" />
       <Card bodyClassName="">
-        <div className="grid gap-3 border-b border-line-soft p-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-3 border-b border-line-soft p-4 sm:grid-cols-2 lg:grid-cols-7">
           <div className="sm:col-span-2"><SearchInput className="!max-w-none" value={search} onChange={setSearch} placeholder="Cheque ID, event #, hash…" label="Search audit log" /></div>
           <SelectInput aria-label="Event type" value={type} onChange={(e) => setType(e.target.value)}><option value="all">All event types</option>{types.map((t) => <option key={t} value={t}>{t}</option>)}</SelectInput>
           <SelectInput aria-label="Action" value={action} onChange={(e) => setAction(e.target.value)}><option value="all">All actions</option>{actions.map((a) => <option key={a} value={a}>{actionLabel(a)}</option>)}</SelectInput>
           <SelectInput aria-label="Actor" value={actor} onChange={(e) => setActor(e.target.value)}><option value="all">All actors</option>{actors.map((a) => <option key={a} value={a}>{a}</option>)}</SelectInput>
-          <div className="flex items-center gap-2">
-            <TextInput type="date" aria-label="From date" value={from} onChange={(e) => setFrom(e.target.value)} />
-            <TextInput type="date" aria-label="To date" value={to} onChange={(e) => setTo(e.target.value)} />
+          <div className="grid min-w-0 grid-cols-2 items-center gap-2 lg:col-span-2">
+            <DateInput className="text-[13px]" aria-label="From date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+            <DateInput className="text-[13px]" aria-label="To date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
           </div>
         </div>
         {active && (

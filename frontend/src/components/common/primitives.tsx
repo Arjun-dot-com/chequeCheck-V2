@@ -88,6 +88,17 @@ export function TextInput({ label, hint, error, leading, trailing, className = "
   );
 }
 
+/** Open the browser's native calendar when the date field itself is clicked (not only its small icon).
+ * showPicker() is missing in older browsers and throws outside a user gesture; then the native behaviour stays as is. */
+export function openDatePicker(el: HTMLInputElement) {
+  try { (el as HTMLInputElement & { showPicker?: () => void }).showPicker?.(); } catch { /* native fallback */ }
+}
+
+/** Calendar date picker. Value is always "YYYY-MM-DD" (or "" when empty) — a plain string, so there is no timezone shift. */
+export function DateInput({ onClick, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & Extra) {
+  return <TextInput type="date" {...rest} onClick={(e) => { onClick?.(e); if (!e.defaultPrevented) openDatePicker(e.currentTarget); }} />;
+}
+
 export function SelectInput({ label, hint, error, className = "", id, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & Extra) {
   const auto = useId();
   const fid = id ?? auto;

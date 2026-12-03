@@ -7,7 +7,7 @@ import { setNavigationGuard } from "../../lib/router";
 import { useToast } from "../../context/ToastContext";
 import { Button } from "../common/Button";
 import { ConfirmDialog } from "../common/overlays";
-import { Badge, InlineAlert, SectionLabel, Segmented, TextArea } from "../common/primitives";
+import { Badge, InlineAlert, SectionLabel, Segmented, TextArea, openDatePicker } from "../common/primitives";
 import { FieldStateBadge, DecisionBadge } from "../display/StatusBadge";
 
 type Row = { value: string; reason: string };
@@ -152,8 +152,15 @@ export function CorrectionEditor({ r, onDone }: { r: ChequeResult; onDone: (res:
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.18 }} className="overflow-hidden">
                       <div className="grid gap-2 pt-2.5 sm:grid-cols-2">
                         <div>
-                          <input aria-label={`Corrected ${FIELD_LABEL[f]}`} className="input font-mono" placeholder={PLACEHOLDER[f]} value={row?.value ?? ""}
-                            aria-invalid={touched && errors[`${f}.value`] ? true : undefined} onChange={(e) => set(f, "value", e.target.value)} />
+                          {f === "date" ? (
+                            // Calendar picker; its value is already "YYYY-MM-DD", the format the review API expects.
+                            <input type="date" aria-label={`Corrected ${FIELD_LABEL[f]}`} className="input font-mono" value={row?.value ?? ""}
+                              aria-invalid={touched && errors[`${f}.value`] ? true : undefined} onChange={(e) => set(f, "value", e.target.value)}
+                              onClick={(e) => openDatePicker(e.currentTarget)} />
+                          ) : (
+                            <input aria-label={`Corrected ${FIELD_LABEL[f]}`} className="input font-mono" placeholder={PLACEHOLDER[f]} value={row?.value ?? ""}
+                              aria-invalid={touched && errors[`${f}.value`] ? true : undefined} onChange={(e) => set(f, "value", e.target.value)} />
+                          )}
                           {(touched || row?.value) && errors[`${f}.value`] ? <p className="mt-1 text-xs text-danger">{errors[`${f}.value`]}</p>
                             : preview ? <p className="mt-1 text-xs text-fg-muted">= {preview}</p> : null}
                         </div>
